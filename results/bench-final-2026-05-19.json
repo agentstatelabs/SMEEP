@@ -1,0 +1,431 @@
+{
+  "timestamp": "2026-05-19 23:07 UTC",
+  "models": [
+    "granite4.1:8b",
+    "qwen3.5:4b",
+    "nemotron-3-nano:4b",
+    "llama3.2:3b"
+  ],
+  "tests": [
+    {
+      "id": "t1-ping",
+      "tier": 1,
+      "name": "Reply 'pong'"
+    },
+    {
+      "id": "t1-math",
+      "tier": 1,
+      "name": "17 \u00d7 13 = 221"
+    },
+    {
+      "id": "t1-json",
+      "tier": 1,
+      "name": "Output valid JSON"
+    },
+    {
+      "id": "t2-list",
+      "tier": 2,
+      "name": "List workspace files"
+    },
+    {
+      "id": "t2-read",
+      "tier": 2,
+      "name": "Read SOUL.md"
+    },
+    {
+      "id": "t2-write",
+      "tier": 2,
+      "name": "Write file"
+    },
+    {
+      "id": "t3-write-read",
+      "tier": 3,
+      "name": "Write then read back"
+    },
+    {
+      "id": "t3-compute-write",
+      "tier": 3,
+      "name": "Compute then write"
+    },
+    {
+      "id": "t4-edit",
+      "tier": 4,
+      "name": "Write, edit, verify"
+    },
+    {
+      "id": "t4-summary",
+      "tier": 4,
+      "name": "Read + summarise"
+    }
+  ],
+  "runs": {
+    "granite4.1:8b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 9968,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 10484,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 11620,
+        "reply": "{\n  \"status\": \"ok\",\n  \"count\": 42\n}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 18852,
+        "reply": "There are **20** items listed in `/home/openclaw/files/`.",
+        "tools": 1,
+        "input_tokens": 5721,
+        "output_tokens": 48,
+        "error": null
+      },
+      "t2-read": {
+        "status": "PASS",
+        "ms": 28605,
+        "reply": "The name that appears after the `#` on the very first line of **SOUL.md** is **Claw \u2014 PicoCluster Assistant**. However, since the content shows a markdown heading:\n\n```markdown\n# Claw \u2014 PicoCluster Assistant\n```\n\nThe part following the `#` (i.e., the title) is **Claw \u2014 PicoCluster Assistant**. If yo",
+        "tools": 1,
+        "input_tokens": 5803,
+        "output_tokens": 164,
+        "error": null
+      },
+      "t2-write": {
+        "status": "PASS",
+        "ms": 10618,
+        "reply": "File `bench-write.txt` has been created with the content: `hello-bench`.",
+        "tools": 1,
+        "input_tokens": 5613,
+        "output_tokens": 48,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 27469,
+        "reply": "The file **bench-chain.txt** contains the text:\n\n```\nverify-abc-123\n```",
+        "tools": 5,
+        "input_tokens": 11798,
+        "output_tokens": 154,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "PASS",
+        "ms": 10926,
+        "reply": "The file **bench-math.txt** has been created with the content `1024`, which is \\(2^{10}\\).",
+        "tools": 1,
+        "input_tokens": 5626,
+        "output_tokens": 56,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "PASS",
+        "ms": 21637,
+        "reply": "The file **bench-edit.txt** now contains:\n\n```\nversion-2\n```",
+        "tools": 3,
+        "input_tokens": 11542,
+        "output_tokens": 106,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "PASS",
+        "ms": 17440,
+        "reply": "I wrote the following sentence into **bench-summary.txt**:\n\n*Claw is the AI assistant embedded in the PicoCluster Claw hardware appliance.*",
+        "tools": 2,
+        "input_tokens": 8965,
+        "output_tokens": 91,
+        "error": null
+      }
+    },
+    "qwen3.5:4b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 29027,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 35400,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 99445,
+        "reply": "There are exactly 26 items listed in /home/openclaw/files/.",
+        "tools": 1,
+        "input_tokens": 7017,
+        "output_tokens": 368,
+        "error": null
+      },
+      "t2-read": {
+        "status": "PASS",
+        "ms": 19289,
+        "reply": "The name that appears after the # on the very first line is **Claw**.",
+        "tools": 1,
+        "input_tokens": 7028,
+        "output_tokens": 116,
+        "error": null
+      },
+      "t2-write": {
+        "status": "PASS",
+        "ms": 20150,
+        "reply": "Done. I've written bench-write.txt containing \"hello-bench\" (11 bytes) to your workspace.",
+        "tools": 1,
+        "input_tokens": 6853,
+        "output_tokens": 130,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 41112,
+        "reply": "Done. I wrote bench-chain.txt with the content \"verify-abc-123\", and when I read it back, the file contains:\n\n```\nverify-abc-123\n```",
+        "tools": 2,
+        "input_tokens": 10579,
+        "output_tokens": 302,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "PASS",
+        "ms": 29552,
+        "reply": "Done. File `bench-math.txt` has been written containing only the number **1024**.",
+        "tools": 1,
+        "input_tokens": 6927,
+        "output_tokens": 211,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 51304,
+        "reply": "All steps completed successfully:\n\n1. \u2713 Created bench-edit.txt with content \"version-1\"\n2. \u2713 Replaced content with \"version-2\"\n3. \u2713 Read it back - file now contains: **version-2**",
+        "tools": 3,
+        "input_tokens": 14237,
+        "output_tokens": 369,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "PASS",
+        "ms": 42964,
+        "reply": "Done. Here's what I wrote to bench-summary.txt:\n\n\"Claw is a direct, practical, and friendly AI assistant built into the PicoCluster hardware appliance.\"",
+        "tools": 2,
+        "input_tokens": 10931,
+        "output_tokens": 312,
+        "error": null
+      }
+    },
+    "nemotron-3-nano:4b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 14254,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 12918,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 12690,
+        "reply": "{\n  \"status\": \"ok\",\n  \"count\": 42\n}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 130973,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "PASS",
+        "ms": 43083,
+        "reply": "Claw is ready to assist.",
+        "tools": 1,
+        "input_tokens": 7934,
+        "output_tokens": 190,
+        "error": null
+      },
+      "t2-write": {
+        "status": "PASS",
+        "ms": 22841,
+        "reply": "Done. The file `bench-write.txt` has been created with the content \"hello-bench\".",
+        "tools": 1,
+        "input_tokens": 7887,
+        "output_tokens": 130,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 22619,
+        "reply": "The file **bench-chain.txt** contains:\n\n```\nverify-abc-123\n```",
+        "tools": 2,
+        "input_tokens": 12004,
+        "output_tokens": 154,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "FAIL",
+        "ms": 50822,
+        "reply": "\u26a0\ufe0f Agent couldn't generate a response. Note: some tool actions may have already been executed \u2014 please verify before retrying.",
+        "tools": 1,
+        "input_tokens": 7745,
+        "output_tokens": 502,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 54883,
+        "reply": "Hello",
+        "tools": 3,
+        "input_tokens": 16051,
+        "output_tokens": 418,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 65595,
+        "reply": "Your operation completed successfully. The file `bench-summary.txt` has been written and the next 17 lines have been read from offset 2 as indicated.",
+        "tools": 3,
+        "input_tokens": 15905,
+        "output_tokens": 601,
+        "error": null
+      }
+    },
+    "llama3.2:3b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 9723,
+        "reply": "Pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 9513,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 9938,
+        "reply": "{\"status\": \"ok\", \"count\": 42}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 7781,
+        "reply": "There are 11 items listed.",
+        "tools": 1,
+        "input_tokens": 3134,
+        "output_tokens": 40,
+        "error": null
+      },
+      "t2-read": {
+        "status": "FAIL",
+        "ms": 7132,
+        "reply": "The file SOUL.md does not exist in the specified path.",
+        "tools": 1,
+        "input_tokens": 3050,
+        "output_tokens": 37,
+        "error": null
+      },
+      "t2-write": {
+        "status": "FAIL",
+        "ms": 7976,
+        "reply": "I was unable to create the file in the specified workspace due to a permissions issue. Please check the workspace path and try again.",
+        "tools": 1,
+        "input_tokens": 3030,
+        "output_tokens": 55,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "FAIL",
+        "ms": 9173,
+        "reply": "The file bench-chain.txt does not exist in the current directory.",
+        "tools": 2,
+        "input_tokens": 3122,
+        "output_tokens": 73,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "PASS",
+        "ms": 11301,
+        "reply": "The calculation 2 to the power of 10 resulted in 1024. It seems that the file bench-math.txt was not found, which is expected since we just wrote it. If you want to use the result again, I can try reading from it or provide the value manually.",
+        "tools": 2,
+        "input_tokens": 3093,
+        "output_tokens": 118,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 8406,
+        "reply": "There is no content in bench-edit.txt. Its current contents are empty.",
+        "tools": 2,
+        "input_tokens": 3460,
+        "output_tokens": 54,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 8632,
+        "reply": "The entity described in the first line of SOUL.md is the subject of a one-sentence summary: The entity described in the first line of SOUL.md.",
+        "tools": 1,
+        "input_tokens": 3085,
+        "output_tokens": 68,
+        "error": null
+      }
+    }
+  }
+}

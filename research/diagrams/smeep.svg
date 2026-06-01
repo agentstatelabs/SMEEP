@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340">
+
+  <!-- ── Cluster node (the desk) ──────────────────────────────── -->
+  <rect x="40" y="248" width="220" height="52" rx="8"
+        fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <!-- Node face / vents -->
+  <rect x="58" y="260" width="6" height="28" rx="2" fill="#21262d"/>
+  <rect x="70" y="260" width="6" height="28" rx="2" fill="#21262d"/>
+  <rect x="82" y="260" width="6" height="28" rx="2" fill="#21262d"/>
+  <!-- Node label -->
+  <text x="116" y="278" fill="#8b949e" font-family="ui-monospace,monospace"
+        font-size="9" letter-spacing="0.05em">clustercrush</text>
+  <!-- LED strip — glowing blue -->
+  <rect x="190" y="263" width="52" height="8" rx="3" fill="#0d1117"/>
+  <rect x="192" y="265" width="8"  height="4" rx="1" fill="#388bfd" opacity="0.9"/>
+  <rect x="202" y="265" width="8"  height="4" rx="1" fill="#388bfd" opacity="0.7"/>
+  <rect x="212" y="265" width="8"  height="4" rx="1" fill="#1b75ba" opacity="0.5"/>
+  <rect x="222" y="265" width="8"  height="4" rx="1" fill="#1b75ba" opacity="0.3"/>
+  <!-- LED glow -->
+  <rect x="190" y="263" width="52" height="8" rx="3"
+        fill="url(#ledglow)" opacity="0.5"/>
+
+  <!-- Second node underneath -->
+  <rect x="48" y="306" width="204" height="18" rx="5"
+        fill="#0d1117" stroke="#21262d" stroke-width="1.5"/>
+  <text x="150" y="319" text-anchor="middle" fill="#30363d"
+        font-family="ui-monospace,monospace" font-size="8">clusterclaw</text>
+
+  <!-- ── Smeep body ────────────────────────────────────────────── -->
+  <!-- Shadow -->
+  <ellipse cx="150" cy="258" rx="52" ry="9" fill="#000" opacity="0.3"/>
+
+  <!-- Main body — round, soft, slightly squished -->
+  <ellipse cx="150" cy="190" rx="74" ry="68" fill="#1c2128"/>
+  <!-- Outer body highlight -->
+  <ellipse cx="150" cy="190" rx="74" ry="68"
+           fill="none" stroke="#388bfd" stroke-width="1.5" opacity="0.6"/>
+  <!-- Woolly texture suggestion — subtle rings -->
+  <ellipse cx="150" cy="190" rx="62" ry="57" fill="none"
+           stroke="#21262d" stroke-width="3" opacity="0.8"/>
+  <ellipse cx="150" cy="190" rx="50" ry="46" fill="none"
+           stroke="#21262d" stroke-width="2" opacity="0.5"/>
+
+  <!-- Belly — lighter patch -->
+  <ellipse cx="150" cy="205" rx="44" ry="36" fill="#21262d" opacity="0.9"/>
+
+  <!-- ── LED eyes ──────────────────────────────────────────────── -->
+  <!-- Left eye socket -->
+  <circle cx="124" cy="178" r="14" fill="#0d1117"/>
+  <circle cx="124" cy="178" r="14" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Left eye LED — blue, thinking -->
+  <circle cx="124" cy="178" r="8" fill="#388bfd" opacity="0.9"/>
+  <circle cx="124" cy="178" r="8" fill="url(#eyeglow)" opacity="0.8"/>
+  <!-- Left pupil — tiny confused square -->
+  <rect x="120" y="174" width="8" height="8" rx="1" fill="#0d1117" opacity="0.7"/>
+  <circle cx="124" cy="178" r="2" fill="#388bfd"/>
+
+  <!-- Right eye socket -->
+  <circle cx="176" cy="178" r="14" fill="#0d1117"/>
+  <circle cx="176" cy="178" r="14" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Right eye LED — slightly dimmer, uncertain -->
+  <circle cx="176" cy="178" r="8" fill="#388bfd" opacity="0.7"/>
+  <circle cx="176" cy="178" r="8" fill="url(#eyeglow2)" opacity="0.6"/>
+  <rect x="172" y="174" width="8" height="8" rx="1" fill="#0d1117" opacity="0.7"/>
+  <circle cx="176" cy="178" r="2" fill="#388bfd" opacity="0.8"/>
+
+  <!-- ── Expression — slightly bewildered ─────────────────────── -->
+  <!-- Mouth — small uncertain line with slight downturn -->
+  <path d="M 138 210 Q 150 216 162 210"
+        fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+  <!-- One small worry line above left eye -->
+  <path d="M 118 163 Q 124 159 130 163"
+        fill="none" stroke="#8b949e" stroke-width="1.5"
+        stroke-linecap="round" opacity="0.6"/>
+
+  <!-- ── Ears / antenna things ─────────────────────────────────── -->
+  <!-- Left ear — small rounded bump -->
+  <ellipse cx="88" cy="148" rx="14" ry="18" fill="#1c2128"
+           stroke="#30363d" stroke-width="1.5"/>
+  <ellipse cx="88" cy="148" rx="7" ry="10" fill="#21262d"/>
+
+  <!-- Right ear — slightly higher (alert on one side) -->
+  <ellipse cx="212" cy="142" rx="14" ry="20" fill="#1c2128"
+           stroke="#30363d" stroke-width="1.5"/>
+  <ellipse cx="212" cy="142" rx="7" ry="11" fill="#21262d"/>
+  <!-- Right ear has a little LED tip — it's always slightly more awake -->
+  <circle cx="212" cy="125" r="4" fill="#3fb950" opacity="0.8"/>
+  <circle cx="212" cy="125" r="4" fill="url(#greenglow)" opacity="0.5"/>
+
+  <!-- ── Tiny legs ─────────────────────────────────────────────── -->
+  <rect x="110" y="248" width="22" height="16" rx="8" fill="#1c2128"
+        stroke="#30363d" stroke-width="1.5"/>
+  <rect x="168" y="248" width="22" height="16" rx="8" fill="#1c2128"
+        stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- ── Status text ───────────────────────────────────────────── -->
+  <!-- Small terminal readout under Smeep's chin -->
+  <rect x="104" y="222" width="92" height="20" rx="4"
+        fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="150" y="236" text-anchor="middle" fill="#388bfd"
+        font-family="ui-monospace,monospace" font-size="9">
+    T2... ████░░ 67%
+  </text>
+
+  <!-- ── SMEEP wordmark ────────────────────────────────────────── -->
+  <text x="150" y="38" text-anchor="middle" fill="#e6edf3"
+        font-family="ui-monospace,monospace" font-size="22"
+        font-weight="700" letter-spacing="0.18em">SMEEP</text>
+  <text x="150" y="56" text-anchor="middle" fill="#8b949e"
+        font-family="ui-monospace,monospace" font-size="8"
+        letter-spacing="0.08em">Small Model Experimentation</text>
+  <text x="150" y="67" text-anchor="middle" fill="#8b949e"
+        font-family="ui-monospace,monospace" font-size="8"
+        letter-spacing="0.08em">and Evaluation Project</text>
+
+  <!-- ── Gradients / glows ─────────────────────────────────────── -->
+  <defs>
+    <radialGradient id="ledglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#388bfd" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#388bfd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#388bfd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeglow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#388bfd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="greenglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#3fb950" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+</svg>

@@ -1,0 +1,96 @@
+[33m⚠ Ollama preload skipped (--no-preload)[0m
+[36m
+OpenClaw Bench-Claw — 2026-05-25 23:26 UTC[0m
+Models  : granite4.1:8b, qwen3.5:4b, nemotron-3-nano:4b, llama3.1:8b, qwen2.5:7b, phi4-mini:3.8b
+Suites  : cap, workflow  (30 tasks)
+Context : on
+
+Model                ca1-t  ca2-s  ca3-m  cb1-s  cb2-s  cb3-f  cc1-s  cc2-s  cc3-c  cd1-c  cd2-c  ce1-t  ce2-r  ce3-m  wf01-  wf02-  wf03-  wf04-  wf05-  wf06-  wf07-  wf08-  wf09-  wf10-  wf11-  wf12-  wf13-  wf14-  wf15-  wf16-    ok    avg ms
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Loading granite4.1:8b...
+  granite4.1:8b preload skipped (--no-preload)
+granite4.1:8b        [32mPASS[0m  [31mFAIL[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [32mPASS[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  [32mPASS[0m  [32mPASS[0m  [32mPASS[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  [35mERR[0m  [35mERR[0m  [31mFAIL[0m  [31mFAIL[0m  10/30       105s
+  Loading qwen3.5:4b...
+  qwen3.5:4b preload skipped (--no-preload)
+qwen3.5:4b           [33mTIMEO[0m  [31mFAIL[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [32mPASS[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [31mFAIL[0m  4/30       140s
+  Loading nemotron-3-nano:4b...
+  nemotron-3-nano:4b preload skipped (--no-preload)
+nemotron-3-nano:4b   [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [32mPASS[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [32mPASS[0m  [32mPASS[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  7/30        88s
+  Loading llama3.1:8b...
+  llama3.1:8b preload skipped (--no-preload)
+llama3.1:8b          [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  2/30        64s
+  Loading qwen2.5:7b...
+  qwen2.5:7b preload skipped (--no-preload)
+qwen2.5:7b           [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [31mFAIL[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [31mFAIL[0m  [33mTIMEO[0m  [33mTIMEO[0m  [32mPASS[0m  [35mERR[0m  [32mPASS[0m  [31mFAIL[0m  [35mERR[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [33mTIMEO[0m  [31mFAIL[0m  [33mTIMEO[0m  [35mERR[0m  [35mERR[0m  [33mTIMEO[0m  [33mTIMEO[0m  3/30        89s
+  Loading phi4-mini:3.8b...
+  phi4-mini:3.8b preload skipped (--no-preload)
+Traceback (most recent call last):
+phi4-mini:3.8b       [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [31mFAIL[0m  [32mPASS[0m  [32mPASS[0m  [31mFAIL[0m  [31mFAIL[0m  2/30      34.6s
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[36mCapability Benchmark (cap):[0m
+  A-system:
+    ca1-temp              CPU temperature via exec
+    ca2-sysreport         System status report
+    ca3-models            List available AI models
+  B-web:
+    cb1-search            Web search for current info
+    cb2-search-save       Web search then save to file
+    cb3-fetch             Fetch and summarise a URL
+  C-exec:
+    cc1-script-run        Write Python script and run it
+    cc2-shell-report      Shell command output to file
+    cc3-conditional       Conditional exec and write
+  D-schedule:
+    cd1-cron-create       Create a recurring cron job
+    cd2-cron-list         List scheduled tasks
+  E-chain:
+    ce1-timed-report      Time + system + file chain
+    ce2-research-report   Web research + write report
+    ce3-monitor-act       Monitor and conditionally alert
+
+  granite4.1:8b        5/14  needs work: ca2-sysreport, ca3-models, cb2-search-save, cc1-script-run, cc2-shell-report, cc3-conditional, ce1-timed-report, ce2-research-report, ce3-monitor-act
+  qwen3.5:4b           2/14  needs work: ca1-temp, ca2-sysreport, ca3-models, cb2-search-save, cc1-script-run, cc2-shell-report, cc3-conditional, cd1-cron-create, cd2-cron-list, ce1-timed-report, ce2-research-report, ce3-monitor-act
+  nemotron-3-nano:4b   2/14  needs work: ca1-temp, ca2-sysreport, ca3-models, cb2-search-save, cc1-script-run, cc2-shell-report, cc3-conditional, cd1-cron-create, cd2-cron-list, ce1-timed-report, ce2-research-report, ce3-monitor-act
+  llama3.1:8b          0/14  needs work: ca1-temp, ca2-sysreport, ca3-models, cb1-search, cb2-search-save, cb3-fetch, cc1-script-run, cc2-shell-report, cc3-conditional, cd1-cron-create, cd2-cron-list, ce1-timed-report, ce2-research-report, ce3-monitor-act
+  qwen2.5:7b           1/14  needs work: ca1-temp, ca2-sysreport, ca3-models, cb1-search, cb2-search-save, cb3-fetch, cc1-script-run, cc2-shell-report, cc3-conditional, cd1-cron-create, ce1-timed-report, ce2-research-report, ce3-monitor-act
+  phi4-mini:3.8b       0/14  needs work: ca1-temp, ca2-sysreport, ca3-models, cb1-search, cb2-search-save, cb3-fetch, cc1-script-run, cc2-shell-report, cc3-conditional, cd1-cron-create, cd2-cron-list, ce1-timed-report, ce2-research-report, ce3-monitor-act
+
+[36mWorkflow Commands (workflow):[0m
+  system:
+    wf01-temp             How hot is the Pi?
+    wf02-uptime           How long has it been running?
+    wf03-memory           How much memory is available?
+    wf04-network          What is the network config?
+  models:
+    wf05-models           What AI models are available?
+  web:
+    wf06-web-search       Search and summarise
+    wf07-web-fetch        Fetch a specific URL
+  scheduling:
+    wf08-remind-weekly    Weekly reminder
+    wf09-remind-daily     Daily reminder
+    wf10-cron-list        List scheduled tasks
+  files:
+    wf11-save-note        Save a note
+    wf12-read-note        Read back a saved note
+  led:
+    wf13-led-pulse        Pulse LEDs green
+    wf14-led-progress     LED progress bar
+  chain:
+    wf15-chain-report     Time + temp + log chain
+    wf16-search-exec      Search + exec + write
+
+  granite4.1:8b        5/16  needs work: wf02-uptime, wf03-memory, wf04-network, wf05-models, wf09-remind-daily, wf11-save-note, wf12-read-note, wf13-led-pulse, wf14-led-progress, wf15-chain-report, wf16-search-exec
+  qwen3.5:4b           2/16  needs work: wf01-temp, wf02-uptime, wf03-memory, wf04-network, wf05-models, wf08-remind-weekly, wf09-remind-daily, wf10-cron-list, wf11-save-note, wf12-read-note, wf13-led-pulse, wf14-led-progress, wf15-chain-report, wf16-search-exec
+  nemotron-3-nano:4b   5/16  needs work: wf01-temp, wf02-uptime, wf03-memory, wf04-network, wf05-models, wf08-remind-weekly, wf09-remind-daily, wf11-save-note, wf14-led-progress, wf15-chain-report, wf16-search-exec
+  llama3.1:8b          2/16  needs work: wf01-temp, wf02-uptime, wf03-memory, wf04-network, wf05-models, wf07-web-fetch, wf08-remind-weekly, wf09-remind-daily, wf10-cron-list, wf11-save-note, wf12-read-note, wf13-led-pulse, wf15-chain-report, wf16-search-exec
+  qwen2.5:7b           2/16  needs work: wf02-uptime, wf04-network, wf05-models, wf06-web-search, wf07-web-fetch, wf08-remind-weekly, wf09-remind-daily, wf10-cron-list, wf11-save-note, wf12-read-note, wf13-led-pulse, wf14-led-progress, wf15-chain-report, wf16-search-exec
+  phi4-mini:3.8b       2/16  needs work: wf01-temp, wf02-uptime, wf03-memory, wf04-network, wf05-models, wf06-web-search, wf07-web-fetch, wf08-remind-weekly, wf09-remind-daily, wf10-cron-list, wf11-save-note, wf12-read-note, wf15-chain-report, wf16-search-exec
+
+  File "/tmp/bench-claw.py", line 1122, in <module>
+    main()
+  File "/tmp/bench-claw.py", line 1115, in main
+    with open(args.output, "w") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/openclaw/files/bench-claw-crush-v2.json'

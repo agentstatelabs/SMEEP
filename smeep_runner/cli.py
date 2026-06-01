@@ -1,0 +1,404 @@
+"""smeep — run a plan against a model and emit a schema-conforming result."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import uuid
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    sys.stderr.write(
+        "smeep: PyYAML is required.  pip install -r requirements.txt\n"
+    )
+    sys.exit(2)
+
+from . import __version__, backends, checks, hardware, validator
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_WORKSPACE = os.environ.get("SMEEP_WORKSPACE", "/tmp/smeep-workspace")
+
+
+# ── Plan loading ──────────────────────────────────────────────────────────────
+
+
+def load_plan(plan_arg: str) -> tuple[dict, Path]:
+    """Resolve a plan reference. Accepts a path or a registered plan id."""
+    p = Path(plan_arg)
+    if not p.exists():
+        candidate = REPO_ROOT / "plans" / f"{plan_arg}.yaml"
+        if candidate.exists():
+            p = candidate
+        else:
+            raise FileNotFoundError(f"plan not found: {plan_arg}")
+    with open(p) as f:
+        plan = yaml.safe_load(f)
+    if plan.get("schema_version") != "1":
+        raise ValueError(f"unsupported plan schema_version: {plan.get('schema_version')}")
+    return plan, p
+
+
+# ── smeep version (git SHA when available) ────────────────────────────────────
+
+
+def smeep_version() -> str:
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--short=8", "HEAD"],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=2,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            return f"git:{r.stdout.strip()}"
+    except Exception:
+        pass
+    return f"v{__version__}"
+
+
+# ── Cleanup helper ────────────────────────────────────────────────────────────
+
+
+def cleanup_paths(paths: list[str], workspace: str) -> None:
+    for raw in paths:
+        try:
+            os.remove(raw.format(workspace=workspace))
+        except (OSError, KeyError):
+            pass
+
+
+# ── Path emission ─────────────────────────────────────────────────────────────
+
+
+def _slug(s: str) -> str:
+    s = re.sub(r"[^a-zA-Z0-9._-]+", "-", s.lower())
+    return re.sub(r"-+", "-", s).strip("-")
+
+
+def canonical_result_path(result: dict, root: Path) -> Path:
+    plan_id = result["plan"]["id"]
+    plan_ver = f"v{result['plan']['version']}"
+    fp = result["hardware"]["fingerprint"]
+    model = _slug(result["model"]["id"])
+    date = result["submitted_at"][:10]
+    submitter = _slug((result.get("submitter") or {}).get("github") or
+                      (result.get("submitter") or {}).get("name") or "anon")
+    short = result["result_id"].split("-")[0]
+    fname = f"{date}-{submitter}-{short}.json"
+    return root / "results" / plan_id / plan_ver / fp / model / fname
+
+
+# ── Run a single test ─────────────────────────────────────────────────────────
+
+
+def run_test(test: dict, model: str, host: str, workspace: str,
+             default_timeout: int, available_backends: set[str]) -> dict:
+    timeout = test.get("timeout_seconds", default_timeout)
+    mode = test["mode"]
+    prompt = test["prompt"].replace("{workspace}", workspace)
+
+    cleanup_paths(test.get("cleanup", []), workspace)
+
+    if mode == "agent" and "openclaw" not in available_backends:
+        return {
+            "test_id": test["id"],
+            "status": "SKIP",
+            "duration_ms": 0,
+            "tool_calls": None,
+            "reply_preview": "",
+            "error": "openclaw backend unavailable",
+        }
+
+    if mode == "infer":
+        text, tool_calls, ms, err = backends.run_infer(host, model, prompt, timeout)
+    elif mode == "agent":
+        text, tool_calls, ms, err = backends.run_agent(model, prompt, timeout)
+    else:
+        return {
+            "test_id": test["id"],
+            "status": "ERR",
+            "duration_ms": 0,
+            "tool_calls": None,
+            "reply_preview": "",
+            "error": f"unknown mode: {mode}",
+        }
+
+    if err:
+        status = "TIMEOUT" if "TIMEOUT" in err else "ERR"
+    else:
+        try:
+            passed = checks.evaluate(test["checks"], text or "", tool_calls, workspace)
+        except Exception as e:
+            return {
+                "test_id": test["id"],
+                "status": "ERR",
+                "duration_ms": ms,
+                "tool_calls": tool_calls,
+                "reply_preview": (text or "")[:300],
+                "error": f"check failed: {e}",
+            }
+        status = "PASS" if passed else "FAIL"
+
+    return {
+        "test_id": test["id"],
+        "status": status,
+        "duration_ms": ms,
+        "tool_calls": tool_calls,
+        "reply_preview": (text or "")[:300],
+        "error": err,
+    }
+
+
+# ── Summary ───────────────────────────────────────────────────────────────────
+
+
+def build_summary(runs: list[dict], tests: list[dict]) -> dict:
+    by_status = defaultdict(int)
+    for r in runs:
+        by_status[r["status"]] += 1
+    eligible = sum(1 for r in runs if r["status"] != "SKIP")
+
+    tier_by_id = {t["id"]: t.get("tier") for t in tests}
+    by_tier: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # [pass, eligible]
+    for r in runs:
+        tier = tier_by_id.get(r["test_id"])
+        if tier is None or r["status"] == "SKIP":
+            continue
+        by_tier[str(tier)][1] += 1
+        if r["status"] == "PASS":
+            by_tier[str(tier)][0] += 1
+
+    return {
+        "passes": by_status["PASS"],
+        "fails": by_status["FAIL"],
+        "errors": by_status["ERR"] + by_status["LOAD_FAIL"],
+        "skips": by_status["SKIP"],
+        "eligible": eligible,
+        "score": f"{by_status['PASS']}/{eligible}" if eligible else "0/0",
+        "by_tier": {k: f"{v[0]}/{v[1]}" for k, v in sorted(by_tier.items())},
+    }
+
+
+# ── Commands ──────────────────────────────────────────────────────────────────
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    plan, plan_path = load_plan(args.plan)
+    defaults = plan["plan"].get("defaults", {})
+    default_timeout = defaults.get("timeout_seconds", 90)
+
+    ok, msg = backends.ollama_ping(args.host)
+    if not ok:
+        sys.stderr.write(f"smeep: Ollama unreachable at {args.host}: {msg}\n")
+        return 1
+    print(f"✓ Ollama reachable at {args.host} ({msg})")
+
+    available = {"ollama"}
+    if backends.openclaw_available():
+        available.add("openclaw")
+        print("✓ openclaw CLI detected — agent-mode tests will run")
+    else:
+        print("• openclaw CLI not found — agent-mode tests will SKIP")
+
+    os.makedirs(args.workspace, exist_ok=True)
+
+    print(f"• Loading model {args.model}...", flush=True)
+    loaded, load_s = backends.ollama_preload(args.host, args.model,
+                                             timeout=args.preload_timeout)
+    if not loaded:
+        sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s\n")
+        return 1
+    print(f"✓ {args.model} loaded in {load_s:.0f}s")
+
+    hw = hardware.detect()
+    if args.hardware_id:
+        hw.fingerprint = args.hardware_id
+    print(f"• hardware fingerprint: {hw.fingerprint}")
+
+    submitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    result_id = str(uuid.uuid4())
+
+    runs = []
+    for test in plan["tests"]:
+        print(f"  → {test['id']}  ({test['mode']})", end="", flush=True)
+        r = run_test(test, args.model, args.host, args.workspace,
+                     default_timeout, available)
+        cleanup_paths(test.get("cleanup", []), args.workspace)
+        runs.append(r)
+        print(f"  {r['status']}  ({r['duration_ms']} ms)")
+
+    runtime_block: dict = {
+        "name": "ollama",
+        "version": backends.ollama_version(args.host),
+    }
+    if args.host:
+        runtime_block["endpoint"] = args.host
+
+    result = {
+        "schema_version": "2",
+        "result_id": result_id,
+        "submitted_at": submitted_at,
+        "plan": {
+            "id": plan["plan"]["id"],
+            "version": str(plan["plan"]["version"]),
+        },
+        "submitter": {} if not (args.submitter or args.github) else {
+            **({"name": args.submitter} if args.submitter else {}),
+            **({"github": args.github} if args.github else {}),
+        },
+        "hardware": hw.to_dict(),
+        "runtime": runtime_block,
+        "model": {
+            "id": args.model,
+            **({"quantization": args.quantization} if args.quantization else {}),
+        },
+        "smeep_version": smeep_version(),
+        "runs": runs,
+        "summary": build_summary(runs, plan["tests"]),
+    }
+
+    if args.out:
+        out_path = Path(args.out)
+    else:
+        out_path = canonical_result_path(result, REPO_ROOT)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(result, f, indent=2)
+
+    print()
+    print(f"Score: {result['summary']['score']}  by tier: {result['summary']['by_tier']}")
+    print(f"Result → {out_path}")
+    return 0
+
+
+def cmd_hardware(_: argparse.Namespace) -> int:
+    print(json.dumps(hardware.detect().to_dict(), indent=2))
+    return 0
+
+
+def cmd_submit(args: argparse.Namespace) -> int:
+    """Validate a result file, confirm metadata, open a PR via gh."""
+    import shutil as _shutil
+
+    path = Path(args.result).resolve()
+    if not path.exists():
+        sys.stderr.write(f"smeep: not found: {path}\n")
+        return 1
+
+    issues = validator.validate(path, REPO_ROOT)
+    errors = [i for i in issues if i.severity == "error"]
+    for i in issues:
+        print(i)
+    if errors:
+        sys.stderr.write(f"\nsmeep: {len(errors)} validation error(s); fix before submitting.\n")
+        return 1
+
+    try:
+        result = json.loads(path.read_text())
+    except Exception as e:
+        sys.stderr.write(f"smeep: cannot read result JSON: {e}\n")
+        return 1
+
+    print()
+    print(validator.render_metadata_comment(result))
+
+    if not args.yes:
+        try:
+            confirm = input("Submit this result? [y/N] ").strip().lower()
+        except EOFError:
+            confirm = ""
+        if confirm not in ("y", "yes"):
+            print("Aborted.")
+            return 1
+
+    rel = path.relative_to(REPO_ROOT)
+    if not _shutil.which("gh"):
+        print()
+        print("`gh` CLI not found.  Manual submission steps:")
+        print(f"  1. Fork {args.repo} on GitHub")
+        print(f"  2. Add this file at the same path in your fork: {rel}")
+        print(f"  3. Open a PR with this body:\n")
+        print(validator.render_metadata_comment(result))
+        return 0
+
+    branch = f"result/{result['plan']['id']}-{result['result_id'].split('-')[0]}"
+    title = (f"Result: {result['plan']['id']} v{result['plan']['version']} · "
+             f"{result['model']['id']} on {result['hardware']['fingerprint']} "
+             f"({result['summary']['score']})")
+    body = validator.render_metadata_comment(result)
+
+    print(f"• Creating branch {branch}…")
+    rc = subprocess.run(["git", "checkout", "-b", branch], cwd=REPO_ROOT).returncode
+    if rc != 0:
+        sys.stderr.write("smeep: git checkout -b failed\n"); return 1
+    subprocess.run(["git", "add", str(path)], cwd=REPO_ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", title], cwd=REPO_ROOT, check=True)
+
+    print("• Opening PR via gh…")
+    rc = subprocess.run(
+        ["gh", "pr", "create", "--fill", "--title", title, "--body", body],
+        cwd=REPO_ROOT,
+    ).returncode
+    return rc
+
+
+def cmd_version(_: argparse.Namespace) -> int:
+    print(smeep_version())
+    return 0
+
+
+# ── Entry point ───────────────────────────────────────────────────────────────
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="smeep",
+        description="Small Model Experimentation and Evaluation Project — plan runner.",
+    )
+    sub = p.add_subparsers(dest="command", required=True)
+
+    pr = sub.add_parser("run", help="Run a plan against a model")
+    pr.add_argument("plan", help="Plan id (e.g. openclaw-tool-ladder) or path to YAML")
+    pr.add_argument("--model", required=True, help="Model id, e.g. granite4.1:8b")
+    pr.add_argument("--host", default="http://localhost:11434/v1",
+                    help="Ollama base URL (default: http://localhost:11434/v1)")
+    pr.add_argument("--workspace", default=DEFAULT_WORKSPACE,
+                    help=f"Agent workspace directory (default: {DEFAULT_WORKSPACE})")
+    pr.add_argument("--out", help="Output path (default: canonical results/ layout)")
+    pr.add_argument("--hardware-id", help="Override detected hardware fingerprint")
+    pr.add_argument("--quantization", help="Quantization tag (e.g. Q4_K_M)")
+    pr.add_argument("--submitter", help="Submitter name")
+    pr.add_argument("--github", help="Submitter GitHub handle")
+    pr.add_argument("--preload-timeout", type=int, default=300)
+    pr.set_defaults(func=cmd_run)
+
+    ph = sub.add_parser("hardware", help="Print detected hardware fingerprint")
+    ph.set_defaults(func=cmd_hardware)
+
+    ps = sub.add_parser("submit", help="Validate a result and open a PR")
+    ps.add_argument("result", help="Path to result JSON")
+    ps.add_argument("--repo", default="picocluster/SMEEP",
+                    help="Upstream repo (default: picocluster/SMEEP)")
+    ps.add_argument("--yes", "-y", action="store_true",
+                    help="Skip confirmation prompt")
+    ps.set_defaults(func=cmd_submit)
+
+    pv = sub.add_parser("version", help="Print smeep version")
+    pv.set_defaults(func=cmd_version)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

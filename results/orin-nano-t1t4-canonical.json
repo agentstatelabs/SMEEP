@@ -1,0 +1,45 @@
+{
+  "hardware": "Jetson Orin Nano Super 8GB (MAXN, CUDA, Ollama)",
+  "date": "2026-05-19",
+  "script": "scripts/bench-openclaw.py",
+  "context_chars": 9250,
+  "notes": "nemotron t4-summary corrected 2026-05-20 after check fix (was falsely scoring FAIL)",
+  "models": {
+    "granite4.1:8b": {
+      "t1": {"pass": 3, "total": 3},
+      "t2": {"pass": 3, "total": 3},
+      "t3": {"pass": 2, "total": 2},
+      "t4": {"pass": 2, "total": 2},
+      "total": {"pass": 10, "total": 10},
+      "avg_ms": 16761,
+      "notes": "Perfect score. Fastest avg latency. Structured prompting recommended."
+    },
+    "qwen3.5:4b": {
+      "t1": {"pass": 2, "total": 3},
+      "t2": {"pass": 3, "total": 3},
+      "t3": {"pass": 2, "total": 2},
+      "t4": {"pass": 1, "total": 2},
+      "total": {"pass": 8, "total": 10},
+      "avg_ms": 45824,
+      "notes": "Strong T2-T3. T1 ping failed. T4-edit failed."
+    },
+    "nemotron-3-nano:4b": {
+      "t1": {"pass": 3, "total": 3},
+      "t2": {"pass": 2, "total": 3},
+      "t3": {"pass": 1, "total": 2},
+      "t4": {"pass": 1, "total": 2},
+      "total": {"pass": 7, "total": 10},
+      "avg_ms": 38895,
+      "notes": "7/10 corrected (t4-summary check fix 2026-05-20). Mamba/SSM hybrid — strong on prefill-heavy tasks."
+    },
+    "llama3.2:3b": {
+      "t1": {"pass": 3, "total": 3},
+      "t2": {"pass": 1, "total": 3},
+      "t3": {"pass": 1, "total": 2},
+      "t4": {"pass": 0, "total": 2},
+      "total": {"pass": 5, "total": 10},
+      "avg_ms": 8957,
+      "notes": "Fastest model (3B). Degrades after single tool calls."
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "timestamp": "2026-05-21 14:27 UTC",
+  "models": [
+    "hermes3:8b-llama3.1-q4_K_M",
+    "mistral-nemo:12b-instruct-2407-q4_K_M",
+    "qwen2.5:14b",
+    "qwen3:14b",
+    "mistral-small:22b-instruct-2409-q4_K_M"
+  ],
+  "tests": [
+    {
+      "id": "t1-ping",
+      "tier": 1,
+      "name": "Reply 'pong'"
+    },
+    {
+      "id": "t1-math",
+      "tier": 1,
+      "name": "17 \u00d7 13 = 221"
+    },
+    {
+      "id": "t1-json",
+      "tier": 1,
+      "name": "Output valid JSON"
+    },
+    {
+      "id": "t2-list",
+      "tier": 2,
+      "name": "List workspace files"
+    },
+    {
+      "id": "t2-read",
+      "tier": 2,
+      "name": "Read SOUL.md"
+    },
+    {
+      "id": "t2-write",
+      "tier": 2,
+      "name": "Write file"
+    },
+    {
+      "id": "t3-write-read",
+      "tier": 3,
+      "name": "Write then read back"
+    },
+    {
+      "id": "t3-compute-write",
+      "tier": 3,
+      "name": "Compute then write"
+    },
+    {
+      "id": "t4-edit",
+      "tier": 4,
+      "name": "Write, edit, verify"
+    },
+    {
+      "id": "t4-summary",
+      "tier": 4,
+      "name": "Read + summarise"
+    }
+  ],
+  "timeout_scale": 3.0,
+  "preload_timeout": 450,
+  "runs": {
+    "hermes3:8b-llama3.1-q4_K_M": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 17209,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 13930,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 19306,
+        "reply": "{\"status\": \"ok\", \"count\": 42}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 252789,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 252641,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 254778,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 252710,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "FAIL",
+        "ms": 325138,
+        "reply": "My apologies for the confusion. It seems there was an issue with my previous response. Let me try again:\n\nFirst, let's calculate 2 to the power of 10 which is 1024.",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 227831,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 251115,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "mistral-nemo:12b-instruct-2407-q4_K_M": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 49953,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 46992,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "ERR",
+        "ms": 125872,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayTransportError: gateway timeout after 120000ms\nGateway target: ws://127.0.0.1:18789\nSource: local loopback\nConfig: /home/openclaw/.openclaw/openclaw.json\nBind: lan"
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 250365,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 251270,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 251533,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 251134,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 251113,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 251184,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 251117,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "qwen2.5:14b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 61133,
+        "reply": "Pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 63090,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "ERR",
+        "ms": 125694,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayTransportError: gateway timeout after 120000ms\nGateway target: ws://127.0.0.1:18789\nSource: local loopback\nConfig: /home/openclaw/.openclaw/openclaw.json\nBind: lan"
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 251006,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 252327,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 251133,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 252242,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 251536,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 252095,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 251110,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "qwen3:14b": {
+      "t1-ping": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-math": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-json": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-list": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-read": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-write": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-write-read": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-compute-write": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-edit": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-summary": {
+        "status": "LOAD_FAIL",
+        "ms": 450045,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      }
+    },
+    "mistral-small:22b-instruct-2409-q4_K_M": {
+      "t1-ping": {
+        "status": "FAIL",
+        "ms": 109922,
+        "reply": "Mistral",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 98539,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "ERR",
+        "ms": 125935,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayTransportError: gateway timeout after 120000ms\nGateway target: ws://127.0.0.1:18789\nSource: local loopback\nConfig: /home/openclaw/.openclaw/openclaw.json\nBind: lan"
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 252072,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 251628,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 251250,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 251189,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 251296,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 251775,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 251714,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    }
+  }
+}

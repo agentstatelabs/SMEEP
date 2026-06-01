@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" style="background:#0d1117;font-family:ui-monospace,monospace">
+
+  <!-- Title -->
+  <text x="400" y="32" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="700">How Q4_0 and Q4_K_M sample the same weight distribution</text>
+
+  <!-- ── LEFT PANEL: Q4_0 ─────────────────────────────────────── -->
+  <text x="200" y="60" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700">Q4_0  —  uniform bins</text>
+
+  <!-- Bell curve (left) -->
+  <path d="M 60 320
+    C 60 320, 80 318, 100 310,
+      120 290, 140 255, 160 210,
+      180 160, 200 115, 220 88,
+      240 70,  260 65,  280 65,
+      300 65,  320 70,  340 88,
+      360 115, 380 160, 400 190"
+    fill="none" stroke="#388bfd" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- close the curve back to baseline -->
+  <path d="M 60 320 L 400 320" fill="none" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Fill under curve -->
+  <path d="M 60 320
+    C 60 320, 80 318, 100 310,
+      120 290, 140 255, 160 210,
+      180 160, 200 115, 220 88,
+      240 70,  260 65,  280 65,
+      300 65,  320 70,  340 88,
+      360 115, 380 160, 400 190
+    L 400 320 Z"
+    fill="rgba(56,139,253,0.08)"/>
+
+  <!-- Uniform bin lines (Q4_0 — evenly spaced, 16 bins) -->
+  <g stroke="#f85149" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.8">
+    <line x1="81"  y1="322" x2="81"  y2="290"/>
+    <line x1="102" y1="322" x2="102" y2="270"/>
+    <line x1="123" y1="322" x2="123" y2="245"/>
+    <line x1="144" y1="322" x2="144" y2="215"/>
+    <line x1="165" y1="322" x2="165" y2="178"/>
+    <line x1="186" y1="322" x2="186" y2="143"/>
+    <line x1="207" y1="322" x2="207" y2="113"/>
+    <line x1="228" y1="322" x2="228" y2="90"/>
+    <line x1="249" y1="322" x2="249" y2="72"/>
+    <line x1="270" y1="322" x2="270" y2="65"/>
+    <line x1="291" y1="322" x2="291" y2="65"/>
+    <line x1="312" y1="322" x2="312" y2="69"/>
+    <line x1="333" y1="322" x2="333" y2="83"/>
+    <line x1="354" y1="322" x2="354" y2="107"/>
+    <line x1="375" y1="322" x2="375" y2="148"/>
+    <line x1="396" y1="322" x2="396" y2="185"/>
+  </g>
+
+  <!-- Wasted resolution annotation -->
+  <rect x="60" y="295" width="105" height="22" rx="3" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-width="0.8"/>
+  <text x="113" y="310" text-anchor="middle" fill="#f85149" font-size="9">sparse region</text>
+  <text x="113" y="320" text-anchor="middle" fill="#f85149" font-size="9">bins wasted</text>
+
+  <!-- Dense center annotation -->
+  <rect x="245" y="55" width="82" height="18" rx="3" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-width="0.8"/>
+  <text x="286" y="68" text-anchor="middle" fill="#f85149" font-size="9">dense — only 3 bins</text>
+
+  <!-- Axis labels -->
+  <text x="230" y="345" text-anchor="middle" fill="#8b949e" font-size="10">weight value →</text>
+  <text x="55"  y="200" text-anchor="middle" fill="#8b949e" font-size="10" transform="rotate(-90,55,200)">frequency</text>
+
+  <!-- ── RIGHT PANEL: Q4_K_M ────────────────────────────────────── -->
+  <text x="610" y="60" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">Q4_K_M  —  adaptive blocks</text>
+
+  <!-- Same bell curve (right panel, offset by 410) -->
+  <path d="M 470 320
+    C 470 320, 490 318, 510 310,
+      530 290, 550 255, 570 210,
+      590 160, 610 115, 630 88,
+      650 70,  670 65,  690 65,
+      710 65,  730 70,  750 88,
+      770 115, 790 160, 810 190"
+    fill="none" stroke="#388bfd" stroke-width="2.5" stroke-linecap="round"/>
+
+  <path d="M 470 320
+    C 470 320, 490 318, 510 310,
+      530 290, 550 255, 570 210,
+      590 160, 610 115, 630 88,
+      650 70,  670 65,  690 65,
+      710 65,  730 70,  750 88,
+      770 115, 790 160, 810 190
+    L 810 320 Z"
+    fill="rgba(56,139,253,0.08)"/>
+  <path d="M 470 320 L 810 320" fill="none" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Adaptive bin lines (Q4_K_M — clustered in dense area) -->
+  <g stroke="#3fb950" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.85">
+    <!-- Sparse left — few bins -->
+    <line x1="491" y1="322" x2="491" y2="306"/>
+    <line x1="522" y1="322" x2="522" y2="270"/>
+    <!-- Transition -->
+    <line x1="549" y1="322" x2="549" y2="228"/>
+    <line x1="568" y1="322" x2="568" y2="192"/>
+    <!-- Dense center — many bins -->
+    <line x1="585" y1="322" x2="585" y2="158"/>
+    <line x1="600" y1="322" x2="600" y2="126"/>
+    <line x1="614" y1="322" x2="614" y2="100"/>
+    <line x1="627" y1="322" x2="627" y2="81"/>
+    <line x1="640" y1="322" x2="640" y2="70"/>
+    <line x1="653" y1="322" x2="653" y2="65"/>
+    <line x1="665" y1="322" x2="665" y2="65"/>
+    <line x1="678" y1="322" x2="678" y2="66"/>
+    <line x1="691" y1="322" x2="691" y2="70"/>
+    <line x1="704" y1="322" x2="704" y2="78"/>
+    <line x1="718" y1="322" x2="718" y2="91"/>
+    <!-- Sparse right — few bins -->
+    <line x1="742" y1="322" x2="742" y2="120"/>
+    <line x1="773" y1="322" x2="773" y2="162"/>
+    <line x1="800" y1="322" x2="800" y2="186"/>
+  </g>
+
+  <!-- Dense center annotation -->
+  <rect x="628" y="48" width="98" height="18" rx="3" fill="rgba(63,185,80,0.12)" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="677" y="61" text-anchor="middle" fill="#3fb950" font-size="9">dense — 10 bins here</text>
+
+  <!-- Sparse annotation -->
+  <rect x="470" y="295" width="90" height="22" rx="3" fill="rgba(63,185,80,0.12)" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="515" y="310" text-anchor="middle" fill="#3fb950" font-size="9">sparse region</text>
+  <text x="515" y="320" text-anchor="middle" fill="#3fb950" font-size="9">fewer bins, ok</text>
+
+  <!-- Axis labels -->
+  <text x="640" y="345" text-anchor="middle" fill="#8b949e" font-size="10">weight value →</text>
+
+  <!-- ── Divider ─────────────────────────────────── -->
+  <line x1="420" y1="45" x2="420" y2="360" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ── Bottom legend ──────────────────────────── -->
+  <text x="400" y="385" text-anchor="middle" fill="#8b949e" font-size="10">
+    Both schemes store 4 bits per weight — Q4_K_M puts those bits where the information actually is.
+  </text>
+
+</svg>

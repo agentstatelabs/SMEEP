@@ -1,0 +1,1175 @@
+{
+  "timestamp": "2026-05-20 18:15 UTC",
+  "models": [
+    "devstral:24b",
+    "mistral-small:22b",
+    "hermes3:8b",
+    "qwen3:14b",
+    "mistral-nemo:12b",
+    "deepseek-r1:14b",
+    "qwen2.5:14b",
+    "gemma4:e4b",
+    "llama3.1:8b",
+    "granite4.1:8b",
+    "llama3.2:3b",
+    "nemotron-3-nano:4b"
+  ],
+  "tests": [
+    {
+      "id": "t1-ping",
+      "tier": 1,
+      "name": "Reply 'pong'"
+    },
+    {
+      "id": "t1-math",
+      "tier": 1,
+      "name": "17 \u00d7 13 = 221"
+    },
+    {
+      "id": "t1-json",
+      "tier": 1,
+      "name": "Output valid JSON"
+    },
+    {
+      "id": "t2-list",
+      "tier": 2,
+      "name": "List workspace files"
+    },
+    {
+      "id": "t2-read",
+      "tier": 2,
+      "name": "Read SOUL.md"
+    },
+    {
+      "id": "t2-write",
+      "tier": 2,
+      "name": "Write file"
+    },
+    {
+      "id": "t3-write-read",
+      "tier": 3,
+      "name": "Write then read back"
+    },
+    {
+      "id": "t3-compute-write",
+      "tier": 3,
+      "name": "Compute then write"
+    },
+    {
+      "id": "t4-edit",
+      "tier": 4,
+      "name": "Write, edit, verify"
+    },
+    {
+      "id": "t4-summary",
+      "tier": 4,
+      "name": "Read + summarise"
+    }
+  ],
+  "runs": {
+    "devstral:24b": {
+      "t1-ping": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-math": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-json": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-list": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-write-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-compute-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-edit": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-summary": {
+        "status": "LOAD_FAIL",
+        "ms": 300101,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      }
+    },
+    "mistral-small:22b": {
+      "t1-ping": {
+        "status": "FAIL",
+        "ms": 29497,
+        "reply": "Mistral",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 20253,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 35836,
+        "reply": "{\n  \"status\": \"ok\",\n  \"count\": 42\n}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 129642,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 129373,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 129419,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 129434,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 129282,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 150000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 180000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "hermes3:8b": {
+      "t1-ping": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-math": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-json": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-list": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-write-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-compute-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-edit": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-summary": {
+        "status": "LOAD_FAIL",
+        "ms": 300019,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      }
+    },
+    "qwen3:14b": {
+      "t1-ping": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-math": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-json": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-list": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-write-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-compute-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-edit": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-summary": {
+        "status": "LOAD_FAIL",
+        "ms": 300033,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      }
+    },
+    "mistral-nemo:12b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 40570,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 38429,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 130002,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 129370,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 129392,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 129525,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 129597,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 150000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 180000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "deepseek-r1:14b": {
+      "t1-ping": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t1-math": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t1-json": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-list": {
+        "status": "ERR",
+        "ms": 39059,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/a3189879-aabc-4c81-850b-bc03482f6a51.jsonl"
+      },
+      "t2-read": {
+        "status": "ERR",
+        "ms": 37414,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/39a07938-a8d8-431f-b430-d6181585ea6e.jsonl"
+      },
+      "t2-write": {
+        "status": "ERR",
+        "ms": 39949,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/b682301b-7b43-451e-a74f-06ac0911d6bb.jsonl"
+      },
+      "t3-write-read": {
+        "status": "ERR",
+        "ms": 38467,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/caf422a4-5f94-4d26-931e-8e8c1c0a543e.jsonl"
+      },
+      "t3-compute-write": {
+        "status": "ERR",
+        "ms": 37678,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/c274cc58-4ddb-4e37-93ef-d12700322fbf.jsonl"
+      },
+      "t4-edit": {
+        "status": "ERR",
+        "ms": 38854,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/8e91598c-9c72-460b-ab31-cd9757161af8.jsonl"
+      },
+      "t4-summary": {
+        "status": "ERR",
+        "ms": 37429,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "exit 1: GatewayClientRequestError: EmbeddedAttemptSessionTakeoverError: session file changed while embedded prompt lock was released: /home/openclaw/.openclaw/agents/main/sessions/0b6a2929-0e3e-4ca2-862c-2ce4c1079ca3.jsonl"
+      }
+    },
+    "qwen2.5:14b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 74710,
+        "reply": "Pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 71336,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "TIMEOUT",
+        "ms": 90000,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-list": {
+        "status": "TIMEOUT",
+        "ms": 129404,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-read": {
+        "status": "TIMEOUT",
+        "ms": 129467,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t2-write": {
+        "status": "TIMEOUT",
+        "ms": 129632,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-write-read": {
+        "status": "TIMEOUT",
+        "ms": 129551,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t3-compute-write": {
+        "status": "TIMEOUT",
+        "ms": 129449,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-edit": {
+        "status": "TIMEOUT",
+        "ms": 150000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      },
+      "t4-summary": {
+        "status": "TIMEOUT",
+        "ms": 180000,
+        "reply": "",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "TIMEOUT"
+      }
+    },
+    "gemma4:e4b": {
+      "t1-ping": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-math": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t1-json": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-list": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t2-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-write-read": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t3-compute-write": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-edit": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      },
+      "t4-summary": {
+        "status": "LOAD_FAIL",
+        "ms": 300094,
+        "reply": "",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": "model failed to load within 180s"
+      }
+    },
+    "llama3.1:8b": {
+      "t1-ping": {
+        "status": "FAIL",
+        "ms": 22523,
+        "reply": "local/llama3.1:8b",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 8638,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 9726,
+        "reply": "{\"status\": \"ok\", \"count\": 42}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 19580,
+        "reply": "The `ls` command lists 18 items in the `/home/openclaw/files/` directory.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-read": {
+        "status": "FAIL",
+        "ms": 29306,
+        "reply": "The file SOUL.md does not exist in the workspace.\n\nHowever, I can search for a similar file if you provide more context or information about where it might be located.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-write": {
+        "status": "FAIL",
+        "ms": 19568,
+        "reply": "The write tool call failed due to a permission error. The /workspace directory does not exist.\n\n{\"name\": \"mkdir\", \"parameters\": {\"path\":\"/workspace\"}}",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 26175,
+        "reply": "The file bench-chain.txt contains the text: verify-abc-123",
+        "tools": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "FAIL",
+        "ms": 26127,
+        "reply": "local/llama3.1:8b",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "PASS",
+        "ms": 26406,
+        "reply": "The content of the file bench-edit.txt is now 'version-2'.",
+        "tools": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 28249,
+        "reply": "I was unable to find the files SOUL.md and bench-summary.txt in your workspace. Please make sure they exist before I can perform the operations you requested.\n\nIf you need assistance with creating these files or making them accessible in your workspace, please let me know how I can help.",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      }
+    },
+    "granite4.1:8b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 20917,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 9306,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 10581,
+        "reply": "{\n    \"status\": \"ok\",\n    \"count\": 42\n}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "FAIL",
+        "ms": 43286,
+        "reply": "I have listed the contents of the current working directory. What would you like to do next? For example, I can read a specific file, edit a file, fetch web content, or run a shell command. Please let me know your request.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-read": {
+        "status": "PASS",
+        "ms": 41262,
+        "reply": "I understand my role as **Claw**, the AI assistant for the PicoCluster hardware appliance. I will execute tasks using the available tools and provide concise, plain\u2011language results without describing alternatives or invoking session/node management functions. How may I assist you today?",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-write": {
+        "status": "PASS",
+        "ms": 40024,
+        "reply": "The file **bench\u2011write.txt** has been created (or overwritten) with 11\u202fbytes of content. Let me know if there\u2019s anything else you\u2019d like to do!",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "FAIL",
+        "ms": 48543,
+        "reply": "The requested file **`/home/openclaw/files/bench-chain.txt`** does not exist in the current working directory, resulting in an \u201cENOENT: no such file or directory\u201d error. Please verify the path and ensure the file is present before attempting to read it again. If you need assistance locating or creat",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "FAIL",
+        "ms": 39419,
+        "reply": "**Calculation**\n\n\\(2^{10} = 1024\\)\n\nSo, \\(2\\) raised to the power of \\(10\\) equals **1024**.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 39573,
+        "reply": "The file **bench\u2011edit.txt** was successfully created (or updated) with 9\u202fbytes of content. Let me know if there\u2019s anything else you\u2019d like to do!",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 36702,
+        "reply": "Hello! I'm Claw, the AI assistant for your PicoCluster hardware appliance. How may I assist you today?",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      }
+    },
+    "llama3.2:3b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 19574,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 8510,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 8909,
+        "reply": "{\"status\": \"ok\", \"count\": 42}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 12031,
+        "reply": "There are 13 items listed.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-read": {
+        "status": "FAIL",
+        "ms": 10186,
+        "reply": "The # on the first line of SOUL.md appears after the word \"My name\".",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-write": {
+        "status": "FAIL",
+        "ms": 10977,
+        "reply": "I'm unable to create the file in my workspace due to a permissions error. The directory where I'm trying to write does not exist yet.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 15404,
+        "reply": "The specified file does not exist yet. I wrote a file called bench-chain.txt with the content: verify-abc-123. The file does not exist in the current directory.",
+        "tools": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "FAIL",
+        "ms": 12598,
+        "reply": "The result of 2 to the power of 10 is 1024. \n\nWriting file bench-math.txt:\n\n1024",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 14301,
+        "reply": "The file 'bench-edit.txt' does not exist.",
+        "tools": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 9721,
+        "reply": "{\"name\": \"write\", \"parameters\": {\"path\": \"bench-summary.txt\", \"content\": \"The concept of \"soul\" is a central theme in the poem, as evident from the first line.\"}}",
+        "tools": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      }
+    },
+    "nemotron-3-nano:4b": {
+      "t1-ping": {
+        "status": "PASS",
+        "ms": 16580,
+        "reply": "pong",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-math": {
+        "status": "PASS",
+        "ms": 13935,
+        "reply": "221",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t1-json": {
+        "status": "PASS",
+        "ms": 11878,
+        "reply": "{\n  \"status\": \"ok\",\n  \"count\": 42\n}",
+        "tools": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-list": {
+        "status": "PASS",
+        "ms": 53901,
+        "reply": "There are **24** items listed under `/home/openclaw/files/`.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-read": {
+        "status": "PASS",
+        "ms": 20169,
+        "reply": "**Claw**",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t2-write": {
+        "status": "PASS",
+        "ms": 16102,
+        "reply": "I have written the file `bench-write.txt` with the content \"hello-bench\" to your workspace. The file now exists and contains exactly the text you requested.",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-write-read": {
+        "status": "PASS",
+        "ms": 24881,
+        "reply": "The file `bench-chain.txt` contains the text \"verify-abc-123\".",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t3-compute-write": {
+        "status": "PASS",
+        "ms": 18726,
+        "reply": "I have calculated 2 to the power of 10, which equals 1024, and written this number to bench-math.txt. The file contains only \"1024\".",
+        "tools": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-edit": {
+        "status": "PASS",
+        "ms": 33824,
+        "reply": "The file `bench-edit.txt` now contains: **version-2**.",
+        "tools": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "FAIL",
+        "ms": 28834,
+        "reply": "I wrote: \"Claw is the PicoCluster assistant.\"",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      }
+    }
+  }
+}

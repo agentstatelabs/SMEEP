@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smeep.dev/schemas/plan-v1.json",
+  "title": "SMEEP Plan v1",
+  "description": "Declarative description of a benchmark or workflow plan. A plan is the unit of work that smeep run executes against a model.",
+  "type": "object",
+  "required": ["schema_version", "plan", "tests"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1" },
+    "extensions": {
+      "type": "object",
+      "description": "Reserved namespace for consumer-specific data the SMEEP validator ignores. Convention: one key per consumer (e.g. `threadweaver`, `openclaw`). Stripped or carried verbatim depending on publish policy.",
+      "additionalProperties": true
+    },
+    "plan": {
+      "type": "object",
+      "required": ["id", "version", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Stable identifier. Lowercase, kebab-case. Cannot change once published."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+$",
+          "description": "Integer version. Bumped on any change to tests, prompts, scoring, or checks."
+        },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "requires": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backends": {
+              "type": "array",
+              "items": { "enum": ["ollama", "openclaw"] },
+              "description": "Backends this plan needs to run fully. Tests using a missing backend are SKIPped."
+            }
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timeout_seconds": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["pass_count"] }
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/test" }
+    }
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": ["id", "mode", "prompt", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "tier": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "mode": {
+          "enum": ["infer", "agent"],
+          "description": "infer: raw model call (Ollama). agent: tool-using call (OpenClaw)."
+        },
+        "prompt": { "type": "string" },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/check" }
+        },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "cleanup": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "File paths to remove before and after the test. {workspace} is substituted with the agent workspace."
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Per-test consumer extensions. Same convention as the top-level field.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "check": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "contains" },
+            "value": { "type": "string" },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "values"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "any_contains" },
+            "values": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "expected"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "json_object" },
+            "expected": {
+              "type": "object",
+              "description": "Required keys/values in the first JSON object found in the reply."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "min_tool_calls" },
+            "value": { "type": "integer", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "path", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "file_contains" },
+            "path": { "type": "string" },
+            "value": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "file_exists" },
+            "path": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

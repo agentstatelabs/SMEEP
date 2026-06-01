@@ -1,0 +1,72 @@
+name: Validate result PRs
+
+on:
+  pull_request:
+    paths:
+      - 'results/**/*.json'
+      - 'plans/**/*.yaml'
+      - 'schemas/**/*.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # we need base to diff added files
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime deps
+        run: pip install -r requirements.txt jsonschema
+
+      - name: Identify added/changed result files
+        id: changed
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          files=$(git diff --name-only --diff-filter=AM "$base" "$head" -- 'results/**/*.json' | tr '\n' ' ')
+          if [ -z "$files" ]; then
+            echo "files=" >> "$GITHUB_OUTPUT"
+            echo "No result files changed."
+          else
+            echo "files=$files" >> "$GITHUB_OUTPUT"
+            echo "Changed: $files"
+          fi
+
+      - name: Validate
+        if: steps.changed.outputs.files != ''
+        run: |
+          set -e
+          python -m smeep_runner.validator ${{ steps.changed.outputs.files }} --emit-comment | tee /tmp/validate.out
+
+      - name: Post metadata comment
+        if: steps.changed.outputs.files != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body;
+            try {
+              body = fs.readFileSync('/tmp/validate.out', 'utf8');
+            } catch (e) {
+              return;
+            }
+            // Strip path headers and "✓ OK" status lines so the comment is just the metadata tables.
+            const filtered = body
+              .split('\n')
+              .filter(l => !l.startsWith('── ') && l.trim() !== '✓ OK')
+              .join('\n')
+              .trim();
+            if (!filtered) return;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `<!-- smeep-validator -->\n${filtered}`,
+            });

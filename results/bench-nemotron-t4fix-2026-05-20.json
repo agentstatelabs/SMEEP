@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-05-20 23:31 UTC",
+  "models": [
+    "nemotron-3-nano:4b"
+  ],
+  "tests": [
+    {
+      "id": "t4-edit",
+      "tier": 4,
+      "name": "Write, edit, verify"
+    },
+    {
+      "id": "t4-summary",
+      "tier": 4,
+      "name": "Read + summarise"
+    }
+  ],
+  "runs": {
+    "nemotron-3-nano:4b": {
+      "t4-edit": {
+        "status": "FAIL",
+        "ms": 41432,
+        "reply": "\u26a0\ufe0f Agent couldn't generate a response. Note: some tool actions may have already been executed \u2014 please verify before retrying.",
+        "tools": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      },
+      "t4-summary": {
+        "status": "PASS",
+        "ms": 28012,
+        "reply": "I wrote: \"Claw is the dual-node AI assistant built for the PicoCluster hardware.\"",
+        "tools": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "error": null
+      }
+    }
+  }
+}

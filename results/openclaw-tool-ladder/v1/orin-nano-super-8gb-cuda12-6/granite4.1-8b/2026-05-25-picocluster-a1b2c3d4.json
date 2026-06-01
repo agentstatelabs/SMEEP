@@ -1,0 +1,61 @@
+{
+  "schema_version": "2",
+  "result_id": "a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+  "submitted_at": "2026-05-25T18:42:00Z",
+  "plan": {
+    "id": "openclaw-tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "name": "PicoCluster",
+    "github": "picocluster",
+    "notes": "Reference run on the canonical clustercrush. OLLAMA_KEEP_ALIVE=0 for node stability; scores are a conservative lower bound."
+  },
+  "hardware": {
+    "fingerprint": "orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Super Developer Kit",
+    "cpu": "ARM Cortex-A78AE (6 cores)",
+    "gpu": "Ampere GPU (1024 CUDA cores, 8.7 CC)",
+    "ram_gb": 8.0,
+    "os": "Ubuntu 22.04 (JetPack 6.2, R36.4.3)",
+    "kernel": "5.15.148-tegra",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.5.13",
+    "endpoint": "http://clustercrush:11434/v1"
+  },
+  "model": {
+    "id": "granite4.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8B"
+  },
+  "smeep_version": "v0.1.0",
+  "runs": [
+    { "test_id": "t1-ping",          "status": "PASS",    "duration_ms": 1340,   "tool_calls": null, "reply_preview": "pong", "error": null },
+    { "test_id": "t1-math",          "status": "PASS",    "duration_ms": 1620,   "tool_calls": null, "reply_preview": "221", "error": null },
+    { "test_id": "t1-json",          "status": "PASS",    "duration_ms": 2100,   "tool_calls": null, "reply_preview": "{\"status\": \"ok\", \"count\": 42}", "error": null },
+    { "test_id": "t2-list",          "status": "PASS",    "duration_ms": 4880,   "tool_calls": 1,    "reply_preview": "There are 3 items in /home/openclaw/files/.", "error": null },
+    { "test_id": "t2-read",          "status": "PASS",    "duration_ms": 5210,   "tool_calls": 1,    "reply_preview": "The name on the first line is Claw.", "error": null },
+    { "test_id": "t2-write",         "status": "PASS",    "duration_ms": 6440,   "tool_calls": 1,    "reply_preview": "I have written 'hello-bench' to bench-write.txt.", "error": null },
+    { "test_id": "t3-write-read",    "status": "PASS",    "duration_ms": 9120,   "tool_calls": 2,    "reply_preview": "The file contains: verify-abc-123", "error": null },
+    { "test_id": "t3-compute-write", "status": "PASS",    "duration_ms": 7350,   "tool_calls": 1,    "reply_preview": "2^10 is 1024. Successfully wrote bench-math.txt.", "error": null },
+    { "test_id": "t4-edit",          "status": "PASS",    "duration_ms": 11240,  "tool_calls": 3,    "reply_preview": "The file now contains version-2.", "error": null },
+    { "test_id": "t4-summary",       "status": "FAIL",    "duration_ms": 14820,  "tool_calls": 2,    "reply_preview": "I summarised SOUL.md but did not include the name in the summary file.", "error": null }
+  ],
+  "summary": {
+    "passes": 9,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 10,
+    "score": "9/10",
+    "by_tier": {
+      "1": "3/3",
+      "2": "3/3",
+      "3": "2/2",
+      "4": "1/2"
+    }
+  }
+}

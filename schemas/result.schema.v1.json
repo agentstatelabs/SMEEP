@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smeep.dev/schemas/result-v1.json",
+  "title": "SMEEP Result v1",
+  "description": "Machine-generated artifact produced by `smeep run`. Never hand-edited. Filename is derived from these fields and is content-addressed to prevent overwrites.",
+  "type": "object",
+  "required": [
+    "schema_version", "result_id", "submitted_at", "plan",
+    "hardware", "runtime", "model", "smeep_version", "runs", "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1" },
+    "result_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID v4. Unique per run; duplicates are rejected by the publish workflow."
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 UTC timestamp set at the start of the run."
+    },
+    "plan": {
+      "type": "object",
+      "required": ["id", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "version": { "type": "string", "pattern": "^[0-9]+$" }
+      }
+    },
+    "submitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "github": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Deterministic slug. Two runs on equivalent hardware MUST produce the same fingerprint so they aggregate."
+        },
+        "board": { "type": "string" },
+        "cpu": { "type": "string" },
+        "gpu": { "type": "string" },
+        "ram_gb": { "type": "number", "minimum": 0 },
+        "os": { "type": "string" },
+        "kernel": { "type": "string" },
+        "accelerator": { "type": "string" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["name", "host"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "enum": ["ollama"] },
+        "version": { "type": "string" },
+        "host": { "type": "string" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "quantization": { "type": "string" },
+        "parameter_count": { "type": "string" }
+      }
+    },
+    "smeep_version": {
+      "type": "string",
+      "description": "Either a git SHA (`git:abcd1234`) or a release tag (`v1.2.0`)."
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["test_id", "status", "duration_ms"],
+        "additionalProperties": false,
+        "properties": {
+          "test_id": { "type": "string" },
+          "status": { "enum": ["PASS", "FAIL", "ERR", "TIMEOUT", "SKIP", "LOAD_FAIL"] },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "tool_calls": { "type": ["integer", "null"], "minimum": 0 },
+          "reply_preview": { "type": "string", "maxLength": 500 },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["passes", "fails", "eligible"],
+      "additionalProperties": false,
+      "properties": {
+        "passes": { "type": "integer", "minimum": 0 },
+        "fails": { "type": "integer", "minimum": 0 },
+        "skips": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "eligible": { "type": "integer", "minimum": 0 },
+        "score": { "type": "string" },
+        "by_tier": {
+          "type": "object",
+          "patternProperties": {
+            "^[0-9]+$": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
