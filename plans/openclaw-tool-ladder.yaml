@@ -15,7 +15,7 @@ plan:
     T3 — two-step tool chains (write+read, compute+write).
     T4 — harder chains with intermediate state (edit+verify, read+summarise+write).
   authors:
-    - PicoCluster
+    - AgentStateLabs
   requires:
     backends: [ollama, openclaw]
   defaults:

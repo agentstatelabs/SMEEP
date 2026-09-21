@@ -88,7 +88,7 @@ registered in the SMEEP `plans/` directory via a PR.
 ### 4. Promote a custom plan to the SMEEP library
 
 From a saved custom plan, **Promote** opens a pre-filled PR against
-`picocluster/SMEEP`:
+`agentstatelabs/SMEEP`:
 
 - Branch: `plan/<plan-id>-v<version>`
 - File: `plans/<plan-id>.yaml`
@@ -198,7 +198,7 @@ Three sources for the public plan list:
 
 | Source | Pros | Cons |
 |---|---|---|
-| **GitHub raw + index** | Zero infra. Fetch `https://raw.githubusercontent.com/picocluster/SMEEP/main/plans/<id>.yaml` on demand; index via the contents API. | Unauth API rate limit (60/hr); use a token or cache. |
+| **GitHub raw + index** | Zero infra. Fetch `https://raw.githubusercontent.com/agentstatelabs/SMEEP/main/plans/<id>.yaml` on demand; index via the contents API. | Unauth API rate limit (60/hr); use a token or cache. |
 | **Git clone** | Robust, offline-tolerant. | Heavier disk; needs `git`. |
 | **Local SMEEP checkout** (`SMEEP_HOME` env var) | Free; ideal for Claw installs that already ship SMEEP. | Only works when present. |
 

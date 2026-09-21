@@ -383,8 +383,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     ps = sub.add_parser("submit", help="Validate a result and open a PR")
     ps.add_argument("result", help="Path to result JSON")
-    ps.add_argument("--repo", default="picocluster/SMEEP",
-                    help="Upstream repo (default: picocluster/SMEEP)")
+    ps.add_argument("--repo", default="agentstatelabs/SMEEP",
+                    help="Upstream repo (default: agentstatelabs/SMEEP)")
     ps.add_argument("--yes", "-y", action="store_true",
                     help="Skip confirmation prompt")
     ps.set_defaults(func=cmd_submit)

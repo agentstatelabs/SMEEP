@@ -75,8 +75,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a run, propose a new te
 
 ## Related projects
 
-- [PicoCluster Claw](https://github.com/picocluster/PicoCluster-Claw) — the hardware/software appliance SMEEP was extracted from. Ships a validated SMEEP model set on a 2-node cluster.
-- [OpenClaw](https://github.com/openclaw/openclaw) — the agent/tool gateway the bench scripts exercise.
+- [OpenClaw](https://github.com/openclaw/openclaw) — the agent/tool gateway the agent-mode tests exercise. Only needed for `mode: agent` tests; inference-only tests run against plain Ollama.
 
 ## License
 

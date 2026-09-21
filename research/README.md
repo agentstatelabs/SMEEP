@@ -6,10 +6,10 @@ Every result here is reproducible. Every script is in this repo.
 This is not marketing material. It's a lab notebook — honest about failures, clear
 about methodology, open to correction.
 
-**The PicoCluster Claw is the SMEEP reference platform** — a two-node appliance
-(Jetson Orin Nano CUDA + Raspberry Pi 5) that gives a consistent, always-on substrate
-for this work. But the scripts run anywhere Ollama does. If you've run them on your
-hardware, [contribute your results](../../CONTRIBUTING.md).
+**The Jetson Orin Nano Super is the primary target** — an 8GB CUDA board that is
+cheap, quiet, and fast enough to run a 4–8B model as an always-on agent. The scripts
+run anywhere Ollama does, on any SBC or desktop. If you've run them on your hardware,
+[contribute your results](../CONTRIBUTING.md).
 
 ---
 
@@ -77,4 +77,4 @@ All benchmark scripts are in [`scripts/`](../../scripts/):
 ---
 
 *SMEEP — Small Model Experimentation and Evaluation Project*  
-*Started May 2026 · [PicoCluster](https://picocluster.com) · [Contribute](../../CONTRIBUTING.md)*
+*Started May 2026 · [AgentStateLabs](https://agentstatelabs.com) · [Contribute](../CONTRIBUTING.md)*
