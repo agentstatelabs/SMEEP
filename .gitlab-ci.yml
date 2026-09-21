@@ -1,4 +1,4 @@
-# CI for SMEEP (benchmark methodology, result archive, and website/).
+# CI for SMEEP (benchmark methodology and result archive).
 #
 # Two jobs that matter: a leak-scan-gated publish to the public GitHub mirror,
 # and a guard that makes sure this pipeline is never silently empty.

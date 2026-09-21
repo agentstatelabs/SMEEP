@@ -19,7 +19,7 @@ Current canonical results:
 
 ### Legacy results (predate the format — kept as historical record)
 
-Files directly in `results/` and under `results/website-audit/` were produced
+Files directly in `results/` were produced
 by the pre-SMEEP `bench-openclaw.py` / `bench-claw.py` scripts before the
 declarative plan format and content-addressed paths existed. They are:
 

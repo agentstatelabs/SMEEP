@@ -21,10 +21,14 @@ SMEEP is designed to answer those questions, in the open, with full configs and 
 ## What's here
 
 ```
-bench/                  # Benchmark scripts (T1–T4 ladder, capability suite, workflow suite)
-results/                # Raw JSON output, indexed by hardware × date × model set
+smeep                   # CLI entry point — `./smeep run <plan> --model <model>`
+smeep_runner/           # Plan runner, hardware fingerprinting, result validator
+plans/                  # Declarative test plans (YAML), versioned
+schemas/                # JSON Schema for plans and results
+results/                # Result archive, content-addressed by plan × version × hardware × model
+bench/                  # Legacy bench scripts, pre-dating the plan format
 research/               # Methodology notes, quantization studies, hardware deep-dives
-website/                # Astro site — public results, methodology, model recommendations
+docs/                   # Publishing flow and design notes
 ```
 
 See [results/INDEX.md](results/INDEX.md) for the current results catalog.
