@@ -22,8 +22,3 @@ Thumbs.db
 
 # Local results (raw scratch — promote to results/ when ready)
 results/scratch/
-
-# leak-scan per-repo overrides — distributed via the LEAKSCAN_LOCAL CI
-# file variable, never committed (it can carry internal host/email patterns).
-.leakscan.local
-.git/leak-scan/

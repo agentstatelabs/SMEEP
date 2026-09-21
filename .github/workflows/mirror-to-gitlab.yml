@@ -1,0 +1,43 @@
+# Mirror this repo to GitLab.
+#
+# GitHub is canonical for SMEEP: issues, PRs, and the result archive all live
+# here, because the project's primary input is result submissions from people
+# who have no account on our GitLab. GitLab keeps a copy on our own
+# infrastructure for redundancy — it is downstream and read-only.
+#
+# Requires one repository secret:
+#   GITLAB_PUSH_URL — https://<user>:<token>@gitlab.agentstatelabs.com/labs/smeep.git
+#                     (token needs write_repository; main must allow force push,
+#                     or the mirror will reject any rewritten history)
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    # Skip on forks — they have no access to the secret and would fail every push.
+    if: github.repository == 'agentstatelabs/SMEEP'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitLab
+        env:
+          GITLAB_PUSH_URL: ${{ secrets.GITLAB_PUSH_URL }}
+        run: |
+          if [ -z "$GITLAB_PUSH_URL" ]; then
+            echo "::warning::GITLAB_PUSH_URL not set — mirror skipped."
+            exit 0
+          fi
+          git push --force "$GITLAB_PUSH_URL" "HEAD:refs/heads/main"
+          git push --force --tags "$GITLAB_PUSH_URL"
