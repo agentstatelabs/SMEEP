@@ -3,13 +3,13 @@
 **Hardware:** Jetson Orin Nano Super 8GB — MAXN mode (15W), CUDA, Ollama  
 **Date range:** May 19–26, 2026  
 **Scripts:** `bench-openclaw.py` (T1–T4), `bench-claw.py` v1 and v2 (cap+workflow)  
-**Raw data:** [`results/`](../../../results/) — all JSON files linked below
+**Raw data:** [`results/`](../../results/) — all JSON files linked below
 
 ---
 
 ## T1–T4 Tool-Call Ladder
 
-*Source: [`results/bench-final-2026-05-19.json`](../../../results/bench-final-2026-05-19.json)*
+*Source: [`results/bench-final-2026-05-19.json`](../../results/bench-final-2026-05-19.json)*
 
 Full ladder run across 5 models. Each tier has 2 test cases; maximum score 10/10.
 
@@ -22,7 +22,7 @@ Full ladder run across 5 models. Each tier has 2 test cases; maximum score 10/10
 | llama3.2:3b | ✅ | ⚠️ | ❌ | ❌ | **5/10** | 8,957 | ❌ Below threshold |
 
 *nemotron T4 re-test after check fix: 9/10 confirmed.*  
-*See: [`results/bench-nemotron-t4fix-2026-05-20.json`](../../../results/bench-nemotron-t4fix-2026-05-20.json)*
+*See: [`results/bench-nemotron-t4fix-2026-05-20.json`](../../results/bench-nemotron-t4fix-2026-05-20.json)*
 
 **Validated threshold:** T2+ required. granite, nemotron, qwen3.5 all qualify.
 
@@ -34,7 +34,7 @@ high structured accuracy but lower natural-language flexibility.
 
 ## Cap+Workflow Suite — v1 (No Tool Context)
 
-*Source: [`results/bench-claw-crush-2026-05-21.json`](../../../results/bench-claw-crush-2026-05-21.json)*
+*Source: [`results/bench-claw-crush-2026-05-21.json`](../../results/bench-claw-crush-2026-05-21.json)*
 
 30 tasks: 14 capability tests + 16 workflow tasks. No tool context injection.
 
@@ -58,7 +58,7 @@ tool documentation in the prompt.
 
 ## Cap+Workflow Suite — v2 (With Tool Context)
 
-*Source: [`results/bench-claw-crush-v2-2026-05-25.log`](../../../results/bench-claw-crush-v2-2026-05-25.log)*  
+*Source: [`results/bench-claw-crush-v2-2026-05-25.log`](../../results/bench-claw-crush-v2-2026-05-25.log)*  
 *Run date: 2026-05-25/26*
 
 Same 30 tasks. All 6 models including 7B and 3.8B tiers. Tool context injected on every
@@ -170,18 +170,18 @@ Mac results answer: "Does model scale solve what architecture can't?"
 
 ```bash
 # T1–T4 ladder (replace model with any Ollama-available model)
-python3 scripts/bench-openclaw.py \
+python3 bench/bench-openclaw.py \
     --models granite4.1:8b nemotron-3-nano:4b qwen3.5:4b \
     --output results/my-t1t4.json
 
 # Cap+workflow with tool context
-python3 scripts/bench-claw.py \
+python3 bench/bench-claw.py \
     --models granite4.1:8b qwen2.5:7b \
     --task-delay 2.0 \
     --output results/my-claw.json
 
 # Compare two runs
-python3 scripts/compare-bench.py results/my-claw.json results/bench-claw-crush-v2-2026-05-25.log
+python3 bench/compare-bench.py results/my-claw.json results/bench-claw-crush-v2-2026-05-25.log
 ```
 
 Requires OpenClaw running and accessible. All models must be available via Ollama.  
@@ -198,4 +198,4 @@ See [methodology](methodology.md) for full setup and flag documentation.
 ---
 
 *Part of [SMEEP — Small Model Experimentation and Evaluation Project](../README.md).*  
-*Raw data: [`results/`](../../../results/) · Scripts: [`scripts/`](../../../scripts/)*
+*Raw data: [`results/`](../../results/) · Scripts: [`bench/`](../../bench/)*

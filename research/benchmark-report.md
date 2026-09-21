@@ -446,7 +446,7 @@ python3 scripts/bench-claw.py \
     --output results/my-bench.json
 ```
 
-Full methodology: [docs/research/benchmarks/methodology.md](research/benchmarks/methodology.md)
+Full methodology: [docs/research/benchmarks/methodology.md](benchmarks/methodology.md)
 
 ### Context optimization that enabled these scores
 

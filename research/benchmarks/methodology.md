@@ -5,7 +5,7 @@
 `bench-openclaw.py` asks: *Can this model reliably make tool calls?*  
 `bench-claw.py` asks: *Can this model interpret a real user request and act on it?*
 
-Both scripts are in [`scripts/`](../../../scripts/) and run anywhere Ollama is installed.
+Both scripts are in [`bench/`](../../bench/) and run anywhere Ollama is installed.
 
 ---
 
@@ -36,13 +36,13 @@ that can't reliably make a single tool call won't survive the 30-task suite.
 
 ```bash
 # On the cluster node (or any host with Ollama)
-python3 scripts/bench-openclaw.py --model granite4.1:8b
+python3 bench/bench-openclaw.py --model granite4.1:8b
 
 # Test multiple models
-python3 scripts/bench-openclaw.py --models granite4.1:8b nemotron-3-nano:4b qwen3.5:4b
+python3 bench/bench-openclaw.py --models granite4.1:8b nemotron-3-nano:4b qwen3.5:4b
 
 # Save results
-python3 scripts/bench-openclaw.py --models granite4.1:8b --output results/my-bench.json
+python3 bench/bench-openclaw.py --models granite4.1:8b --output results/my-bench.json
 ```
 
 Requires: Python 3.8+, Ollama running at `http://localhost:11434` by default.
@@ -116,21 +116,21 @@ Orin Nano v1 (no context) vs v2 (with context) for granite4.1:8b: **4/30 → 12/
 
 ```bash
 # Full 30-task suite against one model
-python3 scripts/bench-claw.py --model granite4.1:8b
+python3 bench/bench-claw.py --model granite4.1:8b
 
 # Run against multiple models
-python3 scripts/bench-claw.py --models granite4.1:8b qwen3.5:4b nemotron-3-nano:4b
+python3 bench/bench-claw.py --models granite4.1:8b qwen3.5:4b nemotron-3-nano:4b
 
 # With task delay (recommended to avoid cron session lock race)
-python3 scripts/bench-claw.py --models granite4.1:8b --task-delay 2.0
+python3 bench/bench-claw.py --models granite4.1:8b --task-delay 2.0
 
 # For models via LiteLLM proxy (e.g., Mac Apple Silicon)
-python3 scripts/bench-claw.py --models mac/qwen2.5:14b \
+python3 bench/bench-claw.py --models mac/qwen2.5:14b \
     --ollama-url http://192.0.2.10:11434 \
     --no-preload
 
 # Save results
-python3 scripts/bench-claw.py --models granite4.1:8b --output results/my-bench.json
+python3 bench/bench-claw.py --models granite4.1:8b --output results/my-bench.json
 ```
 
 ### Known issues
@@ -149,7 +149,7 @@ bench prompts have been updated to use this.
 
 ```bash
 # Side-by-side comparison of two bench runs
-python3 scripts/compare-bench.py results/bench-a.json results/bench-b.json
+python3 bench/compare-bench.py results/bench-a.json results/bench-b.json
 ```
 
 ---

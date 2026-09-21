@@ -156,7 +156,8 @@ plan PR first (it's short), then submit results against the merged plan.
 
 When you open a results PR, GitHub Actions runs:
 
-1. **JSON Schema validation** against `schemas/result.schema.json`.
+1. **JSON Schema validation** against the versioned schema named by the
+   result's own `schema_version` (`schemas/result.schema.v2.json`, …).
 2. **Plan existence**: the `plan.id` + `plan.version` referenced must
    exist in `plans/`.
 3. **Filename matches metadata**: path segments must match `plan.id`,

@@ -177,4 +177,4 @@ See also: [Context optimization](context-optimization.md)
 ---
 
 *Part of [SMEEP — Small Model Experimentation and Evaluation Project](README.md).*  
-*Corrections and additional measurements welcome — [open a PR](../../CONTRIBUTING.md).*
+*Corrections and additional measurements welcome — [open a PR](../CONTRIBUTING.md).*

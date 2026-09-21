@@ -50,7 +50,7 @@ run anywhere Ollama does, on any SBC or desktop. If you've run them on your hard
 
 Found something we got wrong? Ran this on different hardware? Got results we should add?
 
-See **[CONTRIBUTING.md](../../CONTRIBUTING.md)** — the short version:
+See **[CONTRIBUTING.md](../CONTRIBUTING.md)** — the short version:
 
 1. Fork the repo
 2. Add your results or corrections under `docs/research/`
@@ -64,7 +64,7 @@ spec and the command you ran is enough. We'll incorporate it.
 
 ## Scripts
 
-All benchmark scripts are in [`scripts/`](../../scripts/):
+All benchmark scripts are in [`bench/`](../bench/):
 
 | Script | What it tests | How to run |
 |--------|--------------|-----------|
