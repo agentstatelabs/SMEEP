@@ -1,0 +1,48 @@
+name: Site
+
+# Publishes site/ to GitHub Pages. The site has no build step: what is
+# committed under site/ is exactly what is served. Pull requests run the same
+# check without deploying, and aren't filtered by path, so `site` can become a
+# required check later -- a check that never runs never passes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - scripts/check-site.py
+      - .github/workflows/site.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every file the pages reference exists
+        run: python3 scripts/check-site.py site
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
