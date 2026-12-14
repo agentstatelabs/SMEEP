@@ -174,4 +174,4 @@ python3 bench/compare-bench.py results/bench-a.json results/bench-b.json
 
 ---
 
-*Part of [SMEEP — Small Model Experimentation and Evaluation Project](../README.md).*
+*Part of [SMEEP — Small Model Evaluation and Experimentation Platform](../README.md).*

@@ -157,5 +157,5 @@ full prefill, including system prompt, history, and tools.
 
 ---
 
-*Part of [SMEEP — Small Model Experimentation and Evaluation Project](README.md).*  
+*Part of [SMEEP — Small Model Evaluation and Experimentation Platform](README.md).*  
 *See also: [Quantization guide](quantization.md) · [Hardware: Orin Nano](hardware/orin-nano.md)*

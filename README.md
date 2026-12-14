@@ -1,6 +1,6 @@
 # SMEEP
 
-**Small Model Experimentation and Evaluation Project**
+**Small Model Evaluation and Experimentation Platform**
 
 A community project for evaluating small (≤24B) language models on real, tool-using workloads — the kind of things you'd actually run on edge hardware like a Raspberry Pi 5, a Jetson Orin Nano, or an Odroid H4. SMEEP focuses on **tool-calling reliability**, **workflow correctness**, and **honest reporting of what small models can and cannot do** on constrained devices.
 
@@ -36,7 +36,7 @@ See [results/INDEX.md](results/INDEX.md) for the current results catalog.
 ## The benchmarks
 
 - **`bench/bench-openclaw.py`** — T1–T4 tool-calling ladder.
-  T1 ping → T2 single tool → T3 JSON args → T4 multi-step chain.
+  T1 raw inference → T2 single tool call → T3 two-step chain → T4 chain with intermediate state.
   Source of truth for model selection on a given platform.
 
 - **`bench/bench-claw.py`** — Capability + workflow suites.

@@ -197,5 +197,5 @@ See [methodology](methodology.md) for full setup and flag documentation.
 
 ---
 
-*Part of [SMEEP — Small Model Experimentation and Evaluation Project](../README.md).*  
+*Part of [SMEEP — Small Model Evaluation and Experimentation Platform](../README.md).*  
 *Raw data: [`results/`](../../results/) · Scripts: [`bench/`](../../bench/)*

@@ -1,4 +1,4 @@
-# SMEEP — Small Model Experimentation and Evaluation Project
+# SMEEP — Small Model Evaluation and Experimentation Platform
 
 A living collection of findings from running small-model AI agents on real hardware.
 Every result here is reproducible. Every script is in this repo.
@@ -76,5 +76,5 @@ All benchmark scripts are in [`bench/`](../bench/):
 
 ---
 
-*SMEEP — Small Model Experimentation and Evaluation Project*  
+*SMEEP — Small Model Evaluation and Experimentation Platform*  
 *Started May 2026 · [AgentStateLabs](https://agentstatelabs.com) · [Contribute](../CONTRIBUTING.md)*

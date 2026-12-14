@@ -396,7 +396,7 @@ nemotron-3-nano:4b at 9/10 is the recommended fast alternative — 4B parameters
 
 **Script:** `bench-claw.py` (30 tasks across cap and workflow suites)  
 **Date:** May 2026  
-**SMEEP:** [Small Model Experimentation and Evaluation Project](https://github.com/agentstatelabs/SMEEP)
+**SMEEP:** [Small Model Evaluation and Experimentation Platform](https://github.com/agentstatelabs/SMEEP)
 
 30 tasks that test real-world agent behavior: natural-language exec, web research, scheduling, file operations, and multi-tool chains. Every task is something a real user would type.
 

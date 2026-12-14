@@ -132,4 +132,4 @@ In the PicoCluster Claw, the H4 runs these services so the Jetson can focus on i
 
 ---
 
-*Part of [SMEEP — Small Model Experimentation and Evaluation Project](../README.md).*
+*Part of [SMEEP — Small Model Evaluation and Experimentation Platform](../README.md).*

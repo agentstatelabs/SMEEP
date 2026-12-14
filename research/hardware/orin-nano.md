@@ -124,4 +124,4 @@ follow explicit tool instructions but struggle when the user doesn't name the to
 
 ---
 
-*Part of [SMEEP — Small Model Experimentation and Evaluation Project](../README.md).*
+*Part of [SMEEP — Small Model Evaluation and Experimentation Platform](../README.md).*

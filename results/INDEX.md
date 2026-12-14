@@ -1,5 +1,5 @@
 # SMEEP Results Index
-## Small Model Experimentation and Evaluation Project
+## Small Model Evaluation and Experimentation Platform
 
 This directory holds two distinct generations of results:
 

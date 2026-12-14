@@ -359,7 +359,7 @@ def cmd_version(_: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="smeep",
-        description="Small Model Experimentation and Evaluation Project — plan runner.",
+        description="Small Model Evaluation and Experimentation Platform — plan runner.",
     )
     sub = p.add_subparsers(dest="command", required=True)
 
