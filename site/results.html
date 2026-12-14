@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results — SMEEP</title>
+<meta name="description" content="Every published SMEEP run: which small models pass which tool-calling tests, on which hardware, with the raw result behind each row.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#647AB4">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMEEP">
+<meta property="og:title" content="SMEEP results">
+<meta property="og:description" content="Which small models pass which tool-calling tests, on which hardware. Every run, with its raw output.">
+<meta property="og:url" content="https://agentstatelabs.github.io/SMEEP/results.html">
+<meta property="og:image" content="https://agentstatelabs.github.io/SMEEP/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The SMEEP sheep on a periwinkle background">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SMEEP home">
+      <img src="apple-touch-icon.png" alt="" width="34" height="34">
+      <span>SMEEP</span>
+    </a>
+    <nav class="top" aria-label="Site">
+      <a href="./#ladder">The ladder</a>
+      <a class="keep" href="results.html" aria-current="page">Results</a>
+      <a href="./#run">Run it</a>
+      <a href="./#contribute">Contribute</a>
+      <a class="gh" href="https://github.com/agentstatelabs/SMEEP">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Results</h1>
+      <p class="section-intro">Every run anyone has published, straight from the repo. Click a row to see each test: what the model said, which tools it called, and why it passed or failed. Each run links to its raw result file.</p>
+    </div>
+  </section>
+
+  <section class="block" style="border-top: 0; padding-top: 8px;">
+    <div class="wrap">
+      <form class="controls" id="controls" onsubmit="return false">
+        <label>Plan <select id="f-plan"></select></label>
+        <label>Hardware <select id="f-hw"><option value="">All hardware</option></select></label>
+        <label>Model <input id="f-q" type="search" placeholder="e.g. qwen" autocomplete="off" spellcheck="false"></label>
+      </form>
+      <p class="plan-about" id="plan-about"></p>
+      <p class="tally" id="tally" aria-live="polite"></p>
+      <div id="out"><p class="tally">Loading results…</p></div>
+      <noscript>
+        <div class="empty"><p>This page needs JavaScript to sort and filter.</p>
+        <p>The raw results are in <a href="https://github.com/agentstatelabs/SMEEP/tree/main/results">results/ on GitHub</a>.</p></div>
+      </noscript>
+      <p class="caption" id="generated"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="favicon-32.png" alt="" width="28" height="28">
+    <span>SMEEP · an <a href="https://agentstatelabs.com">AgentStateLabs</a> project</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/agentstatelabs/SMEEP">GitHub</a>
+    <a href="https://github.com/agentstatelabs/SMEEP/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a href="https://github.com/agentstatelabs/SMEEP/blob/main/LICENSE">Apache 2.0</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Everything shown here comes from results people submit by pull request,
+  // so it is only ever inserted as text (textContent / text nodes), never as HTML.
+
+  var REPO_FILE = 'https://github.com/agentstatelabs/SMEEP/blob/main/';
+  var DEFAULT_PLAN = 'tool-ladder';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function h(tag, props) {
+    var n = document.createElement(tag);
+    if (props) for (var k in props) {
+      if (props[k] == null) continue;
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'class') n.className = props[k];
+      else n.setAttribute(k, props[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var kid = arguments[i];
+      if (kid == null || kid === false) continue;
+      n.append(kid);  // strings become text nodes
+    }
+    return n;
+  }
+
+  var doc = null;
+  var state = { plan: '', hw: '', q: '', sort: 'score' };
+  var open = {};
+
+  // ── helpers ────────────────────────────────────────────────────────────
+  function ratio(r) { var s = r.summary; return s.eligible ? s.passes / s.eligible : 0; }
+  function totalMs(r) {
+    return r.runs.reduce(function (t, x) { return x.status === 'SKIP' ? t : t + (x.duration_ms || 0); }, 0);
+  }
+  function secs(ms) { return ms < 10000 ? (ms / 1000).toFixed(1) + ' s' : Math.round(ms / 1000) + ' s'; }
+  function hwName(hw) {
+    // Macs report a model identifier like "Mac17,14"; the chip says more.
+    if (hw.board && /^[A-Za-z]+\d+,\d+$/.test(hw.board) && hw.cpu) return hw.cpu;
+    return hw.board || hw.cpu || hw.fingerprint;
+  }
+  function hwLine(hw) {
+    var bits = [];
+    if (hw.ram_gb) bits.push(hw.ram_gb + ' GB');
+    if (hw.accelerator) bits.push(hw.accelerator);
+    return bits.join(' · ');
+  }
+  function submitter(r) {
+    var s = r.submitter || {};
+    if (s.github && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(s.github)) {
+      return h('a', { href: 'https://github.com/' + s.github, text: s.github });
+    }
+    return s.name || s.github || 'anonymous';
+  }
+  function planOf(r) { return doc.plans[r.plan] || null; }
+  function testInfo(r, id) {
+    var p = planOf(r);
+    if (!p || p.version !== r.plan_version) return null;
+    for (var i = 0; i < p.tests.length; i++) if (p.tests[i].id === id) return p.tests[i];
+    return null;
+  }
+  function argText(v) { return JSON.stringify(String(v)); }
+
+  // ── filters ────────────────────────────────────────────────────────────
+  function readUrl() {
+    var u = new URLSearchParams(location.search);
+    state.plan = u.get('plan') || '';
+    state.hw = u.get('hw') || '';
+    state.q = u.get('q') || '';
+  }
+  function writeUrl() {
+    var u = new URLSearchParams();
+    if (state.plan && state.plan !== DEFAULT_PLAN) u.set('plan', state.plan);
+    if (state.hw) u.set('hw', state.hw);
+    if (state.q) u.set('q', state.q);
+    var qs = u.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+  }
+
+  function planIds() {
+    var counts = {};
+    doc.runs.forEach(function (r) { counts[r.plan] = (counts[r.plan] || 0) + 1; });
+    var ids = Object.keys(doc.plans);
+    Object.keys(counts).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+    return ids.sort(function (a, b) {
+      if (a === DEFAULT_PLAN) return -1;
+      if (b === DEFAULT_PLAN) return 1;
+      return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b);
+    }).map(function (id) { return { id: id, count: counts[id] || 0 }; });
+  }
+
+  function fillPlans() {
+    var sel = $('f-plan');
+    var ids = planIds();
+    sel.textContent = '';
+    ids.forEach(function (p) {
+      var meta = doc.plans[p.id];
+      var label = (meta ? meta.title + ' (' + p.id + ' v' + meta.version + ')' : p.id) +
+                  ' — ' + p.count + (p.count === 1 ? ' run' : ' runs');
+      sel.append(h('option', { value: p.id, text: label }));
+    });
+    if (!ids.some(function (p) { return p.id === state.plan; })) {
+      state.plan = ids.length ? ids[0].id : '';
+    }
+    sel.value = state.plan;
+  }
+
+  function fillHardware(runs) {
+    var sel = $('f-hw');
+    var seen = {};
+    runs.forEach(function (r) { seen[r.hardware.fingerprint] = r.hardware; });
+    sel.textContent = '';
+    sel.append(h('option', { value: '', text: 'All hardware' }));
+    Object.keys(seen).sort().forEach(function (fp) {
+      var line = hwLine(seen[fp]);
+      sel.append(h('option', { value: fp, text: hwName(seen[fp]) + (line ? ' (' + line + ')' : '') }));
+    });
+    if (state.hw && !seen[state.hw]) state.hw = '';
+    sel.value = state.hw;
+  }
+
+  // ── rendering ──────────────────────────────────────────────────────────
+  function render() {
+    writeUrl();
+    var meta = doc.plans[state.plan];
+    $('plan-about').textContent = meta ? meta.description : '';
+
+    var planRuns = doc.runs.filter(function (r) { return r.plan === state.plan; });
+    fillHardware(planRuns);
+    var q = state.q.trim().toLowerCase();
+    var runs = planRuns.filter(function (r) {
+      return (!state.hw || r.hardware.fingerprint === state.hw) &&
+             (!q || r.model.id.toLowerCase().indexOf(q) >= 0);
+    });
+
+    var sorters = {
+      score: function (a, b) { return ratio(b) - ratio(a) || totalMs(a) - totalMs(b); },
+      model: function (a, b) { return a.model.id.localeCompare(b.model.id); },
+      time: function (a, b) { return totalMs(a) - totalMs(b); },
+      date: function (a, b) { return b.submitted_at.localeCompare(a.submitted_at); }
+    };
+    runs.sort(sorters[state.sort]);
+
+    var models = {}, boards = {};
+    runs.forEach(function (r) { models[r.model.id] = 1; boards[r.hardware.fingerprint] = 1; });
+    var n = runs.length, nm = Object.keys(models).length, nb = Object.keys(boards).length;
+    $('tally').textContent = n ? n + (n === 1 ? ' run · ' : ' runs · ') + nm + (nm === 1 ? ' model · ' : ' models · ') +
+                                 nb + (nb === 1 ? ' hardware setup' : ' hardware setups') : '';
+
+    var out = $('out');
+    out.textContent = '';
+    if (!planRuns.length) { out.append(emptyPlan()); return; }
+    if (!runs.length) { out.append(h('div', { class: 'empty' }, h('p', { text: 'No runs match those filters.' }))); return; }
+    out.append(table(runs));
+  }
+
+  function emptyPlan() {
+    return h('div', { class: 'empty' },
+      h('p', { text: 'Nothing published for this plan yet. Yours could be the first.' }),
+      h('p', null, h('code', { text: './smeep run ' + state.plan + ' --model <model> --github <you>' })),
+      h('p', null, h('a', { href: './#run', text: 'How to run SMEEP and publish a result' })));
+  }
+
+  function table(runs) {
+    var tiers = {};
+    runs.forEach(function (r) { Object.keys(r.summary.by_tier || {}).forEach(function (t) { tiers[t] = 1; }); });
+    tiers = Object.keys(tiers).sort(function (a, b) { return a - b; });
+
+    function sortHead(key, label, cls) {
+      var b = h('button', { type: 'button', text: label });
+      if (state.sort === key) b.setAttribute('aria-sort', 'descending');
+      b.addEventListener('click', function () { state.sort = key; render(); });
+      return h('th', { scope: 'col', class: cls }, b);
+    }
+    var head = h('tr', null,
+      sortHead('model', 'Model'),
+      h('th', { scope: 'col', text: 'Hardware' }),
+      sortHead('score', 'Score'));
+    tiers.forEach(function (t) { head.append(h('th', { scope: 'col', class: 'hide-sm', text: 'T' + t })); });
+    head.append(sortHead('time', 'Time', 'hide-sm'), sortHead('date', 'Date', 'hide-sm'),
+                h('th', { scope: 'col', class: 'hide-sm', text: 'By' }));
+    var cols = 6 + tiers.length;
+
+    var body = h('tbody');
+    runs.forEach(function (r) {
+      var pct = Math.round(ratio(r) * 100);
+      var modelCell = h('td', null, h('span', { class: 'model-id', text: r.model.id }),
+        r.model.quantization ? h('span', { class: 'sub', text: r.model.quantization }) : null,
+        r.current ? null : h('span', { class: 'sub' }, h('span', { class: 'badge old', text: 'plan v' + r.plan_version + ', older' })));
+      var row = h('tr', { class: 'run', tabindex: '0', 'aria-expanded': open[r.result_id] ? 'true' : 'false' },
+        modelCell,
+        h('td', { title: r.hardware.fingerprint }, hwName(r.hardware), h('span', { class: 'sub', text: hwLine(r.hardware) })),
+        h('td', { class: 'score-cell' }, h('strong', { text: r.summary.score }), ' ',
+          h('span', { class: 'sub', style: 'display:inline', text: pct + '%' }),
+          h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + pct + '%' }))));
+      tiers.forEach(function (t) { row.append(h('td', { class: 'num hide-sm', text: (r.summary.by_tier || {})[t] || '–' })); });
+      row.append(h('td', { class: 'num hide-sm', text: secs(totalMs(r)) }),
+                 h('td', { class: 'num hide-sm', text: r.submitted_at.slice(0, 10) }),
+                 h('td', { class: 'hide-sm' }, submitter(r)));
+      body.append(row);
+
+      var detail = null;
+      function toggle() {
+        open[r.result_id] = !open[r.result_id];
+        row.setAttribute('aria-expanded', open[r.result_id] ? 'true' : 'false');
+        row.classList.toggle('open', !!open[r.result_id]);
+        if (open[r.result_id]) {
+          detail = h('tr', { class: 'detail' }, h('td', { colspan: String(cols) }, details(r)));
+          row.after(detail);
+        } else if (detail) { detail.remove(); detail = null; }
+      }
+      row.addEventListener('click', function (e) { if (!e.target.closest('a')) toggle(); });
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      if (open[r.result_id]) { open[r.result_id] = false; toggle(); }
+    });
+
+    return h('div', { class: 'table-wrap' }, h('table', { class: 'results' }, h('thead', null, head), body));
+  }
+
+  function details(r) {
+    var hw = r.hardware, rt = r.runtime || {};
+    function item(k, v) { return v ? h('span', null, k + ' ', h('b', { text: String(v) })) : null; }
+    var meta = h('div', { class: 'detail-meta' },
+      item('Runtime', [rt.name, rt.version].filter(Boolean).join(' ')),
+      item('Plan', r.plan + ' v' + r.plan_version),
+      item('OS', hw.os), item('Kernel', hw.kernel), item('GPU', hw.gpu), item('CPU', hw.cpu),
+      item('Hardware id', hw.fingerprint), item('SMEEP', r.smeep_version),
+      h('span', null, h('a', { href: REPO_FILE + encodeURI(r.path), text: 'Raw result file' })));
+    var wrap = h('div', null, meta);
+    if (r.submitter && r.submitter.notes) wrap.append(h('p', { class: 'plan-about', text: 'Notes: ' + r.submitter.notes }));
+
+    var list = h('div', { class: 'tests' });
+    r.runs.forEach(function (t) {
+      var info = testInfo(r, t.test_id);
+      var bits = [];
+      if (t.status !== 'SKIP') bits.push(secs(t.duration_ms || 0));
+      if (t.tool_calls != null) bits.push(t.tool_calls + (t.tool_calls === 1 ? ' tool call' : ' tool calls'));
+      var card = h('div', { class: 'test' },
+        h('div', { class: 'test-head' },
+          h('span', { class: 'badge st-' + t.status, text: t.status }),
+          h('span', { class: 'name', text: info ? info.name : t.test_id }),
+          info && info.tier ? h('span', { class: 'sub', style: 'display:inline', text: 'T' + info.tier + ' · ' + t.test_id }) : null,
+          h('span', { class: 'meta', text: bits.join(' · ') })));
+      if (t.tool_trace && t.tool_trace.length) {
+        var tr = h('div', { class: 'trace' });
+        t.tool_trace.forEach(function (c, i) {
+          var args = Object.keys(c.args || {}).map(function (k) { return k + '=' + argText(c.args[k]); }).join(', ');
+          var line = h('div', { class: c.ok ? null : 'bad-call' },
+            (i + 1) + '. ' + c.name + '(' + args + ')' + (c.ok ? '' : '  ✗ ' + (c.error || 'failed')));
+          tr.append(line);
+        });
+        card.append(tr);
+      }
+      if (t.error && t.status !== 'SKIP') card.append(h('div', { class: 'err', text: t.error }));
+      if (t.reply_preview) card.append(h('div', { class: 'reply', text: '“' + t.reply_preview + '”' }));
+      list.append(card);
+    });
+    wrap.append(list);
+    return wrap;
+  }
+
+  // ── wiring ─────────────────────────────────────────────────────────────
+  readUrl();
+  $('f-q').value = state.q;
+  $('f-plan').addEventListener('change', function (e) { state.plan = e.target.value; state.hw = ''; render(); });
+  $('f-hw').addEventListener('change', function (e) { state.hw = e.target.value; render(); });
+  $('f-q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+
+  fetch('data/results.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      doc = d;
+      fillPlans();
+      render();
+      $('generated').textContent = 'Built from the repo on ' + d.generated_at.slice(0, 10) + '. ' +
+        'Results from an older plan version are marked; they still count, but aren’t comparable with the current version.';
+    })
+    .catch(function (err) {
+      var out = $('out');
+      out.textContent = '';
+      out.append(h('div', { class: 'empty' },
+        h('p', { text: 'Couldn’t load the results (' + err.message + ').' }),
+        h('p', null, 'The raw files are in ', h('a', { href: 'https://github.com/agentstatelabs/SMEEP/tree/main/results', text: 'results/ on GitHub' }), '.')));
+    });
+})();
+</script>
+</body>
+</html>

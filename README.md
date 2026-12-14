@@ -31,7 +31,7 @@ research/               # Methodology notes, quantization studies, hardware deep
 docs/                   # Publishing flow and design notes
 ```
 
-See [results/INDEX.md](results/INDEX.md) for the current results catalog.
+Browse every published run on the [results page](https://agentstatelabs.github.io/SMEEP/results.html). [results/INDEX.md](results/INDEX.md) explains how the archive is laid out, including the older May 2026 runs.
 
 ## The benchmarks
 

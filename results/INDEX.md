@@ -1,6 +1,9 @@
 # SMEEP Results Index
 ## Small Model Evaluation and Experimentation Platform
 
+To browse results, use the [results page](https://agentstatelabs.github.io/SMEEP/results.html), which is rebuilt
+from this directory on every deploy.
+
 This directory holds two distinct generations of results:
 
 ### Canonical layout (current — `smeep run` writes here)

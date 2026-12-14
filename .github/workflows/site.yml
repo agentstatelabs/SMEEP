@@ -1,7 +1,8 @@
 name: Site
 
-# Publishes site/ to GitHub Pages. The site has no build step: what is
-# committed under site/ is exactly what is served. Pull requests run the same
+# Publishes site/ to GitHub Pages. The pages are committed as-is; the one
+# generated file is site/data/results.json, built from results/ by
+# `smeep aggregate` on every deploy. Pull requests run the same
 # check without deploying, and aren't filtered by path, so `site` can become a
 # required check later -- a check that never runs never passes.
 on:
@@ -9,6 +10,10 @@ on:
     branches: [main]
     paths:
       - site/**
+      - results/**
+      - plans/**
+      - schemas/**
+      - smeep_runner/**
       - scripts/check-site.py
       - .github/workflows/site.yml
   pull_request:
@@ -26,6 +31,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt jsonschema
+      - name: Build the results data
+        # --strict: a result that can't be shown fails the deploy instead of quietly vanishing.
+        run: python3 smeep aggregate --strict
       - name: Every file the pages reference exists
         run: python3 scripts/check-site.py site
       - uses: actions/upload-pages-artifact@v5

@@ -383,6 +383,16 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aggregate(args: argparse.Namespace) -> int:
+    from . import aggregate
+
+    count, problems = aggregate.write(REPO_ROOT, Path(args.out))
+    for p in problems:
+        print(f"skipped  {p}")
+    print(f"{count} result(s) → {args.out}")
+    return 1 if problems and args.strict else 0
+
+
 def cmd_hardware(_: argparse.Namespace) -> int:
     print(json.dumps(hardware.detect().to_dict(), indent=2))
     return 0
@@ -496,6 +506,13 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--yes", "-y", action="store_true",
                     help="Skip confirmation prompt")
     ps.set_defaults(func=cmd_submit)
+
+    pa = sub.add_parser("aggregate", help="Collect published results into one JSON file for the site")
+    pa.add_argument("--out", default=str(REPO_ROOT / "site" / "data" / "results.json"),
+                    help="Where to write it (default: site/data/results.json)")
+    pa.add_argument("--strict", action="store_true",
+                    help="Exit non-zero if any result file had to be skipped")
+    pa.set_defaults(func=cmd_aggregate)
 
     pv = sub.add_parser("version", help="Print smeep version")
     pv.set_defaults(func=cmd_version)
