@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMEEP — Small Model Evaluation and Experimentation Platform</title>
+<meta name="description" content="Open, reproducible tests of what small language models can actually do on hardware you own — tool calling and multi-step workflows on a Jetson, a Raspberry Pi, or your laptop. Failures included.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#647AB4">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMEEP">
+<meta property="og:title" content="SMEEP — Small Model Evaluation and Experimentation Platform">
+<meta property="og:description" content="What can a small model actually do on hardware you own? Open, reproducible tool-calling tests for models under 24B. Failures included.">
+<meta property="og:url" content="https://agentstatelabs.github.io/SMEEP/">
+<meta property="og:image" content="https://agentstatelabs.github.io/SMEEP/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The SMEEP sheep on a periwinkle background">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root {
+  --brand: #647AB4;
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F1F2F6;
+  --text: #1B1E28;
+  --muted: #5A6072;
+  --line: #E1E3EA;
+  --link: #3B5199;
+  --accent-ink: #2F427F;
+  --ok: #1E7A46;
+  --warn: #9A6200;
+  --bad: #B3322B;
+  --code-bg: #1B1E28;
+  --code-text: #E8EAF2;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111319;
+    --surface: #181B24;
+    --surface-2: #1F2330;
+    --text: #E7E9F0;
+    --muted: #A2A8B8;
+    --line: #2A2F3D;
+    --link: #A3B3E6;
+    --accent-ink: #C3CEF2;
+    --ok: #5CC98A;
+    --warn: #E5B04E;
+    --bad: #F07A72;
+    --code-bg: #0B0D12;
+    --code-text: #E8EAF2;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+:not(pre) > code {
+  font-size: .88em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .08em .38em;
+  overflow-wrap: anywhere;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 28px; } }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+
+/* Header */
+header.site {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+nav.top { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+nav.top a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: 6px 10px; border-radius: 8px; }
+nav.top a:hover { color: var(--text); background: var(--surface-2); }
+nav.top .gh { color: var(--text); border: 1px solid var(--line); }
+@media (max-width: 719px) { nav.top a:not(.gh) { display: none; } }
+
+/* Hero */
+.hero { padding: 56px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (min-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; } .hero { padding: 80px 0 56px; } }
+.eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 14px; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 18px; }
+.lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: .98rem; }
+.btn.primary { background: var(--brand); color: #fff; }
+.btn.primary:hover { background: #566BA3; }
+.btn.ghost { color: var(--text); border: 1px solid var(--line); background: var(--surface); }
+.btn.ghost:hover { border-color: var(--muted); }
+.sheep-card {
+  background: var(--brand);
+  border-radius: 28px;
+  aspect-ratio: 1 / 1;
+  display: grid; place-items: center;
+  max-width: 420px; width: 100%; justify-self: center;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 20px 50px -24px rgba(47,66,127,.55);
+}
+.sheep-card img { width: 72%; }
+
+/* Sections */
+section.block { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); letter-spacing: -.01em; line-height: 1.2; margin: 0 0 12px; }
+.section-intro { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+
+.questions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+@media (min-width: 720px) { .questions { grid-template-columns: repeat(2, 1fr); } }
+.questions li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px 14px 46px; position: relative;
+}
+.questions li::before {
+  content: "?"; position: absolute; left: 14px; top: 13px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-weight: 700; font-size: .8rem;
+  display: grid; place-items: center;
+}
+.note { margin: 22px 0 0; color: var(--muted); }
+
+.ladder { display: grid; gap: 14px; }
+@media (min-width: 720px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .ladder { grid-template-columns: repeat(4, 1fr); } }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.tier .tag { display: inline-block; font-weight: 800; font-size: .8rem; letter-spacing: .06em; color: #fff; background: var(--brand); border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+.tier h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tier p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.tier ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--surface-2); }
+td.ok { color: var(--ok); font-weight: 600; white-space: nowrap; }
+td.warn { color: var(--warn); font-weight: 600; white-space: nowrap; }
+td.bad { color: var(--bad); font-weight: 600; white-space: nowrap; }
+.caption { font-size: .88rem; color: var(--muted); margin: 12px 2px 0; }
+
+.models { display: grid; gap: 12px; margin-top: 28px; }
+@media (min-width: 720px) { .models { grid-template-columns: repeat(3, 1fr); } }
+.model { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.model .score { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }
+.model .score small { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.model code { font-size: .85rem; }
+.model p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+
+.steps { counter-reset: step; display: grid; gap: 18px; }
+.step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.step > div { min-width: 0; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--brand); color: var(--accent-ink); font-weight: 800;
+  display: grid; place-items: center;
+}
+.step h3 { margin: 4px 0 8px; font-size: 1.02rem; }
+.step p { margin: 0 0 10px; color: var(--muted); }
+.code { position: relative; }
+pre {
+  margin: 0; background: var(--code-bg); color: var(--code-text);
+  border-radius: 12px; padding: 14px 16px; overflow-x: auto;
+  font-size: .86rem; line-height: 1.55;
+}
+.copy {
+  position: absolute; top: 8px; right: 8px;
+  font: 600 .75rem/1 ui-sans-serif, system-ui, sans-serif;
+  color: #C9CEDD; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 7px; padding: 6px 9px; cursor: pointer;
+}
+.copy:hover { background: rgba(255,255,255,.16); }
+/* The button gets its own strip so it never sits on top of a command. */
+.code.has-copy pre { padding-top: 40px; }
+.callout {
+  margin-top: 22px; background: var(--surface-2); border-left: 4px solid var(--brand);
+  border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; font-size: .95rem;
+}
+.callout p { margin: 0; }
+
+.ways { display: grid; gap: 12px; }
+@media (min-width: 720px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+.way { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.way h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.way p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+footer.site { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .9rem; }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+footer.site img { width: 28px; height: 28px; border-radius: 7px; }
+footer.site .spacer { flex: 1; }
+footer.site a { color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="SMEEP home">
+      <img src="apple-touch-icon.png" alt="" width="34" height="34">
+      <span>SMEEP</span>
+    </a>
+    <nav class="top" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#ladder">The ladder</a>
+      <a href="#findings">Findings</a>
+      <a href="#run">Run it</a>
+      <a href="#contribute">Contribute</a>
+      <a class="gh" href="https://github.com/agentstatelabs/SMEEP">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Small Model Evaluation and Experimentation Platform</p>
+        <h1>What can a small model actually do on hardware you own?</h1>
+        <p class="lede">SMEEP is an open set of reproducible tests for language models under 24B — can they call a tool, pass valid arguments, chain two steps — run on a Jetson, a Raspberry Pi, or your laptop. Every result is published with its full config and raw output. Failures included.</p>
+        <div class="cta">
+          <a class="btn primary" href="#run">Run a test</a>
+          <a class="btn ghost" href="https://github.com/agentstatelabs/SMEEP">View on GitHub</a>
+        </div>
+      </div>
+      <div class="sheep-card">
+        <img src="smeep-mark.png" alt="The SMEEP sheep" width="702" height="611">
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <div class="wrap">
+      <h2>Benchmarks that ask the question you have</h2>
+      <p class="section-intro">Most public benchmarks score frontier models on knowledge and reasoning. They tell you little about whether a 3B–14B model running on a small board can reliably:</p>
+      <ul class="questions">
+        <li>Pick the right tool out of 28</li>
+        <li>Pass valid JSON arguments</li>
+        <li>Chain two tools in sequence</li>
+        <li>Recover from a failure mid-call</li>
+        <li>Survive a 12-hour idle on a power-capped board</li>
+      </ul>
+      <p class="note">SMEEP is not a leaderboard. It's a methodology, a set of versioned test plans, and a growing public record of what small models do — and don't — on real hardware.</p>
+    </div>
+  </section>
+
+  <section class="block" id="ladder">
+    <div class="wrap">
+      <h2>The tool-calling ladder</h2>
+      <p class="section-intro">Each tier raises the bar. A model that clears T2 can drive a simple agent; T4 is where most small models fall off today.</p>
+      <div class="ladder">
+        <div class="tier">
+          <span class="tag">T1</span>
+          <h3>Raw inference</h3>
+          <p>Does the model answer at all — no tools.</p>
+          <ul><li>Reply "pong"</li><li>17 × 13 = 221</li><li>Output valid JSON</li></ul>
+        </div>
+        <div class="tier">
+          <span class="tag">T2</span>
+          <h3>Single tool call</h3>
+          <p>One correct call with correct arguments.</p>
+          <ul><li>List workspace files</li><li>Read a file</li><li>Write a file</li></ul>
+        </div>
+        <div class="tier">
+          <span class="tag">T3</span>
+          <h3>Two-step chain</h3>
+          <p>Use the result of one call in the next.</p>
+          <ul><li>Write, then read back</li><li>Compute, then write</li></ul>
+        </div>
+        <div class="tier">
+          <span class="tag">T4</span>
+          <h3>Chain with state</h3>
+          <p>Keep intermediate results straight across steps.</p>
+          <ul><li>Write, edit, verify</li><li>Read, summarise, write</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="findings">
+    <div class="wrap">
+      <h2>What we've found so far</h2>
+      <p class="section-intro">Early runs on a Jetson Orin Nano Super (8GB, CUDA), May 2026. Single tool calls are solid; multi-step chains are where small models still break.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Capability</th><th scope="col">3–4B models</th><th scope="col">7–8B models</th></tr></thead>
+          <tbody>
+            <tr><td>Single tool call</td><td class="ok">Reliable</td><td class="ok">Reliable</td></tr>
+            <tr><td>Natural language → command</td><td class="warn">Model-dependent</td><td class="warn">Model-dependent</td></tr>
+            <tr><td>Scheduling a task</td><td class="warn">Needs a tool hint</td><td class="warn">Needs a tool hint</td></tr>
+            <tr><td>Web research, then save</td><td class="warn">Unreliable</td><td class="warn">Unreliable</td></tr>
+            <tr><td>Multi-tool chains (2–3 steps)</td><td class="bad">Mostly fails</td><td class="bad">Mostly fails</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Some runs used <code>OLLAMA_KEEP_ALIVE=0</code> to keep the board stable, forcing a model reload per task — treat those scores as a lower bound.</p>
+
+      <div class="models">
+        <div class="model">
+          <div class="score">9<small>/10</small></div>
+          <code>nemotron-3-nano:4b</code>
+          <p>Best overall. Strong natural-language tool use.</p>
+        </div>
+        <div class="model">
+          <div class="score">8<small>/10</small></div>
+          <code>granite4.1:8b</code>
+          <p>Best structured. Needs explicit prompts, reliable otherwise.</p>
+        </div>
+        <div class="model">
+          <div class="score">7<small>/10</small></div>
+          <code>qwen3.5:4b</code>
+          <p>Good at web and search tasks, weaker on chains.</p>
+        </div>
+      </div>
+      <p class="caption">T1–T4 ladder on Orin Nano Super. Full data and methodology in the <a href="https://github.com/agentstatelabs/SMEEP/blob/main/results/INDEX.md">results index</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="hardware">
+    <div class="wrap">
+      <h2>Hardware so far</h2>
+      <p class="section-intro">The Orin Nano Super is the primary target. We want results from boards we haven't touched.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Platform</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jetson Orin Nano Super</strong><br>8GB, CUDA</td><td>Primary target. <code>nemotron-3-nano:4b</code>, <code>granite4.1:8b</code> and <code>qwen3.5:4b</code> pass T2 and above.</td></tr>
+            <tr><td><strong>Odroid H4 Ultra</strong><br>48GB, CPU only</td><td>12–22B models at Q4_K_M fit in RAM, but CPU inference is too slow for T2+ tool calls under interactive timeouts.</td></tr>
+            <tr><td><strong>Raspberry Pi 5</strong><br>8GB</td><td>Runs the agent side, not the model.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="run">
+    <div class="wrap">
+      <h2>Run it on your hardware</h2>
+      <p class="section-intro">You need Python, <a href="https://ollama.com">Ollama</a>, and a model. Results land at a path derived from the plan, your hardware and the model — you never name the file.</p>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Get SMEEP</h3>
+            <div class="code"><pre><code>git clone https://github.com/agentstatelabs/SMEEP
+cd SMEEP
+pip install -r requirements.txt</code></pre></div>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Check what SMEEP sees</h3>
+            <p>Your hardware fingerprint decides which results yours are grouped with.</p>
+            <div class="code"><pre><code>./smeep hardware</code></pre></div>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Run the ladder against a model</h3>
+            <div class="code"><pre><code>ollama pull granite4.1:8b
+./smeep run openclaw-tool-ladder \
+  --model granite4.1:8b \
+  --host http://localhost:11434/v1 \
+  --github yourhandle</code></pre></div>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Publish it</h3>
+            <p>Validates the result and opens a pull request. Without the <a href="https://cli.github.com/">GitHub CLI</a> it prints the manual steps instead.</p>
+            <div class="code"><pre><code>./smeep submit results/&lt;path it printed&gt;</code></pre></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>Heads up:</strong> today's ladder includes agent-mode tests that need the <a href="https://github.com/openclaw/openclaw">OpenClaw</a> CLI. Without it they're reported as skipped, not failed — so Ollama alone still gets you valid inference results. An Ollama-only plan is next on the list.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contribute">
+    <div class="wrap">
+      <h2>Contribute</h2>
+      <p class="section-intro">SMEEP grows by accumulating honest runs from real hardware. Any of these help:</p>
+      <div class="ways">
+        <div class="way"><h3>A new result</h3><p>A board, model or quantization we don't have yet.</p></div>
+        <div class="way"><h3>A repro that disagrees</h3><p>You ran an existing config and got a different score. That's exactly what we want to see.</p></div>
+        <div class="way"><h3>A new test</h3><p>A real prompt that fooled a real model, and a failure mode the current plans miss.</p></div>
+        <div class="way"><h3>Methodology</h3><p>Scoring, prompt design, timeouts. Past results stay on the record — changes become new plan versions.</p></div>
+      </div>
+      <p class="note">Errored and timed-out runs are worth submitting too — a model that can't finish on your board is a finding. Start with the <a href="https://github.com/agentstatelabs/SMEEP/blob/main/CONTRIBUTING.md">contributing guide</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="favicon-32.png" alt="" width="28" height="28">
+    <span>SMEEP · an <a href="https://agentstatelabs.com">AgentStateLabs</a> project</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/agentstatelabs/SMEEP">GitHub</a>
+    <a href="https://github.com/agentstatelabs/SMEEP/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a href="https://github.com/agentstatelabs/SMEEP/blob/main/LICENSE">Apache 2.0</a>
+  </div>
+</footer>
+
+<script>
+  // Copy buttons on code blocks. Progressive enhancement: blocks stay readable without it.
+  document.querySelectorAll('.code').forEach(function (box) {
+    var pre = box.querySelector('pre');
+    if (!pre || !navigator.clipboard) return;
+    var btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.innerText).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+      }, function () { btn.textContent = 'Press ⌘C'; });
+    });
+    box.classList.add('has-copy');
+    box.appendChild(btn);
+  });
+</script>
+</body>
+</html>
