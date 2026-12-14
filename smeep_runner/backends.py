@@ -1,7 +1,7 @@
-"""Execution backends: ollama (mode=infer) and openclaw (mode=agent).
+"""Execution backends: ollama (mode=infer, mode=tools) and openclaw (mode=agent).
 
-Each backend exposes a single `run` function that takes (model, prompt, timeout)
-and returns (reply_text, tool_calls_or_None, duration_ms, error_or_None).
+Each backend returns (reply_text, tool_calls_or_None, duration_ms, error_or_None);
+run_tools also returns the trace of calls the model made.
 """
 
 from __future__ import annotations
@@ -62,12 +62,14 @@ def ollama_preload(host: str, model: str, timeout: int = 300) -> tuple[bool, flo
         return False, time.monotonic() - t0
 
 
-def run_infer(host: str, model: str, prompt: str, timeout: int):
+def run_infer(host: str, model: str, prompt: str, timeout: int,
+              options: dict | None = None):
     """Call Ollama /api/generate. Returns (reply, None, ms, err)."""
     root = _ollama_root(host)
-    payload = json.dumps(
-        {"model": model, "prompt": prompt, "stream": False}
-    ).encode()
+    body = {"model": model, "prompt": prompt, "stream": False}
+    if options:
+        body["options"] = options
+    payload = json.dumps(body).encode()
     req = urllib.request.Request(
         f"{root}/api/generate", data=payload,
         headers={"Content-Type": "application/json"},
@@ -84,6 +86,113 @@ def run_infer(host: str, model: str, prompt: str, timeout: int):
     except Exception as e:
         ms = int((time.monotonic() - t0) * 1000)
         return None, None, ms, str(e)
+
+
+# ── Ollama with tools (mode=tools) ───────────────────────────────────────────
+#
+# SMEEP runs the agent loop itself: offer the model tools, execute whatever it
+# calls in the test's sandbox, hand back the results, and repeat until it
+# answers without calling anything. Owning the loop is what makes tool-calling
+# tests runnable with nothing but Ollama, and what lets the result record
+# exactly which tools were called with which arguments.
+
+MAX_TRACE_ARG = 120
+
+
+def _trace_args(args) -> dict:
+    if not isinstance(args, dict):
+        return {"_raw": str(args)[:MAX_TRACE_ARG]}
+    out = {}
+    for k, v in args.items():
+        v = v if isinstance(v, str) else json.dumps(v)
+        out[str(k)] = v if len(v) <= MAX_TRACE_ARG else v[:MAX_TRACE_ARG] + "…"
+    return out
+
+
+def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
+              timeout: int, max_turns: int = 8, options: dict | None = None,
+              system: str | None = None):
+    """Drive a tool-calling conversation through Ollama /api/chat.
+
+    Returns (reply, tool_call_count, ms, err, trace). `err` is None when the
+    model finished on its own. A model that keeps calling tools past
+    `max_turns` gets err "MAX_TURNS", which the runner scores as a FAIL rather
+    than an infrastructure error: never finishing is the model's failure.
+    """
+    from . import tools as toolkit
+
+    root = _ollama_root(host)
+    offered = toolkit.definitions(tool_names)
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": prompt})
+
+    trace: list[dict] = []
+    calls = 0
+    reply = ""
+    t0 = time.monotonic()
+    deadline = t0 + timeout
+
+    def elapsed_ms() -> int:
+        return int((time.monotonic() - t0) * 1000)
+
+    for _ in range(max_turns):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return None, calls, elapsed_ms(), "TIMEOUT", trace
+        body = {"model": model, "messages": messages, "tools": offered, "stream": False}
+        if options:
+            body["options"] = options
+        req = urllib.request.Request(
+            f"{root}/api/chat", data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=max(1, remaining)) as r:
+                data = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            return None, calls, elapsed_ms(), f"HTTP {e.code}: {detail}", trace
+        except urllib.error.URLError as e:
+            err = "TIMEOUT" if "timed out" in str(e).lower() else str(e)
+            return None, calls, elapsed_ms(), err, trace
+        except TimeoutError:
+            return None, calls, elapsed_ms(), "TIMEOUT", trace
+        except Exception as e:
+            return None, calls, elapsed_ms(), str(e), trace
+
+        msg = data.get("message") or {}
+        messages.append(msg)
+        reply = msg.get("content") or ""
+        requested = msg.get("tool_calls") or []
+        if not requested:
+            return reply, calls, elapsed_ms(), None, trace
+
+        for call in requested:
+            calls += 1
+            fn = call.get("function") or {}
+            name = fn.get("name") or ""
+            args = fn.get("arguments")
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args) if args.strip() else {}
+                except json.JSONDecodeError:
+                    args = None
+            entry = {"name": name, "args": _trace_args(args if args is not None else fn.get("arguments"))}
+            try:
+                if args is None:
+                    raise toolkit.ToolError("arguments are not valid JSON")
+                content = sandbox.call(name, args if args else {})
+                entry["ok"] = True
+            except toolkit.ToolError as e:
+                content = f"error: {e}"
+                entry["ok"] = False
+                entry["error"] = str(e)[:200]
+            trace.append(entry)
+            messages.append({"role": "tool", "content": content, "tool_name": name})
+
+    return reply, calls, elapsed_ms(), "MAX_TURNS", trace
 
 
 # ── OpenClaw (mode=agent) ─────────────────────────────────────────────────────

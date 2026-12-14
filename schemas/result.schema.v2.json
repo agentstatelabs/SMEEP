@@ -110,7 +110,23 @@
           "duration_ms": { "type": "integer", "minimum": 0 },
           "tool_calls": { "type": ["integer", "null"], "minimum": 0 },
           "reply_preview": { "type": "string", "maxLength": 500 },
-          "error": { "type": ["string", "null"] }
+          "error": { "type": ["string", "null"] },
+          "tool_trace": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "mode=tools: the calls the model made, in order (first 20). Argument values are truncated.",
+            "items": {
+              "type": "object",
+              "required": ["name", "args", "ok"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "args": { "type": "object", "additionalProperties": { "type": "string" } },
+                "ok": { "type": "boolean" },
+                "error": { "type": "string" }
+              }
+            }
+          }
         }
       }
     },

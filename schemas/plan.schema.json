@@ -46,7 +46,22 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "timeout_seconds": { "type": "integer", "minimum": 1 }
+            "timeout_seconds": { "type": "integer", "minimum": 1 },
+            "options": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Sampling options passed to the runtime on every call. Part of the plan, so changing them means a new plan version.",
+              "properties": {
+                "temperature": { "type": "number", "minimum": 0 },
+                "seed": { "type": "integer" },
+                "top_p": { "type": "number", "minimum": 0, "maximum": 1 },
+                "num_ctx": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "system_prompt": {
+              "type": "string",
+              "description": "System message sent before the prompt in mode=tools tests."
+            }
           }
         },
         "scoring": {
@@ -77,8 +92,30 @@
         "tier": { "type": "integer", "minimum": 1 },
         "name": { "type": "string" },
         "mode": {
-          "enum": ["infer", "agent"],
-          "description": "infer: raw model call (Ollama). agent: tool-using call (OpenClaw)."
+          "enum": ["infer", "agent", "tools"],
+          "description": "infer: raw model call (Ollama). tools: SMEEP offers the model tools and runs the calls itself in a sandbox (Ollama). agent: tool-using call through the OpenClaw CLI."
+        },
+        "tools": {
+          "type": "array",
+          "items": { "enum": ["list_files", "read_file", "write_file", "calculate"] },
+          "uniqueItems": true,
+          "description": "mode=tools: which tools to offer. Defaults to all of them."
+        },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "mode=tools: the test's sandbox starts empty except for these files.",
+          "properties": {
+            "files": {
+              "type": "object",
+              "additionalProperties": { "type": "string" },
+              "description": "Relative file name to contents."
+            }
+          }
+        },
+        "max_turns": {
+          "type": "integer", "minimum": 1, "maximum": 32,
+          "description": "mode=tools: model replies allowed before a test that is still calling tools is failed. Default 8."
         },
         "prompt": { "type": "string" },
         "checks": {
@@ -159,6 +196,57 @@
           "properties": {
             "kind": { "const": "file_exists" },
             "path": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "path", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "file_not_contains" },
+            "path": { "type": "string" },
+            "value": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "pattern"],
+          "additionalProperties": false,
+          "description": "Passes if the regular expression matches somewhere in the reply. Use it for numbers, where contains would let 1000 pass for 100.",
+          "properties": {
+            "kind": { "const": "matches" },
+            "pattern": { "type": "string" },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "path", "pattern"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "file_matches" },
+            "path": { "type": "string" },
+            "pattern": { "type": "string" },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "name"],
+          "additionalProperties": false,
+          "description": "Passes if the model called this tool and the call ran. A call rejected for bad or missing arguments does not count.",
+          "properties": {
+            "kind": { "const": "called_tool" },
+            "name": { "enum": ["list_files", "read_file", "write_file", "calculate"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "max_tool_calls" },
+            "value": { "type": "integer", "minimum": 0 }
           }
         }
       ]

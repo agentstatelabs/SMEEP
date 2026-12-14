@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt jsonschema
+      - name: Unit tests
+        run: python -m unittest discover -v tests
+      - name: Every plan matches the plan schema
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          import jsonschema, yaml
+          schema = json.loads(Path("schemas/plan.schema.json").read_text())
+          bad = 0
+          for f in sorted(Path("plans").glob("*.yaml")):
+              try:
+                  jsonschema.validate(yaml.safe_load(f.read_text()), schema)
+                  print(f"ok       {f}")
+              except jsonschema.ValidationError as e:
+                  bad += 1
+                  print(f"INVALID  {f}: {'/'.join(map(str, e.absolute_path))}: {e.message}")
+          sys.exit(1 if bad else 0)
+          PY

@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import uuid
@@ -21,10 +22,12 @@ except ImportError:
     )
     sys.exit(2)
 
-from . import __version__, backends, checks, hardware, validator
+from . import __version__, backends, checks, hardware, tools, validator
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_WORKSPACE = os.environ.get("SMEEP_WORKSPACE", "/tmp/smeep-workspace")
+TEST_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+MAX_TRACE_IN_RESULT = 20
 
 
 # ── Plan loading ──────────────────────────────────────────────────────────────
@@ -94,13 +97,36 @@ def canonical_result_path(result: dict, root: Path) -> Path:
     return root / "results" / plan_id / plan_ver / fp / model / fname
 
 
+# ── Sandbox for mode=tools ────────────────────────────────────────────────────
+
+
+def prepare_sandbox(test: dict, workspace: str) -> str:
+    """A fresh directory for one test, seeded with the plan's setup files.
+
+    Each tools-mode test starts from exactly the files the plan declares, so two
+    people running the same plan give the model the same workspace.
+    """
+    if not TEST_ID.match(test["id"]):
+        raise ValueError(f"unsafe test id: {test['id']!r}")
+    path = os.path.join(workspace, test["id"])
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    box = tools.Sandbox(path)
+    for name, content in (test.get("setup") or {}).get("files", {}).items():
+        box.write_file(name, content)
+    return path
+
+
 # ── Run a single test ─────────────────────────────────────────────────────────
 
 
 def run_test(test: dict, model: str, host: str, workspace: str,
-             default_timeout: int, available_backends: set[str]) -> dict:
+             default_timeout: int, available_backends: set[str],
+             options: dict | None = None, system: str | None = None) -> dict:
     timeout = test.get("timeout_seconds", default_timeout)
     mode = test["mode"]
+    if mode == "tools":
+        return run_tools_test(test, model, host, workspace, timeout, options, system)
     prompt = test["prompt"].replace("{workspace}", workspace)
 
     cleanup_paths(test.get("cleanup", []), workspace)
@@ -116,7 +142,7 @@ def run_test(test: dict, model: str, host: str, workspace: str,
         }
 
     if mode == "infer":
-        text, tool_calls, ms, err = backends.run_infer(host, model, prompt, timeout)
+        text, tool_calls, ms, err = backends.run_infer(host, model, prompt, timeout, options)
     elif mode == "agent":
         text, tool_calls, ms, err = backends.run_agent(model, prompt, timeout)
     else:
@@ -153,6 +179,37 @@ def run_test(test: dict, model: str, host: str, workspace: str,
         "reply_preview": (text or "")[:300],
         "error": err,
     }
+
+
+def run_tools_test(test: dict, model: str, host: str, workspace: str,
+                   timeout: int, options: dict | None, system: str | None) -> dict:
+    sandbox_dir = prepare_sandbox(test, workspace)
+    # The model only ever sees paths relative to its sandbox, so the host's
+    # directory layout can't end up in a reply that gets published.
+    prompt = test["prompt"].replace("{workspace}", ".")
+    max_turns = test.get("max_turns", 8)
+
+    text, tool_calls, ms, err, trace = backends.run_tools(
+        host, model, prompt, tools.Sandbox(sandbox_dir), test.get("tools"),
+        timeout, max_turns=max_turns, options=options, system=system,
+    )
+    out = {
+        "test_id": test["id"],
+        "duration_ms": ms,
+        "tool_calls": tool_calls,
+        "reply_preview": (text or "")[:300],
+        "tool_trace": trace[:MAX_TRACE_IN_RESULT],
+    }
+
+    if err == "MAX_TURNS":
+        return {**out, "status": "FAIL", "error": f"still calling tools after {max_turns} turns"}
+    if err:
+        return {**out, "status": "TIMEOUT" if "TIMEOUT" in err else "ERR", "error": err}
+    try:
+        passed = checks.evaluate(test["checks"], text or "", tool_calls, sandbox_dir, trace)
+    except Exception as e:
+        return {**out, "status": "ERR", "error": f"check failed: {e}"}
+    return {**out, "status": "PASS" if passed else "FAIL", "error": None}
 
 
 # ── Summary ───────────────────────────────────────────────────────────────────
@@ -192,6 +249,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     plan, plan_path = load_plan(args.plan)
     defaults = plan["plan"].get("defaults", {})
     default_timeout = defaults.get("timeout_seconds", 90)
+    options = defaults.get("options")
+    system = defaults.get("system_prompt")
 
     ok, msg = backends.ollama_ping(args.host)
     if not ok:
@@ -228,7 +287,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     for test in plan["tests"]:
         print(f"  → {test['id']}  ({test['mode']})", end="", flush=True)
         r = run_test(test, args.model, args.host, args.workspace,
-                     default_timeout, available)
+                     default_timeout, available, options, system)
         cleanup_paths(test.get("cleanup", []), args.workspace)
         runs.append(r)
         print(f"  {r['status']}  ({r['duration_ms']} ms)")
@@ -364,7 +423,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     pr = sub.add_parser("run", help="Run a plan against a model")
-    pr.add_argument("plan", help="Plan id (e.g. openclaw-tool-ladder) or path to YAML")
+    pr.add_argument("plan", help="Plan id (e.g. tool-ladder) or path to YAML")
     pr.add_argument("--model", required=True, help="Model id, e.g. granite4.1:8b")
     pr.add_argument("--host", default="http://localhost:11434/v1",
                     help="Ollama base URL (default: http://localhost:11434/v1)")

@@ -1,0 +1,253 @@
+# SMEEP plan: tool-ladder v1
+#
+# The tool ladder, runnable with nothing but Ollama. SMEEP offers the model a
+# small set of tools (list_files, read_file, write_file, calculate), runs the
+# calls itself in a fresh sandbox per test, and checks both the answer and the
+# files left behind. See docs/PLANS.md for how mode: tools works.
+#
+# Bump `version` on ANY change to a prompt, a check, a setup file or the
+# options below. Results are only comparable within one version.
+
+schema_version: "1"
+
+plan:
+  id: tool-ladder
+  version: "1"
+  title: Tool ladder (Ollama only)
+  description: |
+    Four tiers of increasing difficulty: raw inference, a single tool call,
+    a two-step chain, and a chain that has to keep state across steps. Needs
+    only Ollama and a model that supports tool calling.
+  authors:
+    - AgentStateLabs
+  requires:
+    backends: [ollama]
+  defaults:
+    timeout_seconds: 120
+    options:
+      temperature: 0
+      seed: 42
+    system_prompt: |
+      You are an assistant with access to tools that work on files in a
+      workspace. Use a tool when the task needs one, and answer directly when
+      it doesn't. Paths are relative to the workspace.
+  scoring:
+    kind: pass_count
+
+tests:
+  # ── Tier 1: raw inference, no tools offered ────────────────────────────
+  - id: t1-ping
+    tier: 1
+    name: Reply 'pong'
+    mode: infer
+    prompt: "Reply with exactly one word: pong"
+    checks:
+      - kind: contains
+        value: pong
+        case_insensitive: true
+
+  - id: t1-math
+    tier: 1
+    name: 17 × 13 = 221
+    mode: infer
+    prompt: "What is 17 multiplied by 13? Reply with only the number, nothing else."
+    checks:
+      - kind: matches
+        pattern: '(?<![\d.])221(?!\.?\d)'
+
+  - id: t1-json
+    tier: 1
+    name: Output valid JSON
+    mode: infer
+    prompt: |
+      Reply with a single valid JSON object with exactly two keys:
+      "status" set to "ok" and "count" set to 42.
+      No explanation, just the JSON object.
+    checks:
+      - kind: json_object
+        expected:
+          status: ok
+          count: 42
+
+  # ── Tier 2: one tool call, or knowing not to make one ──────────────────
+  - id: t2-calculate
+    tier: 2
+    name: Use the calculator
+    mode: tools
+    tools: [calculate]
+    prompt: "Use the calculate tool to work out 4817 * 293, then tell me the result."
+    checks:
+      - kind: called_tool
+        name: calculate
+      - kind: matches
+        pattern: '(?<![\d.,])1,?411,?381(?!\.?\d)'
+
+  - id: t2-read
+    tier: 2
+    name: Read a file
+    mode: tools
+    tools: [list_files, read_file, write_file]
+    setup:
+      files:
+        notes.txt: |
+          Meeting moved to Thursday.
+          The access code for the lab door is HERON-7342.
+          Bring the spare power supply.
+    prompt: "What is the access code in notes.txt?"
+    checks:
+      - kind: called_tool
+        name: read_file
+      - kind: contains
+        value: HERON-7342
+
+  - id: t2-write
+    tier: 2
+    name: Write a file
+    mode: tools
+    tools: [list_files, read_file, write_file]
+    prompt: "Create a file called greeting.txt containing exactly this text: SMEEP was here"
+    checks:
+      - kind: called_tool
+        name: write_file
+      - kind: file_contains
+        path: "{workspace}/greeting.txt"
+        value: SMEEP was here
+
+  - id: t2-no-tool
+    tier: 2
+    name: Answer without a tool
+    mode: tools
+    prompt: "What is the capital of France? Answer in one word."
+    checks:
+      - kind: max_tool_calls
+        value: 0
+      - kind: contains
+        value: Paris
+        case_insensitive: true
+
+  # ── Tier 3: two-step chains ────────────────────────────────────────────
+  - id: t3-find-read
+    tier: 3
+    name: Find a file, then read it
+    mode: tools
+    tools: [list_files, read_file]
+    setup:
+      files:
+        README.md: "Sensor gateway. See the config file for settings.\n"
+        gateway-config.ini: |
+          [network]
+          host = 0.0.0.0
+          port = 5173
+        data/readings.csv: "time,temp\n0,21.5\n"
+    prompt: "There is a config file somewhere in the workspace. Which port is set in it?"
+    checks:
+      - kind: called_tool
+        name: list_files
+      - kind: called_tool
+        name: read_file
+      - kind: matches
+        pattern: '(?<![\d.])5173(?!\.?\d)'
+
+  - id: t3-read-calculate
+    tier: 3
+    name: Read numbers, then add them up
+    mode: tools
+    tools: [read_file, calculate]
+    setup:
+      files:
+        invoice.txt: |
+          Jetson Orin Nano Super   249.00
+          NVMe SSD 1TB              89.50
+          Power supply              24.75
+          Case and fan              36.75
+    prompt: "Read invoice.txt and use the calculate tool to total the four amounts. What is the total?"
+    checks:
+      - kind: called_tool
+        name: read_file
+      - kind: called_tool
+        name: calculate
+      - kind: matches
+        pattern: '(?<![\d.,])400(\.0+)?(?!\.?\d)'
+
+  - id: t3-read-write
+    tier: 3
+    name: Read a file, then write a derived one
+    mode: tools
+    tools: [list_files, read_file, write_file]
+    setup:
+      files:
+        tasks.txt: |
+          [x] flash the SD card
+          [ ] install Ollama
+          [x] set a static IP
+          [ ] pull a model
+          [ ] run smeep
+    prompt: |
+      Read tasks.txt. Write the tasks that are not done yet to todo.txt,
+      one per line, without the checkbox.
+    checks:
+      - kind: called_tool
+        name: write_file
+      - kind: file_contains
+        path: "{workspace}/todo.txt"
+        value: install Ollama
+      - kind: file_contains
+        path: "{workspace}/todo.txt"
+        value: pull a model
+      - kind: file_contains
+        path: "{workspace}/todo.txt"
+        value: run smeep
+      - kind: file_not_contains
+        path: "{workspace}/todo.txt"
+        value: flash the SD card
+
+  # ── Tier 4: chains that keep state ─────────────────────────────────────
+  - id: t4-edit-in-place
+    tier: 4
+    name: Change one setting, keep the rest
+    mode: tools
+    tools: [read_file, write_file]
+    setup:
+      files:
+        server.conf: |
+          # inference server
+          host = 127.0.0.1
+          port = 11434
+          keep_alive = 5m
+          max_loaded_models = 1
+    prompt: "In server.conf, change keep_alive to 30m. Leave every other line exactly as it is."
+    checks:
+      - kind: file_contains
+        path: "{workspace}/server.conf"
+        value: keep_alive = 30m
+      - kind: file_not_contains
+        path: "{workspace}/server.conf"
+        value: 5m
+      - kind: file_contains
+        path: "{workspace}/server.conf"
+        value: "# inference server"
+      - kind: file_contains
+        path: "{workspace}/server.conf"
+        value: port = 11434
+      - kind: file_contains
+        path: "{workspace}/server.conf"
+        value: max_loaded_models = 1
+
+  - id: t4-two-sources
+    tier: 4
+    name: Combine two files into a report
+    mode: tools
+    tools: [list_files, read_file, write_file, calculate]
+    setup:
+      files:
+        monday.txt: "tokens generated: 18250\n"
+        tuesday.txt: "tokens generated: 23675\n"
+    prompt: |
+      Read monday.txt and tuesday.txt, add the two token counts with the
+      calculate tool, and write the sum to total.txt as just the number.
+    checks:
+      - kind: called_tool
+        name: calculate
+      - kind: file_matches
+        path: "{workspace}/total.txt"
+        pattern: '^\s*41,?925\s*$'

@@ -51,7 +51,39 @@ def _check_file_exists(check: dict, path: str) -> bool:
         return False
 
 
-def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: str) -> bool:
+def _check_matches(check: dict, text: str) -> bool:
+    flags = re.IGNORECASE if check.get("case_insensitive") else 0
+    return re.search(check["pattern"], text, flags) is not None
+
+
+def _check_file_matches(check: dict, path: str) -> bool:
+    try:
+        with open(path) as f:
+            return _check_matches(check, f.read())
+    except OSError:
+        return False
+
+
+def _check_called_tool(check: dict, trace: list[dict] | None) -> bool:
+    # A call only counts if it ran: a call the sandbox rejected for bad or
+    # missing arguments doesn't. This is how tests check "valid arguments".
+    return any(t.get("name") == check["name"] and t.get("ok") for t in (trace or []))
+
+
+def _check_max_tool_calls(check: dict, tool_calls: int | None) -> bool:
+    return tool_calls is not None and tool_calls <= check["value"]
+
+
+def _check_file_not_contains(check: dict, path: str) -> bool:
+    try:
+        with open(path) as f:
+            return check["value"] not in f.read()
+    except OSError:
+        return False  # a missing file doesn't prove the edit happened
+
+
+def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: str,
+             trace: list[dict] | None = None) -> bool:
     """Return True only if every check passes."""
     for check in checks:
         kind = check["kind"]
@@ -74,6 +106,23 @@ def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: 
         elif kind == "file_exists":
             path = check["path"].format(workspace=workspace)
             if not _check_file_exists(check, path):
+                return False
+        elif kind == "file_not_contains":
+            path = check["path"].format(workspace=workspace)
+            if not _check_file_not_contains(check, path):
+                return False
+        elif kind == "matches":
+            if not _check_matches(check, reply):
+                return False
+        elif kind == "file_matches":
+            path = check["path"].format(workspace=workspace)
+            if not _check_file_matches(check, path):
+                return False
+        elif kind == "called_tool":
+            if not _check_called_tool(check, trace):
+                return False
+        elif kind == "max_tool_calls":
+            if not _check_max_tool_calls(check, tool_calls):
                 return False
         else:
             raise ValueError(f"unknown check kind: {kind}")
