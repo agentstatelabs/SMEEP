@@ -11,8 +11,9 @@ naturally cluster together for aggregation.
 # 1. Run a plan
 ./smeep run tool-ladder \
   --model granite4.1:8b \
-  --host http://my-jetson:11434 \
   --github yourhandle
+# Model on another machine? Run `./smeep hardware > hw.json` there, then add
+#   --host http://<board>:11434 --hardware-file hw.json
 
 # 2. The result is written to results/<plan>/v<ver>/<hw>/<model>/<date>-<you>-<uuid8>.json
 

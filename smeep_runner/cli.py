@@ -13,6 +13,7 @@ import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -115,6 +116,50 @@ def prepare_sandbox(test: dict, workspace: str) -> str:
     for name, content in (test.get("setup") or {}).get("files", {}).items():
         box.write_file(name, content)
     return path
+
+
+# ── Hardware ──────────────────────────────────────────────────────────────────
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
+FINGERPRINT = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+def is_local(host: str) -> bool:
+    name = (urlsplit(host if "//" in host else f"http://{host}").hostname or "").lower()
+    return name in LOCAL_HOSTS or name.endswith(".localhost")
+
+
+def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
+    """The hardware the model runs on -- which isn't this machine when --host is remote.
+
+    Detection only sees the machine SMEEP runs on. Against a remote Ollama that
+    would publish the laptop's specs under the board's results, so a remote run
+    has to say what the hardware is.
+    """
+    if args.hardware_file:
+        data = json.loads(Path(args.hardware_file).read_text())
+        if not isinstance(data, dict):
+            raise ValueError(f"{args.hardware_file}: expected the output of ./smeep hardware")
+        fields = {k: data[k] for k in hardware.Hardware.__dataclass_fields__ if k in data}
+        if not FINGERPRINT.match(str(fields.get("fingerprint", ""))):
+            raise ValueError(f"{args.hardware_file}: no valid 'fingerprint' "
+                             "(expected the output of ./smeep hardware)")
+        hw = hardware.Hardware(**fields)
+    elif not is_local(args.host):
+        if not args.hardware_id:
+            raise ValueError(
+                f"{args.host} is another machine, and SMEEP can only detect the hardware "
+                "it runs on. Either run SMEEP on that machine, or run `./smeep hardware > "
+                "hw.json` there and pass --hardware-file hw.json here.")
+        hw = hardware.Hardware(fingerprint=args.hardware_id)
+    else:
+        hw = hardware.detect()
+    if args.hardware_id:
+        hw.fingerprint = args.hardware_id
+    if not FINGERPRINT.match(hw.fingerprint):
+        raise ValueError(f"invalid hardware fingerprint: {hw.fingerprint!r} "
+                         "(lowercase letters, digits and dashes)")
+    return hw
 
 
 # ── Run a single test ─────────────────────────────────────────────────────────
@@ -247,6 +292,11 @@ def build_summary(runs: list[dict], tests: list[dict]) -> dict:
 
 def cmd_run(args: argparse.Namespace) -> int:
     plan, plan_path = load_plan(args.plan)
+    try:
+        hw = resolve_hardware(args)
+    except (OSError, ValueError) as e:
+        sys.stderr.write(f"smeep: {e}\n")
+        return 1
     defaults = plan["plan"].get("defaults", {})
     default_timeout = defaults.get("timeout_seconds", 90)
     options = defaults.get("options")
@@ -275,9 +325,6 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     print(f"✓ {args.model} loaded in {load_s:.0f}s")
 
-    hw = hardware.detect()
-    if args.hardware_id:
-        hw.fingerprint = args.hardware_id
     print(f"• hardware fingerprint: {hw.fingerprint}")
 
     submitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -292,12 +339,12 @@ def cmd_run(args: argparse.Namespace) -> int:
         runs.append(r)
         print(f"  {r['status']}  ({r['duration_ms']} ms)")
 
+    # The endpoint isn't recorded: it's usually a private hostname, and the
+    # hardware block already says where the model ran.
     runtime_block: dict = {
         "name": "ollama",
         "version": backends.ollama_version(args.host),
     }
-    if args.host:
-        runtime_block["endpoint"] = args.host
 
     result = {
         "schema_version": "2",
@@ -431,6 +478,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help=f"Agent workspace directory (default: {DEFAULT_WORKSPACE})")
     pr.add_argument("--out", help="Output path (default: canonical results/ layout)")
     pr.add_argument("--hardware-id", help="Override detected hardware fingerprint")
+    pr.add_argument("--hardware-file", metavar="JSON",
+                    help="Hardware of a remote --host: the output of `./smeep hardware` run there")
     pr.add_argument("--quantization", help="Quantization tag (e.g. Q4_K_M)")
     pr.add_argument("--submitter", help="Submitter name")
     pr.add_argument("--github", help="Submitter GitHub handle")

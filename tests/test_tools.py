@@ -142,6 +142,43 @@ class PrepareSandboxTest(unittest.TestCase):
                 cli.prepare_sandbox({"id": "ok", "setup": {"files": {"../x.txt": "y"}}}, ws)
 
 
+class HardwareTest(unittest.TestCase):
+    def args(self, **kw):
+        import argparse
+        return argparse.Namespace(**{"host": "http://localhost:11434", "hardware_id": None,
+                                     "hardware_file": None, **kw})
+
+    def test_is_local(self):
+        for h in ["http://localhost:11434", "http://127.0.0.1:11434/v1", "localhost:11434",
+                  "http://[::1]:11434", "http://box.localhost"]:
+            self.assertTrue(cli.is_local(h), h)
+        for h in ["http://jetson:11434", "http://192.168.1.20:11434", "jetson.lan:11434"]:
+            self.assertFalse(cli.is_local(h), h)
+
+    def test_remote_host_needs_hardware(self):
+        with self.assertRaises(ValueError):
+            cli.resolve_hardware(self.args(host="http://jetson:11434"))
+
+    def test_remote_with_id_records_only_the_id(self):
+        hw = cli.resolve_hardware(self.args(host="http://jetson:11434", hardware_id="orin-nano-8gb"))
+        self.assertEqual(hw.to_dict(), {"fingerprint": "orin-nano-8gb"})
+
+    def test_remote_with_file(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"fingerprint": "orin-nano-super-8gb-cuda12-6", "board": "Jetson",
+                       "ram_gb": 8.0, "unknown_key": "ignored"}, f)
+        try:
+            hw = cli.resolve_hardware(self.args(host="http://jetson:11434", hardware_file=f.name))
+            self.assertEqual(hw.to_dict(), {"fingerprint": "orin-nano-super-8gb-cuda12-6",
+                                            "board": "Jetson", "ram_gb": 8.0})
+        finally:
+            os.unlink(f.name)
+
+    def test_bad_fingerprint(self):
+        with self.assertRaises(ValueError):
+            cli.resolve_hardware(self.args(hardware_id="Not A Slug"))
+
+
 # ── The loop, against a fake Ollama ──────────────────────────────────────────
 
 
