@@ -199,6 +199,7 @@ pre {
 .copy:hover { background: rgba(255,255,255,.16); }
 /* The button gets its own strip so it never sits on top of a command. */
 .code.has-copy pre { padding-top: 40px; }
+.code + p { margin-top: 10px; }
 .callout {
   margin-top: 22px; background: var(--surface-2); border-left: 4px solid var(--brand);
   border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; font-size: .95rem;
@@ -384,10 +385,10 @@ pip install -r requirements.txt</code></pre></div>
           <div>
             <h3>Run the ladder against a model</h3>
             <div class="code"><pre><code>ollama pull granite4.1:8b
-./smeep run openclaw-tool-ladder \
+./smeep run tool-ladder \
   --model granite4.1:8b \
-  --host http://localhost:11434/v1 \
   --github yourhandle</code></pre></div>
+            <p>Running the model on a board? Add <code>--host http://&lt;board&gt;:11434</code> and run SMEEP from your laptop.</p>
           </div>
         </div>
         <div class="step">
@@ -399,7 +400,7 @@ pip install -r requirements.txt</code></pre></div>
         </div>
       </div>
       <div class="callout">
-        <p><strong>Heads up:</strong> today's ladder includes agent-mode tests that need the <a href="https://github.com/openclaw/openclaw">OpenClaw</a> CLI. Without it they're reported as skipped, not failed — so Ollama alone still gets you valid inference results. An Ollama-only plan is next on the list.</p>
+        <p><strong>Only Ollama needed.</strong> SMEEP runs the model's tool calls itself, in a fresh sandbox for each test, so every run starts from the same files and nothing outside the sandbox can be touched.</p>
       </div>
     </div>
   </section>

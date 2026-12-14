@@ -58,14 +58,17 @@ Full hardware notes in [research/hardware/](research/hardware/).
 
 ## Running a benchmark
 
+All you need is Python 3.10+, [Ollama](https://ollama.com) and a model that supports tool calling.
+
 ```bash
-cd bench
-python3 bench-openclaw.py --models granite4.1:8b,nemotron-3-nano:4b,qwen3.5:4b \
-  --host http://<your-ollama-host>:11434 \
-  --out ../results/myrun.json
+pip install -r requirements.txt
+ollama pull granite4.1:8b
+./smeep run tool-ladder --model granite4.1:8b --github yourhandle
 ```
 
-The bench scripts speak to an Ollama-compatible HTTP endpoint and expect the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway in front of it. You can point them at any compatible stack.
+`tool-ladder` offers the model a few tools (list, read and write files, a calculator), runs the calls itself in a fresh sandbox for each test, and checks both the answer and the files left behind. Add `--host http://<board>:11434` to test a model served from another machine. See [docs/PLANS.md](docs/PLANS.md) to write your own plan.
+
+The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible.
 
 ## Contributing
 
@@ -75,7 +78,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a run, propose a new te
 
 ## Related projects
 
-- [OpenClaw](https://github.com/openclaw/openclaw) — the agent/tool gateway the agent-mode tests exercise. Only needed for `mode: agent` tests; inference-only tests run against plain Ollama.
+- [OpenClaw](https://github.com/openclaw/openclaw) — the agent/tool gateway the `mode: agent` tests in `openclaw-tool-ladder` exercise. Nothing else needs it.
 
 ## License
 

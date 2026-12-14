@@ -24,16 +24,11 @@ GitLab copy on our own infrastructure, but it is a downstream mirror — don't s
 
 ## Submitting a result
 
-You need Ollama and a model. Agent-mode tests additionally need the
-[OpenClaw](https://github.com/openclaw/openclaw) CLI; without it they report `SKIP`
-rather than failing, so you can contribute inference-mode results with Ollama alone.
+You need Ollama and a model that supports tool calling.
 
 ```bash
 # 1. Run a plan. The result lands at a canonical path — you never name the file.
-./smeep run openclaw-tool-ladder \
-  --model granite4.1:8b \
-  --host http://localhost:11434/v1 \
-  --github yourhandle
+./smeep run tool-ladder --model granite4.1:8b --github yourhandle
 
 # 2. Validate and open a PR.
 ./smeep submit results/<the path it printed>

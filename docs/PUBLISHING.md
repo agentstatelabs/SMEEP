@@ -9,9 +9,9 @@ naturally cluster together for aggregation.
 
 ```bash
 # 1. Run a plan
-./smeep run openclaw-tool-ladder \
+./smeep run tool-ladder \
   --model granite4.1:8b \
-  --host http://clustercrush:11434/v1 \
+  --host http://my-jetson:11434 \
   --github yourhandle
 
 # 2. The result is written to results/<plan>/v<ver>/<hw>/<model>/<date>-<you>-<uuid8>.json
