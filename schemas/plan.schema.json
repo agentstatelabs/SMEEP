@@ -113,6 +113,14 @@
             }
           }
         },
+        "repeat": {
+          "type": "integer", "minimum": 1, "maximum": 10,
+          "description": "mode=infer: run the prompt this many times. The test passes only if every attempt passes; timings are the median."
+        },
+        "format": {
+          "description": "mode=infer: Ollama's `format`, \"json\" or a JSON schema the reply is constrained to.",
+          "oneOf": [{ "const": "json" }, { "type": "object" }]
+        },
         "max_turns": {
           "type": "integer", "minimum": 1, "maximum": 32,
           "description": "mode=tools: model replies allowed before a test that is still calling tools is failed. Default 8."
@@ -155,6 +163,23 @@
           "properties": {
             "kind": { "const": "any_contains" },
             "values": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "json" },
+            "strict": {
+              "type": "boolean", "default": false,
+              "description": "The whole reply must be JSON: no code fence, no prose."
+            },
+            "expected": {
+              "type": "object",
+              "description": "Dotted path → value, e.g. \"people.0.name\": \"Ana\". A # segment is a length: \"people.#\": 3."
+            },
             "case_insensitive": { "type": "boolean", "default": false }
           }
         },

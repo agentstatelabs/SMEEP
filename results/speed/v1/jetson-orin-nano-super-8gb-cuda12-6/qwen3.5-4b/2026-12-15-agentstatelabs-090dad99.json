@@ -1,0 +1,106 @@
+{
+  "schema_version": "2",
+  "result_id": "090dad99-2bdd-4af4-a8f9-2e2e81253566",
+  "submitted_at": "2026-12-15T05:47:22Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": ""
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.2B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "d8b0f5e9760c"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 300096,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 48939,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_per_s": 201.7,
+        "gen_tokens": 929,
+        "gen_per_s": 19.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 103956,
+      "tool_calls": null,
+      "reply_preview": "From January 1st to January 25th, 2026, the compute lab executed routine maintenance tasks including cleaning dust filters and reseating network cables across multiple nodes. During this period, administrators updated kernels and container images while monitoring system health through SMART checks, ",
+      "metrics": {
+        "prompt_tokens": 2582,
+        "prompt_per_s": 554.2,
+        "gen_tokens": 1797,
+        "gen_per_s": 18.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 308730,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 6.1,
+    "memory_mb": 3095,
+    "gpu_memory_mb": 3095,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 18.6,
+      "prompt_per_s": 554.2
+    },
+    "passes": 2,
+    "fails": 0,
+    "errors": 2,
+    "skips": 0,
+    "eligible": 4,
+    "score": "2/4",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/1",
+      "3": "0/1"
+    }
+  }
+}

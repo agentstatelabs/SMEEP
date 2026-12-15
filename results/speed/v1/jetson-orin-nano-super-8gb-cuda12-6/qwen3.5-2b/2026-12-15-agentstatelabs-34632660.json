@@ -1,0 +1,120 @@
+{
+  "schema_version": "2",
+  "result_id": "34632660-cea1-4b1d-ae7d-86ac50a8dbf1",
+  "submitted_at": "2026-12-15T05:27:18Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "Q8_0",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "0689d44085e0"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 242007,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 41,
+        "prompt_per_s": 214.8,
+        "gen_tokens": 8151,
+        "gen_per_s": 33.7,
+        "attempts": 1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 99574,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_per_s": 401.9,
+        "gen_tokens": 3485,
+        "gen_per_s": 35.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 165674,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 2582,
+        "prompt_per_s": 1482.6,
+        "gen_tokens": 5610,
+        "gen_per_s": 34.2,
+        "attempts": 1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 53333,
+      "tool_calls": null,
+      "reply_preview": "The compute lab maintained system health by cleaning dust filters, checking SMART status on NVMe drives, and correcting clock drifts via chrony. Throughout the month, all monitored nodes completed successful load tests and benchmarks without thermal throttling while undergoing kernel updates and con",
+      "metrics": {
+        "prompt_tokens": 6395,
+        "prompt_per_s": 1517.8,
+        "gen_tokens": 1647,
+        "gen_per_s": 33.6,
+        "attempts": 2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.2,
+    "memory_mb": 2324,
+    "gpu_memory_mb": 2324,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 34.0,
+      "prompt_per_s": 1500.2
+    },
+    "passes": 1,
+    "fails": 3,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "1/4",
+    "by_tier": {
+      "1": "1/2",
+      "2": "0/1",
+      "3": "0/1"
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "schema_version": "2",
+  "result_id": "713b2825-2438-41ae-b67b-5adb3c3deaf9",
+  "submitted_at": "2026-12-15T06:43:31Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.7B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b36a103fe2f8"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 15393,
+      "tool_calls": null,
+      "reply_preview": "To find the duration from 09:40 to 13:15:\n\n- From 09:40 to 13:40 is 4\u202fhours.\n- Arrival is 13:15, which is 25\u202fminutes earlier than 13:40.\n- So the trip length is \\(4\\text{ h} - 25\\text{ min} = 3\\text{ h }35\\text{ min}\\).\n\nConvert to minutes:  \n\\(3 \\times 60 + 35 = 180 + 35 = 215\\) minutes.\n\n**ANSWER:",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 704.2,
+        "gen_tokens": 735,
+        "gen_per_s": 48.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 3119,
+      "tool_calls": null,
+      "reply_preview": "Sam buys 3 boxes \u00d7 12 eggs per box = 3 \u00d7 12 = 36 eggs.  \n7 eggs break, so unbroken eggs = 36 \u2212 7 = 29.\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 742.1,
+        "gen_tokens": 148,
+        "gen_per_s": 48.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 8929,
+      "tool_calls": null,
+      "reply_preview": "First, apply the 25% discount to the original price:\n\\(80 \\times (1 - 0.25) = 80 \\times 0.75 = 60\\).\n\nThen add 8% sales tax to the discounted price:\n\\(60 \\times (1 + 0.08) = 60 \\times 1.08 = 64.8\\).\n\nSo the final price is $64.80.\n\nANSWER: 64.8",
+      "metrics": {
+        "prompt_tokens": 63,
+        "prompt_per_s": 841.8,
+        "gen_tokens": 428,
+        "gen_per_s": 48.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 12601,
+      "tool_calls": null,
+      "reply_preview": "The buses leave at intervals of 12\u202fmin (A) and 18\u202fmin (B).  \nFind the smallest positive time \\(t\\) that is a multiple of both 12 and 18:\n\n- Prime factorizations: \\(12 = 2^{2}\\cdot3\\), \\(18 = 2\\cdot3^{2}\\).\n- LCM = \\(2^{\\max(2,1)}\\cdot3^{\\max(1,2)} = 2^{2}\\cdot3^{2}=4\\cdot9=36\\).\n\nSo they meet again ",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 856.1,
+        "gen_tokens": 603,
+        "gen_per_s": 48.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 36299,
+      "tool_calls": null,
+      "reply_preview": "A non\u2011leap year has 365 days.  \n\\(365 \\div 7 = 52\\) weeks with a remainder of \\(1\\) day.  \n\nEach full week contains one Friday, giving \\(52\\) Fridays.  \nSince the year starts on a Friday, the extra day (the 365th day) falls on the same weekday as the first day, adding one more Friday.\n\nTotal Fridays",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 704.7,
+        "gen_tokens": 1722,
+        "gen_per_s": 47.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 15221,
+      "tool_calls": null,
+      "reply_preview": "The filling rates are:\n- Pipe\u202fA: \\( \\frac{1}{6}\\) tank/hour  \n- Pipe\u202fB: \\( \\frac{1}{3}\\) tank/hour  \n- Drain\u202fC: \\(-\\frac{1}{4}\\) tank/hour  \n\nNet rate when all are open:\n\\[\n\\frac{1}{6}+\\frac{1}{3}-\\frac{1}{4}= \\frac{1}{6}+\\frac{2}{6}-\\frac{1}{4}= \\frac{3}{6}-\\frac{1}{4}= \\frac{1}{2}-\\frac{1}{4}= \\fr",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_per_s": 953.7,
+        "gen_tokens": 726,
+        "gen_per_s": 48.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 33186,
+      "tool_calls": null,
+      "reply_preview": "To find the integers \\(n\\) with \\(1\\le n\\le 200\\) such that  \n\n- \\(3\\mid n\\) **or** \\(5\\mid n\\),  \n- but \\(15\\nmid n\\),\n\ncount the multiples of 3 and 5 separately and subtract those that are multiples of 15 (the numbers that are divisible by both 3 and 5).\n\n\\[\n\\begin{aligned}\n\\text{Multiples of }3 &",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 719.2,
+        "gen_tokens": 1572,
+        "gen_per_s": 47.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 26333,
+      "tool_calls": null,
+      "reply_preview": "**Reasoning**\n\n1. Cho does **not** have the cat and does **not** have the parrot \u2192 Cho must have the **dog**.\n2. Ana does **not** have the dog \u2192 Ana\u2019s pet is either cat or parrot.\n3. \u201cThe parrot\u2019s owner lives next to Ben.\u201d  \n   - The parrot\u2019s owner cannot be Cho (who has the dog) and cannot be Ben (",
+      "metrics": {
+        "prompt_tokens": 84,
+        "prompt_per_s": 1009.4,
+        "gen_tokens": 1252,
+        "gen_per_s": 47.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 18517,
+      "tool_calls": null,
+      "reply_preview": "Let \\(A\\) be Alice\u2019s current age and \\(B = 30\\) be Bob\u2019s current age.\n\n\u201cWhen Alice was as old as Bob is now\u201d means the time when Alice\u2019s age was 30.  \nIf that was \\(x\\) years ago, then:\n- Alice\u2019s current age: \\(A = 30 + x\\).\n- Bob\u2019s age at that time: \\(30 - x\\).\n\nThe condition says Alice is twice as",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 739.4,
+        "gen_tokens": 882,
+        "gen_per_s": 47.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 14122,
+      "tool_calls": null,
+      "reply_preview": "Starting with 5 apples:\n\n- Eat 2 apples \u2192 \\(5 - 2 = 3\\)\n- Give 1 apple to a friend \u2192 \\(3 - 1 = 2\\)\n\nThe later events involve pears and eggs/oranges, which do not change the number of apples. The friend\u2019s return of 1 pear also does not affect apples.\n\n**Final number of apples:** 2  \n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 84,
+        "prompt_per_s": 1016.9,
+        "gen_tokens": 673,
+        "gen_per_s": 48.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 17713,
+      "tool_calls": null,
+      "reply_preview": "At 3:00 the hour hand is at \\(3 \\times 30^\\circ = 90^\\circ\\).  \nIn 15 minutes the hour hand moves an extra \\(15 \\times 0.5^\\circ = 7.5^\\circ\\), so its position is \\(90^\\circ + 7.5^\\circ = 97.5^\\circ\\).\n\nThe minute hand at 15 minutes points at \\(15 \\times 6^\\circ = 90^\\circ\\).\n\nThe absolute differenc",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_per_s": 748.1,
+        "gen_tokens": 845,
+        "gen_per_s": 47.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 8349,
+      "tool_calls": null,
+      "reply_preview": "The total number of equally likely outcomes when rolling two fair six-sided dice is \\(6 \\times 6 = 36\\).  \nTo get a sum of 8, list the ordered pairs \\((a,b)\\) with \\(a+b=8\\) and each between 1 and 6:\n\n- (2,6)\n- (3,5)\n- (4,4)\n- (5,3)\n- (6,2)\n\nThere are 5 favorable outcomes.  \nThus the probability is ",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 712.7,
+        "gen_tokens": 399,
+        "gen_per_s": 48.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 102547,
+      "tool_calls": null,
+      "reply_preview": "To count the digit **7** in the numbers \\(1\\) through \\(300\\):\n\n- **Units place:** Every 10th number ends in 7.  \n  From 1 to 300 the numbers ending in 7 are \\(7,17,\\dots ,297\\).  \n  \\(\\displaystyle \\left\\lfloor\\frac{300-7}{10}\\right\\rfloor+1 = \\left\\lfloor\\frac{293}{10}\\right\\rfloor+1 = 29+1 = 30\\)",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_per_s": 733.0,
+        "gen_tokens": 4747,
+        "gen_per_s": 46.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 86595,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14\u202fDecember\u202f2026, count the days from 1\u202fJanuary\u202f2026 (Thursday).\n\n**Days from 1\u202fJan to 14\u202fDec:**\n- Days in Jan\u2013Nov = 31\u202f+\u202f28\u202f+\u202f31\u202f+\u202f30\u202f+\u202f31\u202f+\u202f30\u202f+\u202f31\u202f+\u202f31\u202f+\u202f30\u202f+\u202f31\u202f+\u202f30 = **334**\n- Add the first 14 days of December: 334\u202f+\u202f14 = **348** days (inclusive).\n- Difference f",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_per_s": 707.6,
+        "gen_tokens": 4028,
+        "gen_per_s": 46.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 6900,
+      "tool_calls": null,
+      "reply_preview": "The word \"LEVEL\" has 5 letters: L, E, V, E, L.  \nThere are two L's and two E's, so the number of distinct arrangements is given by the multinomial coefficient:\n\n\\[\n\\frac{5!}{2!\\,2!\\,1!} = \\frac{120}{2 \\times 2} = \\frac{120}{4} = 30.\n\\]\n\nANSWER: 30",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 629.8,
+        "gen_tokens": 330,
+        "gen_per_s": 48.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 24961,
+      "tool_calls": null,
+      "reply_preview": "We need \\(N\\) such that  \n\n\\[\n\\begin{cases}\nN \\equiv 2 \\pmod{3}\\\\\nN \\equiv 3 \\pmod{5}\\\\\nN \\equiv 2 \\pmod{7}\n\\end{cases}\n\\]\n\nSince \\(N\\equiv2\\pmod3\\) and \\(N\\equiv2\\pmod7\\),  \n\\(N-2\\) is a multiple of both 3 and 7, so \\(N-2\\) is a multiple of \\(\\operatorname{lcm}(3,7)=21\\).  \nWrite \\(N = 21t + 2\\).\n\n",
+      "metrics": {
+        "prompt_tokens": 69,
+        "prompt_per_s": 851.7,
+        "gen_tokens": 1188,
+        "gen_per_s": 47.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 10353,
+      "tool_calls": null,
+      "reply_preview": "The total work required is \\(5 \\text{ workers} \\times 12 \\text{ days}=60\\) worker\u2011days.\n\nIn the first 4 days, all 5 workers work:\n\\(5 \\times 4 = 20\\) worker\u2011days completed.\n\nRemaining work = \\(60 - 20 = 40\\) worker\u2011days.\n\nWhen 3 workers leave, only 2 workers remain, whose combined rate is \\(2\\) work",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 854.2,
+        "gen_tokens": 495,
+        "gen_per_s": 48.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 20191,
+      "tool_calls": null,
+      "reply_preview": "The probability that the first card is a heart is \\(\\frac{13}{52} = \\frac{1}{4}\\).  \nGiven the first was a heart, the probability the second is also a heart is \\(\\frac{12}{51}\\) (since one heart has been removed).  \n\n\\[\n\\frac{13}{52} \\times \\frac{12}{51} = \\frac{1}{4} \\times \\frac{12}{51} = \\frac{12",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 764.2,
+        "gen_tokens": 962,
+        "gen_per_s": 47.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 22228,
+      "tool_calls": null,
+      "reply_preview": "**Working:**  \nLet \\(K_A\\) and \\(K_B\\) indicate whether A and B are knights (truth\u2011tellers) or knaves (liars).\n\n- A says \u201cB is a knave.\u201d  \n  - If \\(K_A\\) is true (A is a knight), then his statement is true \u21d2 \\(K_B = \\text{false}\\) (B is a knave).  \n  - If \\(K_A\\) is false (A is a knave), then his st",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 877.8,
+        "gen_tokens": 1059,
+        "gen_per_s": 47.8
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.0,
+    "memory_mb": 1189,
+    "gpu_memory_mb": 1189,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 47.9
+    },
+    "passes": 19,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "19/19",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "7/7"
+    }
+  }
+}

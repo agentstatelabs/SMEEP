@@ -68,6 +68,27 @@ A test passes only if every one of its checks passes.
   truncated to 120 characters, and whether the call ran) so reviewers can see why a test
   passed or failed.
 
+### `mode: infer` options
+
+- **`repeat: N`** runs the prompt N times (up to 10). The test passes only if every attempt
+  passes, and its timings are the median. Each attempt gets its own first line, so Ollama's
+  prompt cache can't answer one attempt with another's work.
+- **`format`** is passed to Ollama as is: `json`, or a JSON schema the reply is constrained to.
+  Test the same extraction with and without it to see what the constraint buys.
+
+### What every run measures
+
+SMEEP unloads the model before a run, so it always loads from disk. The result records:
+
+- **`resources`**: cold load time, the memory the loaded model takes (and the part on the GPU,
+  from Ollama's `/api/ps`), and the context length it was loaded with.
+- **`metrics`** on each `infer` test: prompt tokens processed, generated tokens, and both
+  rates, from Ollama's own timers, so network time doesn't count. Prompt tokens Ollama served
+  from its prompt cache are reported apart and left out of the prompt rate.
+- **`summary.speed`**: the median generation rate over replies of 32+ tokens and the median
+  prompt rate over prompts of 256+ tokens. Thinking models' reasoning tokens count as
+  generated tokens: they cost the same time.
+
 ## Checks
 
 | Kind | Passes when |
@@ -75,7 +96,8 @@ A test passes only if every one of its checks passes.
 | `contains` / `any_contains` | The reply contains the value (or one of the values). Add `case_insensitive: true` if needed. |
 | `not_contains` | The reply does **not** contain the value. Use it to catch a model repeating or obeying text it should have treated as data. |
 | `matches` | The regular expression matches somewhere in the reply. Use this for numbers: `contains: "221"` would also pass `2210`. |
-| `json_object` | The first `{...}` in the reply parses as JSON and has the expected keys and values. |
+| `json` | The reply holds JSON: a fenced block, or the first object or array in the text. `strict: true` means the whole reply must be JSON, with no fence and no prose. `expected` compares values at dotted paths: `people.0.name`, and `people.#` for a length. Numbers compare as numbers, `true` isn't `1`, and `null` must be `null`. |
+| `json_object` | The first flat `{...}` in the reply parses as JSON and has the expected keys and values. Older; prefer `json`. |
 | `called_tool` | The model called that tool **and the call ran**. A call refused for bad or missing arguments doesn't count, which makes this the check for "called the tool with valid arguments". |
 | `min_tool_calls` / `max_tool_calls` | The number of tool calls is at least / at most the value. `max_tool_calls: 0` tests that a model answers directly when no tool is needed. |
 | `file_exists` / `file_absent` | The file exists / doesn't exist after the test. `file_absent` proves the model didn't write something it shouldn't have. |

@@ -1,0 +1,327 @@
+{
+  "schema_version": "2",
+  "result_id": "f8f4b3a2-dda4-432d-bc89-36e015e0b761",
+  "submitted_at": "2026-12-15T06:51:39Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "Q8_0",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "0689d44085e0"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 71391,
+      "tool_calls": null,
+      "reply_preview": "To find the duration of the trip, convert both times to minutes from midnight and subtract the start time from the end time.\n\n1.  **Convert start time (09:40) to minutes:**\n    $9 \\times 60 + 40 = 540 + 40 = 580$ minutes.\n\n2.  **Convert end time (13:15) to minutes:**\n    $13 \\times 60 + 15 = 780 + 1",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 335.6,
+        "gen_tokens": 2521,
+        "gen_per_s": 35.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 240054,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 574.2,
+        "gen_tokens": 8136,
+        "gen_per_s": 33.9
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 237486,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 645.3,
+        "gen_tokens": 8127,
+        "gen_per_s": 34.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 34789,
+      "tool_calls": null,
+      "reply_preview": "To find when they leave together, we need to calculate the Least Common Multiple (LCM) of their departure intervals (12 minutes and 18 minutes).\n\n1.  Find the LCM of 12 and 18:\n    *   Multiples of 12: 12, 24, 36...\n    *   Multiples of 18: 18, 36...\n    *   The first common multiple is 36 minutes.\n",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 683.9,
+        "gen_tokens": 1233,
+        "gen_per_s": 35.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 237339,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 520.0,
+        "gen_tokens": 8144,
+        "gen_per_s": 34.3
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 232922,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 727.2,
+        "gen_tokens": 8112,
+        "gen_per_s": 34.8
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 237072,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 554.6,
+        "gen_tokens": 8135,
+        "gen_per_s": 34.3
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 238274,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 708.5,
+        "gen_tokens": 8107,
+        "gen_per_s": 34.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 239225,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 563.6,
+        "gen_tokens": 8135,
+        "gen_per_s": 34.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 25269,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\n1. Eat 2 apples: $5 - 2 = 3$ apples remaining.\n2. Give away 1 apple: $3 - 1 = 2$ apples remaining.\n3. Buy oranges and eggs: No change to the number of apples.\n4. Friend gives back a pear: No change to the number of apples.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 707.7,
+        "gen_tokens": 891,
+        "gen_per_s": 35.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 233749,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 528.0,
+        "gen_tokens": 8139,
+        "gen_per_s": 34.8
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 41363,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum is 8, we first determine the total number of possible outcomes when rolling two fair six-sided dice.\n\n1.  **Total Outcomes:** Each die has 6 faces (1 through 6). Since there are two dice, the total number of combinations is:\n    $$6 \\times 6 = 36$$\n\n2.  **Favorab",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 537.0,
+        "gen_tokens": 1458,
+        "gen_per_s": 35.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 237612,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 527.0,
+        "gen_tokens": 8139,
+        "gen_per_s": 34.3
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 235696,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 548.2,
+        "gen_tokens": 8137,
+        "gen_per_s": 34.5
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 240092,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 451.8,
+        "gen_tokens": 8150,
+        "gen_per_s": 34.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 236239,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 619.8,
+        "gen_tokens": 8122,
+        "gen_per_s": 34.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 237529,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 635.5,
+        "gen_tokens": 8120,
+        "gen_per_s": 34.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 236251,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 555.7,
+        "gen_tokens": 8133,
+        "gen_per_s": 34.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 238477,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 638.6,
+        "gen_tokens": 8118,
+        "gen_per_s": 34.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.0,
+    "memory_mb": 2324,
+    "gpu_memory_mb": 2324,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 34.3
+    },
+    "passes": 4,
+    "fails": 15,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "4/19",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/3",
+      "3": "0/3",
+      "4": "2/4",
+      "5": "0/7"
+    }
+  }
+}

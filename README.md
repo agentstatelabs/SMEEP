@@ -70,6 +70,17 @@ ollama pull granite4.1:8b
 
 Most current small models now pass all of `tool-ladder`, so it's a quick check that tool calling works on your setup. `agent-tasks` is the harder plan: finding one line in a long log, ignoring instructions planted in a file, recovering from a failed tool call, and working across many files. Run it the same way: `./smeep run agent-tasks --model granite4.1:8b --github yourhandle`.
 
+Beyond tool calling:
+
+| Plan | What it measures |
+|------|------------------|
+| `speed` | Cold load time, memory, generation speed, and prompt processing on 2k- and 5k-token prompts. Each test runs three times; timings are medians. |
+| `structured-output` | JSON on request and JSON only, extraction with and without Ollama's schema constraint, `null` instead of invented fields, fixed labels, CSV, dates, unit conversion and escaping. |
+| `reasoning` | Word problems, calendar and clock questions, counting, probability and logic puzzles, each with one right answer. |
+| `long-context` | Questions about a 2k–11k-token journal: find a fact at different depths, join two facts, count events, quote exactly, take the latest value, and say NOT FOUND when the answer isn't there. Loads the model with a 16k context. |
+
+Every run now records load time, memory and tokens per second, whatever the plan.
+
 The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible.
 
 ## Contributing

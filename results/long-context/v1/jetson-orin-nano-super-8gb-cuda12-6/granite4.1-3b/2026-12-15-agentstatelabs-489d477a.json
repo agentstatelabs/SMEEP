@@ -1,0 +1,179 @@
+{
+  "schema_version": "2",
+  "result_id": "489d477a-2770-44c2-a3ca-a4bae4073fe4",
+  "submitted_at": "2026-12-15T09:33:26Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 3050,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2077,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 709.0,
+        "gen_tokens": 3,
+        "gen_per_s": 29.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 9708,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5909,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 620.5,
+        "gen_tokens": 3,
+        "gen_per_s": 25.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 9533,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5849,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 628.3,
+        "gen_tokens": 3,
+        "gen_per_s": 25.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 21556,
+      "tool_calls": null,
+      "reply_preview": "Facilities: the monthly generator test is run by Imani Okafor.",
+      "metrics": {
+        "prompt_tokens": 10960,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 539.6,
+        "gen_tokens": 17,
+        "gen_per_s": 15.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 10046,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 11",
+      "metrics": {
+        "prompt_tokens": 5993,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 624.5,
+        "gen_tokens": 6,
+        "gen_per_s": 20.8
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 10554,
+      "tool_calls": null,
+      "reply_preview": "\"Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 5935,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 622.1,
+        "gen_tokens": 17,
+        "gen_per_s": 18.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 10622,
+      "tool_calls": null,
+      "reply_preview": "node-3 was rebooted once.\n\nANSWER: 1",
+      "metrics": {
+        "prompt_tokens": 6021,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 617.6,
+        "gen_tokens": 14,
+        "gen_per_s": 19.0
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 21201,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 45",
+      "metrics": {
+        "prompt_tokens": 11068,
+        "prompt_cached_tokens": 28,
+        "prompt_per_s": 535.9,
+        "gen_tokens": 6,
+        "gen_per_s": 16.9
+      },
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 6.9,
+    "memory_mb": 2848,
+    "gpu_memory_mb": 2848,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "prompt_per_s": 621.3
+    },
+    "passes": 4,
+    "fails": 4,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "4/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "1/2",
+      "3": "2/3",
+      "4": "0/2"
+    }
+  }
+}

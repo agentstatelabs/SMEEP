@@ -1,0 +1,154 @@
+{
+  "schema_version": "2",
+  "result_id": "0d2383c6-490f-482e-82e5-9a3da386a1e3",
+  "submitted_at": "2026-12-15T12:45:05Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "1e2d21a4f03a"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 189746,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "[Errno 54] Connection reset by peer"
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 18097,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 2974.2,
+        "gen_tokens": 1220,
+        "gen_per_s": 82.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 300010,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 9845,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 2762.0,
+        "gen_tokens": 316,
+        "gen_per_s": 80.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 300005,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 51947,
+      "tool_calls": null,
+      "reply_preview": "2026-02-03 12:56  Backups: nightly snapshots are kept for 35 days and then deleted.",
+      "metrics": {
+        "prompt_tokens": 7789,
+        "prompt_per_s": 2969.3,
+        "gen_tokens": 3969,
+        "gen_per_s": 81.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 11925,
+      "tool_calls": null,
+      "reply_preview": "Based on the journal log, `node-3` was rebooted twice:\n1.  `2026-01-08 09:59 node-3: rebooted after a kernel panic.`\n2.  `2026-02-20 09:59 node-3: rebooted by the watchdog after the NVMe stalled.`\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 7925,
+        "prompt_per_s": 2966.6,
+        "gen_tokens": 590,
+        "gen_per_s": 82.7
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 31621,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 14498,
+        "prompt_per_s": 2761.8,
+        "gen_tokens": 1886,
+        "gen_per_s": 78.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (16384 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.4,
+    "memory_mb": 1784,
+    "gpu_memory_mb": 1784,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 81.5,
+      "prompt_per_s": 2966.6
+    },
+    "passes": 3,
+    "fails": 2,
+    "errors": 3,
+    "skips": 0,
+    "eligible": 8,
+    "score": "3/8",
+    "by_tier": {
+      "1": "0/1",
+      "2": "1/2",
+      "3": "2/3",
+      "4": "0/2"
+    }
+  }
+}

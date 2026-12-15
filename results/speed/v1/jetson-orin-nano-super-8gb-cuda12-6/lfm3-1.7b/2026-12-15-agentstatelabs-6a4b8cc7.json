@@ -1,0 +1,120 @@
+{
+  "schema_version": "2",
+  "result_id": "6a4b8cc7-652d-4a6d-8b03-25e4fce94bac",
+  "submitted_at": "2026-12-15T05:16:45Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.7B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b36a103fe2f8"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 78219,
+      "tool_calls": null,
+      "reply_preview": "At the edge of the Atlantic, the lighthouse stood like a sentinel against crashing waves. Keeper Elias tended its beam each night, his breath mingling with brine. One foggy dawn, after clearing driftwood, he spotted a small, water\u2011soaked bottle half hidden in the sand near the base of the tower. Its",
+      "metrics": {
+        "prompt_tokens": 38,
+        "prompt_per_s": 569.6,
+        "gen_tokens": 3643,
+        "gen_per_s": 46.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 34712,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 36,
+        "prompt_per_s": 580.1,
+        "gen_tokens": 1648,
+        "gen_per_s": 47.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 53823,
+      "tool_calls": null,
+      "reply_preview": "The journal shows that from 2026\u201101\u201101 to 2026\u201101\u201125 the lab refreshed container images, applied kernel updates (to versions such as 6.6.45, 6.6.60, 6.6.76, 6.6.79), repaired link flaps and dust\u2011filter issues, performed SMART and clock\u2011drift checks, adjusted fan profiles, and monitored swap usage ac",
+      "metrics": {
+        "prompt_tokens": 2011,
+        "prompt_per_s": 1625.0,
+        "gen_tokens": 2414,
+        "gen_per_s": 45.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 24638,
+      "tool_calls": null,
+      "reply_preview": "The journal records daily entries from 2026\u201101\u201101 through 2026\u201103\u201107 for nodes node\u20111 to node\u201116, detailing kernel and OS updates, driver and firmware patches, load\u2011test runs (typically >90\u202fmin with no thermal throttling), Ollama model cache prunings, link\u2011flap repairs, dust\u2011filter cleanings, fan\u2011pr",
+      "metrics": {
+        "prompt_tokens": 4963,
+        "prompt_per_s": 1671.1,
+        "gen_tokens": 960,
+        "gen_per_s": 44.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.8,
+    "memory_mb": 1189,
+    "gpu_memory_mb": 1189,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 46.3,
+      "prompt_per_s": 1648.0
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

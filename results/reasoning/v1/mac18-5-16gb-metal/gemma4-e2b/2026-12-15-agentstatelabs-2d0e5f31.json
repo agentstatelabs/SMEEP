@@ -1,0 +1,342 @@
+{
+  "schema_version": "2",
+  "result_id": "2d0e5f31-5aa3-454c-bb77-5cb1bc55d530",
+  "submitted_at": "2026-12-15T08:59:35Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "nvfp4",
+    "parameter_count": "5.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "45d11505b91d"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 3183,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Calculate the time from 09:40 to 10:00: $60 - 40 = 20$ minutes.\n2. Calculate the time from 10:00 to 13:00 (3 hours): $3 \\times 60 = 180$ minutes.\n3. Calculate the time from 13:00 to 13:15: $15$ minutes.\n4. Add the durations: $20 + 180 + 15 = 215$ minutes.\n\nANSWER: 215",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2364.4,
+        "gen_tokens": 697,
+        "gen_per_s": 220.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 1420,
+      "tool_calls": null,
+      "reply_preview": "Total eggs bought: $3 \\times 12 = 36$\nUnbroken eggs: $36 - 7 = 29$\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 61,
+        "prompt_per_s": 4285.3,
+        "gen_tokens": 293,
+        "gen_per_s": 208.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 2404,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Calculate the discounted price (25% off):\nDiscount amount = $80 \\times 0.25 = \\$20$\nDiscounted price = $80 - \\$20 = \\$60$\n\n2. Calculate the sales tax (8% of the discounted price):\nTax amount = $60 \\times 0.08 = \\$4.80$\n\n3. Calculate the final price:\nFinal price = Discounted price + Tax a",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_cached_tokens": 12,
+        "prompt_per_s": 3506.1,
+        "gen_tokens": 491,
+        "gen_per_s": 206.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 3624,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Determine the interval for simultaneous departures. This requires finding the Least Common Multiple (LCM) of the departure intervals (12 minutes and 18 minutes).\n2. List the multiples for each interval:\n   *   Bus A (12 min): 12, 24, **36**, 48, 60, ...\n   *   Bus B (18 min): 18, **36**,",
+      "metrics": {
+        "prompt_tokens": 69,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3451.5,
+        "gen_tokens": 722,
+        "gen_per_s": 200.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 7145,
+      "tool_calls": null,
+      "reply_preview": "The year has 365 days.\nTo find the number of Fridays, we divide the total number of days by 7 to find the number of full weeks and the remainder.\n\n$365 \\div 7 = 52$ with a remainder of $1$.\n\nThis means the year consists of 52 full weeks plus 1 extra day.\n\n1. **Full Weeks:** 52 full weeks guarantee 5",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 1784.4,
+        "gen_tokens": 651,
+        "gen_per_s": 183.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 5363,
+      "tool_calls": null,
+      "reply_preview": "The rates of the pipes are calculated as follows:\nPipe A rate (filling): $1/6$ tank per hour.\nPipe B rate (filling): $1/3$ tank per hour.\nPipe C rate (emptying): $1/4$ tank per hour.\n\nThe net filling rate is the sum of the filling rates minus the draining rate:\nNet Rate = (Rate A + Rate B) - Rate C\n",
+      "metrics": {
+        "prompt_tokens": 75,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3772.8,
+        "gen_tokens": 1017,
+        "gen_per_s": 190.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 10328,
+      "tool_calls": null,
+      "reply_preview": "We are looking for the number of integers $N$ such that $1 \\le N \\le 200$, and $N$ is divisible by 3 or 5, but $N$ is not divisible by 15.\n\nLet $A$ be the set of numbers divisible by 3, $B$ be the set of numbers divisible by 5, and $C$ be the set of numbers divisible by 15. We want to find $|(A \\cup",
+      "metrics": {
+        "prompt_tokens": 63,
+        "prompt_per_s": 3926.7,
+        "gen_tokens": 2140,
+        "gen_per_s": 207.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 5832,
+      "tool_calls": null,
+      "reply_preview": "Cho owns neither the cat nor the parrot. Since there are only three pets (cat, dog, parrot), Cho must own the dog. (Cho = Dog).\n\nNow we know the remaining pets are the cat and the parrot, owned by Ana and Ben.\n\nAna does not own the dog (already satisfied).\n\nThe parrot's owner lives next to Ben. This",
+      "metrics": {
+        "prompt_tokens": 78,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3545.9,
+        "gen_tokens": 1000,
+        "gen_per_s": 172.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 4749,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age.\nWe are given $B = 30$.\n\nThe condition states: \"Alice is twice as old as Bob was when Alice was as old as Bob is now.\"\n\n1. Determine the time point: Alice's age when Bob is now (30) is 30.\nThe time elapsed since then is $A - 30$.\n\n2. Determ",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3427.8,
+        "gen_tokens": 880,
+        "gen_per_s": 186.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 2326,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Starting apples: 5\n2. I eat 2 apples: $5 - 2 = 3$ apples\n3. I give 1 apple to a friend: $3 - 1 = 2$ apples\n(The transactions involving pears and oranges do not affect the number of apples.)\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 78,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3550.6,
+        "gen_tokens": 406,
+        "gen_per_s": 176.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 5049,
+      "tool_calls": null,
+      "reply_preview": "The position of the minute hand at 15 minutes is $15 \\times 6^\\circ = 90^\\circ$.\n\nThe position of the hour hand is calculated based on the hour (3) plus the fraction of the hour passed (15 minutes):\nThe hour hand moves $0.5^\\circ$ per minute.\nHour hand position = $(3 \\times 30^\\circ) + (15 \\times 0.",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3179.4,
+        "gen_tokens": 892,
+        "gen_per_s": 177.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 3509,
+      "tool_calls": null,
+      "reply_preview": "The total number of possible outcomes when rolling two six-sided dice is $6 \\times 6 = 36$.\n\nWe need to find the combinations $(d_1, d_2)$ such that their sum $d_1 + d_2 = 8$.\nThe possible pairs are:\n1. (2, 6)\n2. (3, 5)\n3. (4, 4)\n4. (5, 3)\n5. (6, 2)\n\nThere are 5 favorable outcomes.\n\nThe probability ",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3219.3,
+        "gen_tokens": 728,
+        "gen_per_s": 208.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 19471,
+      "tool_calls": null,
+      "reply_preview": "We need to count the total occurrences of the digit 7 in all whole numbers from 1 to 300. We will count the occurrences based on the range of numbers:\n\n1. Numbers from 1 to 99:\nWe count the numbers where 7 appears in the units place (7, 17, 27, 37, 47, 57, 67, 77, 87, 97) - 10 times.\nWe count the nu",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 13,
+        "prompt_per_s": 3019.2,
+        "gen_tokens": 3873,
+        "gen_per_s": 199.1
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 9619,
+      "tool_calls": null,
+      "reply_preview": "The starting date is January 1, 2026, which is a Thursday. We need to find the day of the week for December 14, 2026.\n\n1.  **Calculate the total number of days** between January 1 and December 14, inclusive.\n    *   Days in January: 31\n    *   Days in February (2026 is not a leap year): 28\n    *   D",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3341.7,
+        "gen_tokens": 1810,
+        "gen_per_s": 188.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 2703,
+      "tool_calls": null,
+      "reply_preview": "The word is LEVEL, which has 5 letters.\nThe letters are: L (2 times), E (2 times), V (1 time).\n\nWe use the formula for permutations with repetitions:\n$$\\frac{n!}{n_L! \\cdot n_E! \\cdot n_V!}$$\n\nWhere $n=5$ (total letters), $n_L=2$, $n_E=2$, $n_V=1$.\n\nWorking:\n$$\\frac{5!}{2! \\cdot 2! \\cdot 1!} = \\frac",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2622.6,
+        "gen_tokens": 524,
+        "gen_per_s": 195.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 6970,
+      "tool_calls": null,
+      "reply_preview": "We are looking for the smallest positive integer $x$ satisfying the following congruences:\n1. $x \\equiv 2 \\pmod{3}$\n2. $x \\equiv 3 \\pmod{5}$\n3. $x \\equiv 2 \\pmod{7}$\n\nStep 1: Combine the congruences modulo 3 and modulo 7.\nSince $x \\equiv 2 \\pmod{3}$ and $x \\equiv 2 \\pmod{7}$, and $\\gcd(3, 7) = 1$, $",
+      "metrics": {
+        "prompt_tokens": 62,
+        "prompt_cached_tokens": 14,
+        "prompt_per_s": 3964.4,
+        "gen_tokens": 1539,
+        "gen_per_s": 221.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 2979,
+      "tool_calls": null,
+      "reply_preview": "Total work required = 5 workers $\\times$ 12 days = 60 worker-days.\n\nWork done in the first 4 days = 5 workers $\\times$ 4 days = 20 worker-days.\n\nRemaining work = $60 - 20 = 40$ worker-days.\n\nAfter 4 days, 3 workers leave, leaving $5 - 3 = 2$ workers.\n\nDays needed for remaining workers = $\\frac{\\text",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3345.7,
+        "gen_tokens": 540,
+        "gen_per_s": 182.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 5161,
+      "tool_calls": null,
+      "reply_preview": "The total number of cards is 52. There are 13 hearts in the deck.\n\nWe calculate the probability of drawing two hearts sequentially without replacement.\n\n1. Probability that the first card drawn is a heart ($P(H_1)$):\nThere are 13 hearts out of 52 cards.\n$$P(H_1) = \\frac{13}{52} = \\frac{1}{4}$$\n\n2. P",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_cached_tokens": 12,
+        "prompt_per_s": 3713.8,
+        "gen_tokens": 1159,
+        "gen_per_s": 225.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 3846,
+      "tool_calls": null,
+      "reply_preview": "A is a knight.\n\nWorking:\nLet K denote Knight (truth-teller) and N denote Knave (liar).\n\nWe analyze the possibilities for A:\n\nCase 1: A is a Knight (K).\nIf A is K, A's statement (\"B is a knave\") must be true. So, B is a Knave (N).\nNow check B's statement (\"A and I are the same type\"). Since B is a Kn",
+      "metrics": {
+        "prompt_tokens": 69,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3475.3,
+        "gen_tokens": 799,
+        "gen_per_s": 209.0
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 3.7,
+    "memory_mb": 7050,
+    "gpu_memory_mb": 7050,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 199.1
+    },
+    "passes": 17,
+    "fails": 2,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "17/19",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "5/7"
+    }
+  }
+}

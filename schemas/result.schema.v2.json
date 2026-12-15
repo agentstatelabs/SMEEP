@@ -124,6 +124,19 @@
           "tool_calls": { "type": ["integer", "null"], "minimum": 0 },
           "reply_preview": { "type": "string", "maxLength": 500 },
           "error": { "type": ["string", "null"] },
+          "metrics": {
+            "type": "object",
+            "description": "mode=infer: Ollama's own timing for the request (median over attempts with repeat).",
+            "additionalProperties": false,
+            "properties": {
+              "prompt_tokens": { "type": "integer", "minimum": 0, "description": "Prompt tokens processed, not counting prompt_cached_tokens." },
+              "prompt_cached_tokens": { "type": "integer", "minimum": 0, "description": "Prompt tokens Ollama served from its prompt cache." },
+              "prompt_per_s": { "type": "number", "minimum": 0 },
+              "gen_tokens": { "type": "integer", "minimum": 0 },
+              "gen_per_s": { "type": "number", "minimum": 0 },
+              "attempts": { "type": "integer", "minimum": 1 }
+            }
+          },
           "tool_trace": {
             "type": "array",
             "maxItems": 20,
@@ -143,11 +156,31 @@
         }
       }
     },
+    "resources": {
+      "type": "object",
+      "description": "Measured once per run, right after a cold load.",
+      "additionalProperties": false,
+      "properties": {
+        "load_seconds": { "type": "number", "minimum": 0, "description": "Cold load from disk, plus a 5-token warm-up." },
+        "memory_mb": { "type": "integer", "minimum": 0, "description": "Memory the loaded model takes, from Ollama's /api/ps." },
+        "gpu_memory_mb": { "type": "integer", "minimum": 0, "description": "The part of memory_mb on the GPU." },
+        "context_length": { "type": "integer", "minimum": 0 }
+      }
+    },
     "summary": {
       "type": "object",
       "required": ["passes", "fails", "eligible"],
       "additionalProperties": false,
       "properties": {
+        "speed": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Medians over the run's tests: generation over replies of 32+ tokens, prompt over prompts of 256+ tokens.",
+          "properties": {
+            "gen_per_s": { "type": "number", "minimum": 0 },
+            "prompt_per_s": { "type": "number", "minimum": 0 }
+          }
+        },
         "passes": { "type": "integer", "minimum": 0 },
         "fails": { "type": "integer", "minimum": 0 },
         "skips": { "type": "integer", "minimum": 0 },

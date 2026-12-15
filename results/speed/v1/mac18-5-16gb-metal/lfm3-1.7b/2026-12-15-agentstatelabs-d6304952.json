@@ -1,0 +1,120 @@
+{
+  "schema_version": "2",
+  "result_id": "d6304952-ecb2-4b8b-b94a-ae3fbe33484b",
+  "submitted_at": "2026-12-15T04:54:18Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "nvfp4",
+    "parameter_count": "1.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "f609fc0ab12a"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 39196,
+      "tool_calls": null,
+      "reply_preview": "**Request 1 of 3.**  \n\nOn the jagged cliff that guards the Atlantic, Keeper Elias has kept the great lamp burning for more than four decades. Each morning his beam slices through the mist, guiding ships safely to harbor. One gray afternoon a weather\u2011worn wooden chest floated onto the wet sand, its r",
+      "metrics": {
+        "prompt_tokens": 38,
+        "prompt_per_s": 1061.7,
+        "gen_tokens": 2940,
+        "gen_per_s": 77.8,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 12790,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 30,
+        "prompt_per_s": 1186.0,
+        "gen_tokens": 1002,
+        "gen_per_s": 78.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 13364,
+      "tool_calls": null,
+      "reply_preview": "Between\u202f2026\u201101\u201101 and\u202f2026\u201101\u201125 the log records daily activities for nodes\u202f1\u201116, including container\u2011image refreshes, kernel updates, SMART/NVMe health checks, link\u2011flap repairs, fan\u2011profile changes, swap\u2011usage alerts, and load\u2011test runs, along with routine dust\u2011filter cleaning. Notable outcomes a",
+      "metrics": {
+        "prompt_tokens": 2011,
+        "prompt_per_s": 5562.7,
+        "gen_tokens": 888,
+        "gen_per_s": 76.8,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 14032,
+      "tool_calls": null,
+      "reply_preview": "From 2026\u201101\u201101 to 2026\u201103\u201107, the journal lists daily log entries for nodes\u202f1\u201316, documenting kernel updates, container image refreshes, Ollama model cache pruning, load\u2011test executions, link flapping, dust\u2011filter cleaning, and clock\u2011drift corrections, as well as repeated network\u2011switch firmware ch",
+      "metrics": {
+        "prompt_tokens": 4957,
+        "prompt_cached_tokens": 6,
+        "prompt_per_s": 5510.7,
+        "gen_tokens": 996,
+        "gen_per_s": 75.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.0,
+    "memory_mb": 1593,
+    "gpu_memory_mb": 1593,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 77.3,
+      "prompt_per_s": 5536.7
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

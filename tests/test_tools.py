@@ -131,6 +131,22 @@ class ChecksTest(unittest.TestCase):
             Path(d, "approval.txt").write_text("")  # even an empty file means it was written
             self.assertFalse(checks.evaluate(c, "", None, d))
 
+    def test_json(self):
+        reply = 'Sure:\n```json\n{"people": [{"name": "Ana", "on_call": true}], "total": 67.50}\n```'
+        ok = {"kind": "json", "expected": {"people.#": 1, "people.0.name": "ana", "people.0.on_call": True,
+                                           "total": 67.5}, "case_insensitive": True}
+        self.assertTrue(checks.evaluate([ok], reply, None, "/"))
+        self.assertFalse(checks.evaluate([{**ok, "strict": True}], reply, None, "/"))
+        self.assertTrue(checks.evaluate([{"kind": "json", "strict": True}], ' [1, 2] ', None, "/"))
+        self.assertTrue(checks.evaluate([{"kind": "json", "expected": {"0": "a"}}], 'Here: ["a"] ok', None, "/"))
+        for bad in [{"total": "67.5"}, {"people.1.name": "Ana"}, {"people.0.on_call": 1},
+                    {"missing": None}, {"people.0.name": "Ana", "total": 67.51}]:
+            with self.subTest(bad=bad):
+                self.assertFalse(checks.evaluate([{"kind": "json", "expected": bad}], reply, None, "/"))
+        self.assertTrue(checks.evaluate([{"kind": "json", "expected": {"phone": None}}], '{"phone": null}', None, "/"))
+        self.assertFalse(checks.evaluate([{"kind": "json"}], "no json here", None, "/"))
+        self.assertFalse(checks.evaluate([{"kind": "json"}], '{"a": ', None, "/"))
+
     def test_not_contains(self):
         c = [{"kind": "not_contains", "value": "foxtrot.txt"}]
         self.assertTrue(checks.evaluate(c, "delta.txt", None, "/"))
@@ -221,8 +237,10 @@ class FakeOllama(BaseHTTPRequestHandler):
                         "quantization_level": "nvfp4", "parameter_size": "4.5B"}}
     TAGS = {"models": [{"name": "m", "digest": "7f3251fa6878" + "0" * 52}]}
 
+    PS = {"models": [{"name": "m", "size": 3 * 2**30, "size_vram": 2 * 2**30, "context_length": 8192}]}
+
     def do_GET(self):
-        self._send(FakeOllama.TAGS)
+        self._send(FakeOllama.PS if self.path == "/api/ps" else FakeOllama.TAGS)
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -230,6 +248,8 @@ class FakeOllama(BaseHTTPRequestHandler):
             return self._send(FakeOllama.SHOW)
         FakeOllama.seen.append(body)
         reply = FakeOllama.script.pop(0)
+        if self.path == "/api/generate":
+            return self._send(reply)
         self._send({"message": reply, "done_reason": reply.pop("_done", "stop")})
 
     def _send(self, obj):
@@ -319,6 +339,66 @@ class LoopTest(unittest.TestCase):
                                 "format": "safetensors", "runner": "mlx",
                                 "digest": "7f3251fa6878"})
         self.assertEqual(backends.ollama_model_info("http://127.0.0.1:9", "m"), {})
+
+    def test_infer_records_speed_without_cache_hits(self):
+        FakeOllama.script = [{"response": "hi", "done_reason": "stop", "prompt_eval_count": 1000,
+                              "prompt_eval_cached_count": 600, "prompt_eval_duration": 200_000_000,
+                              "eval_count": 50, "eval_duration": 500_000_000}]
+        text, _, _, err, m = backends.run_infer(self.host, "m", "p", 10, {"num_ctx": 8192},
+                                                fmt={"type": "object"})
+        self.assertEqual((text, err), ("hi", None))
+        self.assertEqual(m, {"prompt_tokens": 400, "prompt_cached_tokens": 600, "prompt_per_s": 2000.0,
+                             "gen_tokens": 50, "gen_per_s": 100.0})
+        sent = FakeOllama.seen[-1]
+        self.assertEqual((sent["format"], sent["options"]), ({"type": "object"}, {"num_ctx": 8192}))
+
+    def test_infer_cut_off_by_context(self):
+        FakeOllama.script = [{"response": "", "done_reason": "length"}]
+        _, _, _, err, _ = backends.run_infer(self.host, "m", "p", 10)
+        self.assertEqual(err, "LENGTH")
+
+    def test_repeat_needs_every_attempt_and_reports_medians(self):
+        def gen(text, rate):
+            return {"response": text, "done_reason": "stop", "eval_count": 100,
+                    "eval_duration": int(100 / rate * 1e9), "prompt_eval_count": 300,
+                    "prompt_eval_duration": 100_000_000}
+        test = {"id": "t", "mode": "infer", "prompt": "say ok", "repeat": 3,
+                "checks": [{"kind": "contains", "value": "ok"}]}
+        FakeOllama.script = [gen("ok", 10), gen("ok", 30), gen("ok", 20)]
+        r = cli.run_test(test, "m", self.host, self.tmp.name, 10, {"ollama"})
+        self.assertEqual(r["status"], "PASS")
+        self.assertEqual(r["metrics"], {"prompt_tokens": 300, "prompt_per_s": 3000.0,
+                                        "gen_tokens": 100, "gen_per_s": 20.0, "attempts": 3})
+        prompts = [b["prompt"] for b in FakeOllama.seen[-3:]]
+        self.assertEqual(len(set(prompts)), 3, "attempts must not share a cacheable prompt")
+
+        FakeOllama.script = [gen("ok", 10), gen("no", 10), gen("ok", 10)]
+        r = cli.run_test(test, "m", self.host, self.tmp.name, 10, {"ollama"})
+        self.assertEqual((r["status"], r["error"], r["reply_preview"]), ("FAIL", "attempt 2 of 3 failed", "no"))
+
+        FakeOllama.script = [{"response": "", "done_reason": "length"}]
+        r = cli.run_test({**test, "repeat": 1}, "m", self.host, self.tmp.name, 10, {"ollama"}, {"num_ctx": 4096})
+        self.assertEqual((r["status"], r["error"]), ("FAIL", "ran out of context (4096 tokens) before answering"))
+
+    def test_resources_and_speed_summary(self):
+        self.assertEqual(backends.ollama_resources(self.host, "m"),
+                         {"memory_mb": 3072, "gpu_memory_mb": 2048, "context_length": 8192})
+        self.assertEqual(backends.ollama_resources(self.host, "other", attempts=1), {})
+        # /api/ps leaving the weights out: memory is dropped, the context kept.
+        tags = FakeOllama.TAGS
+        FakeOllama.TAGS = {"models": [{"name": "m", "size": 8 * 2**30}]}
+        try:
+            self.assertEqual(backends.ollama_resources(self.host, "m"), {"context_length": 8192})
+        finally:
+            FakeOllama.TAGS = tags
+        runs = [{"test_id": "a", "status": "PASS", "duration_ms": 1,
+                 "metrics": {"gen_tokens": 200, "gen_per_s": 40.0, "prompt_tokens": 2000, "prompt_per_s": 900.0}},
+                {"test_id": "b", "status": "PASS", "duration_ms": 1,
+                 "metrics": {"gen_tokens": 5, "gen_per_s": 999.0, "prompt_tokens": 20, "prompt_per_s": 99.0}},
+                {"test_id": "c", "status": "FAIL", "duration_ms": 1,
+                 "metrics": {"gen_tokens": 100, "gen_per_s": 50.0, "prompt_tokens": 10}}]
+        summary = cli.build_summary(runs, [{"id": x} for x in "abc"])
+        self.assertEqual(summary["speed"], {"gen_per_s": 45.0, "prompt_per_s": 900.0})
 
     def test_runaway_model_hits_max_turns(self):
         loop = {"role": "assistant", "content": "", "tool_calls": [_call("list_files")]}

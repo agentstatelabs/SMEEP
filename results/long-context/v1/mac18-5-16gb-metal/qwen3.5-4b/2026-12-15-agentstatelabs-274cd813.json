@@ -1,0 +1,160 @@
+{
+  "schema_version": "2",
+  "result_id": "274cd813-3538-46f1-8eb2-b7ed62ef9a84",
+  "submitted_at": "2026-12-15T15:19:27Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "nvfp4",
+    "parameter_count": "4.5B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "7f3251fa6878"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 81726,
+      "tool_calls": null,
+      "reply_preview": "The spare key code for rack B is 4417.",
+      "metrics": {
+        "prompt_tokens": 2726,
+        "prompt_per_s": 1933.1,
+        "gen_tokens": 2998,
+        "gen_per_s": 37.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 27220,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 1903.2,
+        "gen_tokens": 763,
+        "gen_per_s": 36.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 203487,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7681,
+        "prompt_per_s": 1917.2,
+        "gen_tokens": 7014,
+        "gen_per_s": 35.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 20048,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 1794.4,
+        "gen_tokens": 342,
+        "gen_per_s": 34.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 40752,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal:\n\n1.  On **2026-01-24**, node-7 was moved from rack A to **rack C** (`node-7: moved from rack A to rack C during the cable cleanup.`).\n2.  On **2026-03-08**, the power configuration for the lab was updated, stating that **rack C is fed by PDU-2 on breaker circuit 14**",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 1904.7,
+        "gen_tokens": 1248,
+        "gen_per_s": 36.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 300010,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 26727,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal, the last entry regarding the firewall idle timeout is from `2026-05-10`, where it states: \"Firewall: idle timeout raised to 90 seconds for long model downloads.\" There are no subsequent updates to this setting in the provided log.\n\nANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 14498,
+        "prompt_per_s": 1784.6,
+        "gen_tokens": 563,
+        "gen_per_s": 34.2
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.8,
+    "memory_mb": 3877,
+    "gpu_memory_mb": 3877,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 35.7,
+      "prompt_per_s": 1904.0
+    },
+    "passes": 6,
+    "fails": 0,
+    "errors": 2,
+    "skips": 0,
+    "eligible": 8,
+    "score": "6/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "2/3",
+      "4": "1/2"
+    }
+  }
+}

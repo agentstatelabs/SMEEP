@@ -187,8 +187,8 @@ def run_test(test: dict, model: str, host: str, workspace: str,
         }
 
     if mode == "infer":
-        text, tool_calls, ms, err = backends.run_infer(host, model, prompt, timeout, options)
-    elif mode == "agent":
+        return run_infer_test(test, model, host, workspace, timeout, options, prompt)
+    if mode == "agent":
         text, tool_calls, ms, err = backends.run_agent(model, prompt, timeout)
     else:
         return {
@@ -224,6 +224,68 @@ def run_test(test: dict, model: str, host: str, workspace: str,
         "reply_preview": (text or "")[:300],
         "error": err,
     }
+
+
+def _median(values: list):
+    values = sorted(values)
+    n = len(values)
+    if not n:
+        return None
+    mid = values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2
+    return round(mid, 1) if isinstance(mid, float) else mid
+
+
+def run_infer_test(test: dict, model: str, host: str, workspace: str, timeout: int,
+                   options: dict | None, prompt: str) -> dict:
+    """One prompt, no tools. With `repeat: N` the prompt runs N times and the
+    test passes only if every attempt does; timings are the median. Each
+    attempt starts with its own first line so Ollama's prompt cache can't
+    serve an earlier attempt's work and inflate the prompt rate."""
+    repeat = test.get("repeat", 1)
+    attempts = []
+    for k in range(repeat):
+        p = prompt if repeat == 1 else f"Request {k + 1} of {repeat}.\n{prompt}"
+        text, _, ms, err, metrics = backends.run_infer(
+            host, model, p, timeout, options, test.get("format"))
+        attempts.append((text, ms, err, metrics))
+        if err:
+            break
+
+    text, _, err, _ = attempts[0]
+    out = {
+        "test_id": test["id"],
+        "duration_ms": int(_median([a[1] for a in attempts])),
+        "tool_calls": None,
+        "reply_preview": (text or "")[:300],
+    }
+    measured = [a[3] for a in attempts if a[3]]
+    if measured:
+        keys = [k for k in ("prompt_tokens", "prompt_cached_tokens", "prompt_per_s",
+                            "gen_tokens", "gen_per_s")
+                if all(k in m for m in measured)]
+        if keys:
+            out["metrics"] = {k: (int(_median([m[k] for m in measured])) if k.endswith("tokens")
+                                  else _median([m[k] for m in measured])) for k in keys}
+            if repeat > 1:
+                out["metrics"]["attempts"] = len(measured)
+
+    failed = next((a for a in attempts if a[2]), None)
+    if failed:
+        err = failed[2]
+        if err == "LENGTH":
+            ctx = (options or {}).get("num_ctx", "the server default")
+            return {**out, "status": "FAIL", "error": f"ran out of context ({ctx} tokens) before answering"}
+        return {**out, "status": "TIMEOUT" if "TIMEOUT" in err else "ERR", "error": err}
+    try:
+        passed = all(checks.evaluate(test["checks"], a[0] or "", None, workspace) for a in attempts)
+    except Exception as e:
+        return {**out, "status": "ERR", "error": f"check failed: {e}"}
+    if not passed and repeat > 1:
+        bad = next(i for i, a in enumerate(attempts)
+                   if not checks.evaluate(test["checks"], a[0] or "", None, workspace))
+        out["reply_preview"] = (attempts[bad][0] or "")[:300]
+        return {**out, "status": "FAIL", "error": f"attempt {bad + 1} of {repeat} failed"}
+    return {**out, "status": "PASS" if passed else "FAIL", "error": None}
 
 
 def run_tools_test(test: dict, model: str, host: str, workspace: str,
@@ -279,7 +341,19 @@ def build_summary(runs: list[dict], tests: list[dict]) -> dict:
         if r["status"] == "PASS":
             by_tier[str(tier)][0] += 1
 
+    speed = {}
+    gen = [r["metrics"]["gen_per_s"] for r in runs
+           if (r.get("metrics") or {}).get("gen_tokens", 0) >= 32]
+    if gen:
+        speed["gen_per_s"] = _median(gen)
+    # Prompt rates from short prompts are mostly overhead; only count real ones.
+    pre = [r["metrics"]["prompt_per_s"] for r in runs
+           if (r.get("metrics") or {}).get("prompt_tokens", 0) >= 256]
+    if pre:
+        speed["prompt_per_s"] = _median(pre)
+
     return {
+        **({"speed": speed} if speed else {}),
         "passes": by_status["PASS"],
         "fails": by_status["FAIL"],
         "errors": by_status["ERR"] + by_status["LOAD_FAIL"],
@@ -321,6 +395,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     os.makedirs(args.workspace, exist_ok=True)
 
     print(f"• Loading model {args.model}...", flush=True)
+    # Start cold, so load_seconds measures a load from disk every time.
+    backends.ollama_unload(args.host, args.model)
     loaded, load_s = backends.ollama_preload(args.host, args.model,
                                              timeout=args.preload_timeout,
                                              num_ctx=(options or {}).get("num_ctx"))
@@ -328,6 +404,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s\n")
         return 1
     print(f"✓ {args.model} loaded in {load_s:.0f}s")
+    resources = {"load_seconds": round(load_s, 1), **backends.ollama_resources(args.host, args.model)}
     model_info = backends.ollama_model_info(args.host, args.model)
     if model_info:
         print("• model build: " + ", ".join(f"{k} {v}" for k, v in model_info.items()))
@@ -379,6 +456,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         },
         "smeep_version": version,
         "runs": runs,
+        "resources": resources,
         "summary": build_summary(runs, plan["tests"]),
     }
 
@@ -392,6 +470,13 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     print()
     print(f"Score: {result['summary']['score']}  by tier: {result['summary']['by_tier']}")
+    sp = result["summary"].get("speed") or {}
+    mem = resources.get("memory_mb")
+    print("Speed: " + ", ".join(
+        [f"load {resources['load_seconds']} s"]
+        + ([f"{mem} MB"] if mem else [])
+        + ([f"generation {sp['gen_per_s']} tok/s"] if "gen_per_s" in sp else [])
+        + ([f"prompt {sp['prompt_per_s']} tok/s"] if "prompt_per_s" in sp else [])))
     print(f"Result → {out_path}")
     return 0
 

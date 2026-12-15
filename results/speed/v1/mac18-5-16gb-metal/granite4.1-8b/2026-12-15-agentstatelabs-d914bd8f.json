@@ -1,0 +1,121 @@
+{
+  "schema_version": "2",
+  "result_id": "d914bd8f-494d-4a82-b4e7-8fd6cd059860",
+  "submitted_at": "2026-12-15T05:50:41Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "granite4.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.8B",
+    "format": "gguf",
+    "digest": "444af1c4b2fe"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 13654,
+      "tool_calls": null,
+      "reply_preview": "In the early hours of a tempestuous night, the lighthouse at Cape Haven stood as a solitary sentinel against the raging sea. Keeper Thomas, a man of quiet resolve and deep connection to the ocean, trudged up the winding staircase to his quarters, his footsteps echoing in the stillness. As he settled",
+      "metrics": {
+        "prompt_tokens": 31,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 214.8,
+        "gen_tokens": 346,
+        "gen_per_s": 25.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 7885,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 201.1,
+        "gen_tokens": 199,
+        "gen_per_s": 25.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 7165,
+      "tool_calls": null,
+      "reply_preview": "The operations journal documents routine maintenance and updates across a small compute lab from January 1 to January 25, 2026, including tasks such as cleaning dust filters, updating kernels, refreshing container images, running load tests, and checking SMART status of NVMe drives. Throughout the p",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 576.8,
+        "gen_tokens": 86,
+        "gen_per_s": 24.5,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 13740,
+      "tool_calls": null,
+      "reply_preview": "The operations journal documents routine maintenance and performance checks across a small compute lab from January 1 to March 7, 2026, including fan profile adjustments, load tests, kernel and firmware updates, SMART checks, Ollama model cache pruning, link flaps, and ambient temperature monitoring",
+      "metrics": {
+        "prompt_tokens": 4886,
+        "prompt_per_s": 522.9,
+        "gen_tokens": 97,
+        "gen_per_s": 22.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 3.4,
+    "memory_mb": 6065,
+    "gpu_memory_mb": 6065,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 25.1,
+      "prompt_per_s": 549.8
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "2",
+  "result_id": "1bf3fb83-d579-4b2d-b30b-2bc2b4c97b10",
+  "submitted_at": "2026-12-15T05:27:25Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 5298,
+      "tool_calls": null,
+      "reply_preview": "The lighthouse keeper, Emily, had spent countless nights gazing out at the vast expanse of ocean, her eyes scanning the horizon for any sign of life. She had grown accustomed to the solitude, but it was a comfort to know that she was not entirely alone. As she made her way to the lantern room to che",
+      "metrics": {
+        "prompt_tokens": 33,
+        "prompt_per_s": 582.3,
+        "gen_tokens": 326,
+        "gen_per_s": 63.5,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 3038,
+      "tool_calls": null,
+      "reply_preview": "One\nTwo\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\nEleven\nTwelve\nThirteen\nFourteen\nFifteen\nSixteen\nSeventeen\nEighteen\nNineteen\nTwenty\nTwenty One\nTwenty Two\nTwenty Three\nTwenty Four\nTwenty Five\nTwenty Six\nTwenty Seven\nTwenty Eight\nTwenty Nine\nThirty\nThirty One\nThirty Two\nThirty Three\nThirty Four\nThirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 545.4,
+        "gen_tokens": 190,
+        "gen_per_s": 63.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 2294,
+      "tool_calls": null,
+      "reply_preview": "The compute lab's operations journal records various maintenance and performance tasks, including software updates, hardware checks, and system monitoring, across 25 days in January 2026. The tasks include refreshing container images, updating kernels, checking for firmware updates, and performing l",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 1769.9,
+        "gen_tokens": 69,
+        "gen_per_s": 59.5,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 4697,
+      "tool_calls": null,
+      "reply_preview": "The compute lab's operations journal records various maintenance and operational activities, including firmware checks, driver updates, benchmark tests, and cache pruning, which aim to optimize system performance and reliability. The journal also notes minor issues such as link flapping and thermal ",
+      "metrics": {
+        "prompt_tokens": 4886,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 1604.1,
+        "gen_tokens": 84,
+        "gen_per_s": 52.3,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.2,
+    "memory_mb": 2974,
+    "gpu_memory_mb": 2974,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 61.5,
+      "prompt_per_s": 1687.0
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

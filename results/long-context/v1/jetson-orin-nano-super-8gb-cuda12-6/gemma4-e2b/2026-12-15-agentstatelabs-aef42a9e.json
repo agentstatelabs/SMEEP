@@ -1,0 +1,165 @@
+{
+  "schema_version": "2",
+  "result_id": "aef42a9e-c4ab-4cee-b08a-23d332092a08",
+  "submitted_at": "2026-12-15T09:23:15Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": ""
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.6B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b37049369adf"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 5458,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2716,
+        "prompt_per_s": 1586.0,
+        "gen_tokens": 241,
+        "gen_per_s": 64.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 6920,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7702,
+        "prompt_per_s": 2151.0,
+        "gen_tokens": 182,
+        "gen_per_s": 55.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 11065,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7629,
+        "prompt_per_s": 2158.4,
+        "gen_tokens": 376,
+        "gen_per_s": 50.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 13704,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14288,
+        "prompt_per_s": 1662.3,
+        "gen_tokens": 221,
+        "gen_per_s": 44.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 11931,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 14",
+      "metrics": {
+        "prompt_tokens": 7865,
+        "prompt_per_s": 2133.5,
+        "gen_tokens": 472,
+        "gen_per_s": 57.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 7890,
+      "tool_calls": null,
+      "reply_preview": "Backups: nightly snapshots are kept for 35 days and then deleted.",
+      "metrics": {
+        "prompt_tokens": 7746,
+        "prompt_per_s": 2148.6,
+        "gen_tokens": 239,
+        "gen_per_s": 56.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 8011,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 3",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 2115.3,
+        "gen_tokens": 228,
+        "gen_per_s": 59.0
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 308784,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 12.2,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 56.7,
+      "prompt_per_s": 2133.5
+    },
+    "passes": 6,
+    "fails": 1,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 8,
+    "score": "6/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "0/2"
+    }
+  }
+}

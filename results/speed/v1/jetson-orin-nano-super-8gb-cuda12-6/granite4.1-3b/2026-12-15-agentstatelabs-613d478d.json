@@ -1,0 +1,123 @@
+{
+  "schema_version": "2",
+  "result_id": "613d478d-0afe-497f-93ad-a25d9bbdd5e9",
+  "submitted_at": "2026-12-15T05:43:29Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 14283,
+      "tool_calls": null,
+      "reply_preview": "In the quaint village of Seabrook, nestled along the rugged coastline, stood the ancient Lighthouse of Whistling Sands. Its towering presence had guided countless ships safely to shore for generations. The lighthouse keeper, a stoic man named Thomas, had taken up the duty after his father's passing,",
+      "metrics": {
+        "prompt_tokens": 31,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 384.7,
+        "gen_tokens": 329,
+        "gen_per_s": 23.2,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 8609,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 361.7,
+        "gen_tokens": 199,
+        "gen_per_s": 23.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 5855,
+      "tool_calls": null,
+      "reply_preview": "The compute lab performed regular maintenance tasks such as cleaning dust filters, updating kernels, and refreshing container images across multiple nodes throughout January 2026. Notably, several nodes experienced peak swap usage during nightly batch jobs, and some nodes had their fan profiles adju",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 694.6,
+        "gen_tokens": 64,
+        "gen_per_s": 21.5,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 10607,
+      "tool_calls": null,
+      "reply_preview": "The compute lab journal records routine maintenance tasks such as updating kernels, performing SMART checks, pruning Ollama model caches, and correcting clock drifts across multiple nodes. Additionally, it notes environmental monitoring like ambient temperature averages and periodic cleaning of dust",
+      "metrics": {
+        "prompt_tokens": 4886,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 637.6,
+        "gen_tokens": 54,
+        "gen_per_s": 18.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.5,
+    "memory_mb": 2492,
+    "gpu_memory_mb": 2492,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 22.4,
+      "prompt_per_s": 666.1
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

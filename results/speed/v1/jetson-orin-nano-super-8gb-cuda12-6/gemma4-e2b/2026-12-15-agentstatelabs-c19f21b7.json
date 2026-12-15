@@ -1,0 +1,118 @@
+{
+  "schema_version": "2",
+  "result_id": "c19f21b7-da35-4084-9721-bd6c2d8723ee",
+  "submitted_at": "2026-12-15T05:40:57Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.6B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b37049369adf"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 13593,
+      "tool_calls": null,
+      "reply_preview": "Elias lived a life measured by the rhythmic sweep of the lamp and the endless roar of the Atlantic. For twenty years, the solitude of the isolated lighthouse had been his only company, a predictable cycle of polishing glass and charting the weather.\n\nOne blustery Tuesday, while conducting his routin",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_per_s": 597.8,
+        "gen_tokens": 631,
+        "gen_per_s": 45.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 7061,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 43,
+        "prompt_per_s": 646.2,
+        "gen_tokens": 530,
+        "gen_per_s": 75.3,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 13512,
+      "tool_calls": null,
+      "reply_preview": "This journal documents routine operational activities for the compute lab, focusing heavily on system maintenance such as kernel updates, container image refreshes, and network checks. It also tracks hardware health through SMART checks, monitors system performance via load tests and swap usage, and",
+      "metrics": {
+        "prompt_tokens": 2573,
+        "prompt_per_s": 2659.9,
+        "gen_tokens": 694,
+        "gen_per_s": 57.2,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 13416,
+      "tool_calls": null,
+      "reply_preview": "This operations journal documents extensive system maintenance, including frequent kernel updates, clock drift corrections, and regular SMART checks across numerous compute nodes. Key activities also involved consistent performance testing with no thermal throttling, alongside routine resource manag",
+      "metrics": {
+        "prompt_tokens": 6365,
+        "prompt_per_s": 2290.6,
+        "gen_tokens": 518,
+        "gen_per_s": 46.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 12.1,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 51.8,
+      "prompt_per_s": 2475.2
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}
