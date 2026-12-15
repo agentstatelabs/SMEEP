@@ -121,7 +121,14 @@
   function hwName(hw) {
     // Macs report a model identifier like "Mac17,14"; the chip says more.
     if (hw.board && /^[A-Za-z]+\d+,\d+$/.test(hw.board) && hw.cpu) return hw.cpu;
-    return hw.board || hw.cpu || hw.fingerprint;
+    // "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super"
+    // → "Jetson Orin Nano Super". The full name is in the details row.
+    if (hw.board) {
+      var short = hw.board.replace(/\b(NVIDIA|Engineering|Reference|Developer|Kit|Devkit)\b/gi, '')
+        .replace(/\s+/g, ' ').trim();
+      if (short) return short;
+    }
+    return hw.cpu || hw.fingerprint;
   }
   function hwLine(hw) {
     var bits = [];
@@ -318,7 +325,7 @@
       item('Plan', r.plan + ' v' + r.plan_version),
       item('Model build', [r.model.format, r.model.runner, r.model.quantization, r.model.parameter_count].filter(Boolean).join(' · ')),
       item('Digest', r.model.digest),
-      item('OS', hw.os), item('Kernel', hw.kernel), item('GPU', hw.gpu), item('CPU', hw.cpu),
+      item('Board', hw.board), item('OS', hw.os), item('Kernel', hw.kernel), item('GPU', hw.gpu), item('CPU', hw.cpu),
       item('Hardware id', hw.fingerprint), item('SMEEP', r.smeep_version),
       h('span', null, h('a', { href: REPO_FILE + encodeURI(r.path), text: 'Raw result file' })));
     var wrap = h('div', null, meta);

@@ -57,7 +57,7 @@ def smeep_version() -> str:
     try:
         r = subprocess.run(
             ["git", "rev-parse", "--short=8", "HEAD"],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=2,
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=10,
         )
         if r.returncode == 0 and r.stdout.strip():
             return f"git:{r.stdout.strip()}"
@@ -334,6 +334,9 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     print(f"• hardware fingerprint: {hw.fingerprint}")
 
+    # Read before the tests: a board busy with a model can be slow to answer
+    # even `git rev-parse`, and the version would fall back to the release.
+    version = smeep_version()
     submitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     result_id = str(uuid.uuid4())
 
@@ -374,7 +377,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             **model_info,
             **({"quantization": args.quantization} if args.quantization else {}),
         },
-        "smeep_version": smeep_version(),
+        "smeep_version": version,
         "runs": runs,
         "summary": build_summary(runs, plan["tests"]),
     }

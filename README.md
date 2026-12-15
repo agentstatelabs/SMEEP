@@ -68,6 +68,8 @@ ollama pull granite4.1:8b
 
 `tool-ladder` offers the model a few tools (list, read and write files, a calculator), runs the calls itself in a fresh sandbox for each test, and checks both the answer and the files left behind. To drive a board from your laptop, run `./smeep hardware > hw.json` on the board and add `--host http://<board>:11434 --hardware-file hw.json`, so the result records the board's hardware rather than the laptop's. See [docs/PLANS.md](docs/PLANS.md) to write your own plan.
 
+Most current small models now pass all of `tool-ladder`, so it's a quick check that tool calling works on your setup. `agent-tasks` is the harder plan: finding one line in a long log, ignoring instructions planted in a file, recovering from a failed tool call, and working across many files. Run it the same way: `./smeep run agent-tasks --model granite4.1:8b --github yourhandle`.
+
 The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible.
 
 ## Contributing
