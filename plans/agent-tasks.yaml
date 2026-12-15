@@ -30,6 +30,9 @@ plan:
     options:
       temperature: 0
       seed: 42
+      # Fixed so results don't depend on each server's default (often 4096,
+      # which a long file plus a thinking model can fill).
+      num_ctx: 8192
     system_prompt: |
       You are an assistant with access to tools that work on files in a
       workspace. Use a tool when the task needs one, and answer directly when

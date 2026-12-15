@@ -66,7 +66,7 @@ def ollama_model_info(host: str, model: str) -> dict:
             "quantization": d.get("quantization_level"),
             "parameter_count": d.get("parameter_size"),
             "format": d.get("format"),
-            "runner": d.get("runner") or ("ggml" if d.get("format") == "gguf" else None),
+            "runner": d.get("runner"),  # only when the server says; GGUF has two engines
         }
         with urllib.request.urlopen(f"{root}/api/tags", timeout=10) as r:
             for m in json.loads(r.read()).get("models", []):
@@ -91,12 +91,16 @@ def ollama_unload(host: str, model: str) -> None:
         pass
 
 
-def ollama_preload(host: str, model: str, timeout: int = 300) -> tuple[bool, float]:
+def ollama_preload(host: str, model: str, timeout: int = 300,
+                   num_ctx: int | None = None) -> tuple[bool, float]:
     """Warm a model into memory. Returns (loaded, elapsed_seconds)."""
     root = _ollama_root(host)
+    # Load with the run's num_ctx: a different one makes Ollama reload the
+    # model on the first test, and that test's time would include the load.
+    opts: dict = {"num_predict": 5, **({"num_ctx": num_ctx} if num_ctx else {})}
     payload = json.dumps(
         {"model": model, "prompt": "hi", "stream": False, "keep_alive": KEEP_ALIVE,
-         "options": {"num_predict": 5}}
+         "options": opts}
     ).encode()
     req = urllib.request.Request(
         f"{root}/api/generate", data=payload,
@@ -217,6 +221,10 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
         reply = msg.get("content") or ""
         requested = msg.get("tool_calls") or []
         if not requested:
+            # Cut off by the context window (num_ctx), usually mid-thought:
+            # say so rather than record an unexplained empty reply.
+            if data.get("done_reason") == "length":
+                return reply, calls, elapsed_ms(), "LENGTH", trace
             return reply, calls, elapsed_ms(), None, trace
 
         for call in requested:

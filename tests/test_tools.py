@@ -229,7 +229,8 @@ class FakeOllama(BaseHTTPRequestHandler):
         if self.path == "/api/show":
             return self._send(FakeOllama.SHOW)
         FakeOllama.seen.append(body)
-        self._send({"message": FakeOllama.script.pop(0)})
+        reply = FakeOllama.script.pop(0)
+        self._send({"message": reply, "done_reason": reply.pop("_done", "stop")})
 
     def _send(self, obj):
         data = json.dumps(obj).encode()
@@ -307,6 +308,10 @@ class LoopTest(unittest.TestCase):
         ])
         self.assertIsNone(err)
         self.assertTrue(trace[0]["ok"])
+
+    def test_cut_off_by_context_is_reported(self):
+        reply, _, _, err, _ = self.run_loop([{"role": "assistant", "content": "", "_done": "length"}])
+        self.assertEqual((reply, err), ("", "LENGTH"))
 
     def test_model_info_records_the_build(self):
         info = backends.ollama_model_info(self.host, "m")

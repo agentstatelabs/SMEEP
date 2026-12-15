@@ -97,7 +97,7 @@
         },
         "runner": {
           "type": "string",
-          "description": "Engine that ran the model, e.g. ggml (llama.cpp) or mlx."
+          "description": "Engine that ran the model, e.g. mlx, llamacpp or ggml, as Ollama reports it. Absent when the server does not say."
         },
         "digest": {
           "type": "string",

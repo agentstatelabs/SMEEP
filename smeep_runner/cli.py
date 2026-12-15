@@ -248,6 +248,9 @@ def run_tools_test(test: dict, model: str, host: str, workspace: str,
 
     if err == "MAX_TURNS":
         return {**out, "status": "FAIL", "error": f"still calling tools after {max_turns} turns"}
+    if err == "LENGTH":
+        ctx = (options or {}).get("num_ctx", "the server default")
+        return {**out, "status": "FAIL", "error": f"ran out of context ({ctx} tokens) before answering"}
     if err:
         return {**out, "status": "TIMEOUT" if "TIMEOUT" in err else "ERR", "error": err}
     try:
@@ -319,7 +322,8 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     print(f"• Loading model {args.model}...", flush=True)
     loaded, load_s = backends.ollama_preload(args.host, args.model,
-                                             timeout=args.preload_timeout)
+                                             timeout=args.preload_timeout,
+                                             num_ctx=(options or {}).get("num_ctx"))
     if not loaded:
         sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s\n")
         return 1
