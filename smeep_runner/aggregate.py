@@ -56,6 +56,7 @@ def _run_entry(result: dict, rel: str, current_version: str | None) -> dict:
         "runtime": {k: v for k, v in result["runtime"].items() if k != "endpoint"},
         "submitter": {k: sub[k] for k in ("name", "github", "notes") if k in sub},
         "smeep_version": result.get("smeep_version", ""),
+        "resources": result.get("resources") or {},
         "summary": result["summary"],
         "runs": result["runs"],
     }

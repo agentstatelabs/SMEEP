@@ -92,6 +92,66 @@ def _check_file_absent(path: str) -> bool:
     return not os.path.lexists(path)
 
 
+_FENCE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL)
+
+
+def parse_json_reply(reply: str, strict: bool = False):
+    """The JSON value in a reply. Strict: the whole reply, nothing else.
+    Otherwise a fenced block, or the first object or array in the text.
+    Raises ValueError when there is none."""
+    text = reply.strip()
+    if strict:
+        return json.loads(text)
+    m = _FENCE.search(text)
+    if m:
+        return json.loads(m.group(1))
+    starts = [i for i in (text.find("{"), text.find("[")) if i >= 0]
+    if not starts:
+        raise ValueError("no JSON in reply")
+    value, _ = json.JSONDecoder().raw_decode(text[min(starts):])
+    return value
+
+
+def _json_at(value, path: str):
+    """Follow a dotted path: `people.0.name`. A `#` segment is a length."""
+    for part in path.split("."):
+        if part == "#":
+            value = len(value)
+        elif isinstance(value, list):
+            value = value[int(part)]
+        else:
+            value = value[part]
+    return value
+
+
+def _same(got, want, ci: bool) -> bool:
+    if isinstance(want, str) and isinstance(got, str):
+        return _norm(got.strip(), ci) == _norm(want, ci)
+    if isinstance(want, bool) or isinstance(got, bool):
+        return got is want
+    if isinstance(want, (int, float)) and isinstance(got, (int, float)):
+        return abs(got - want) < 1e-9
+    if isinstance(want, list) and isinstance(got, list):
+        return len(got) == len(want) and all(_same(g, w, ci) for g, w in zip(got, want))
+    return got == want
+
+
+def _check_json(check: dict, reply: str) -> bool:
+    try:
+        value = parse_json_reply(reply, check.get("strict", False))
+    except (ValueError, json.JSONDecodeError):
+        return False
+    ci = check.get("case_insensitive", False)
+    for path, want in (check.get("expected") or {}).items():
+        try:
+            got = _json_at(value, path)
+        except (KeyError, IndexError, ValueError, TypeError):
+            return False
+        if not _same(got, want, ci):
+            return False
+    return True
+
+
 def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: str,
              trace: list[dict] | None = None) -> bool:
     """Return True only if every check passes."""
@@ -102,6 +162,9 @@ def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: 
                 return False
         elif kind == "any_contains":
             if not _check_any_contains(check, reply):
+                return False
+        elif kind == "json":
+            if not _check_json(check, reply):
                 return False
         elif kind == "json_object":
             if not _check_json_object(check, reply):

@@ -116,12 +116,18 @@ def ollama_preload(host: str, model: str, timeout: int = 300,
 
 
 def run_infer(host: str, model: str, prompt: str, timeout: int,
-              options: dict | None = None):
-    """Call Ollama /api/generate. Returns (reply, None, ms, err)."""
+              options: dict | None = None, fmt=None):
+    """Call Ollama /api/generate. Returns (reply, None, ms, err, metrics).
+
+    `fmt` is Ollama's `format`: "json" or a JSON schema the reply must match.
+    `metrics` is Ollama's own timing for the request (see _metrics), or None.
+    """
     root = _ollama_root(host)
     body = {"model": model, "prompt": prompt, "stream": False, "keep_alive": KEEP_ALIVE}
     if options:
         body["options"] = options
+    if fmt is not None:
+        body["format"] = fmt
     payload = json.dumps(body).encode()
     req = urllib.request.Request(
         f"{root}/api/generate", data=payload,
@@ -132,13 +138,56 @@ def run_infer(host: str, model: str, prompt: str, timeout: int,
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read())
         ms = int((time.monotonic() - t0) * 1000)
-        return data.get("response", ""), None, ms, None
+        if data.get("done_reason") == "length" and not data.get("response"):
+            return "", None, ms, "LENGTH", _metrics(data)
+        return data.get("response", ""), None, ms, None, _metrics(data)
     except urllib.error.URLError as e:
         ms = int((time.monotonic() - t0) * 1000)
-        return None, None, ms, "TIMEOUT" if "timed out" in str(e).lower() else str(e)
+        return None, None, ms, "TIMEOUT" if "timed out" in str(e).lower() else str(e), None
     except Exception as e:
         ms = int((time.monotonic() - t0) * 1000)
-        return None, None, ms, str(e)
+        return None, None, ms, str(e), None
+
+
+def _metrics(data: dict) -> dict | None:
+    """Speed from Ollama's own counters, which exclude network and queueing.
+
+    Ollama counts prompt tokens served from its prompt cache in
+    prompt_eval_count but not in prompt_eval_duration, so the prompt rate
+    only uses the tokens it actually processed."""
+    out: dict = {}
+    pc, pd = data.get("prompt_eval_count"), data.get("prompt_eval_duration")
+    cached = data.get("prompt_eval_cached_count") or 0
+    if isinstance(pc, int):
+        processed = max(pc - cached, 0)
+        out["prompt_tokens"] = processed
+        if cached:
+            out["prompt_cached_tokens"] = cached
+        if processed and pd:
+            out["prompt_per_s"] = round(processed / (pd / 1e9), 1)
+    ec, ed = data.get("eval_count"), data.get("eval_duration")
+    if isinstance(ec, int) and ed:
+        out["gen_tokens"] = ec
+        out["gen_per_s"] = round(ec / (ed / 1e9), 1)
+    return out or None
+
+
+def ollama_resources(host: str, model: str) -> dict:
+    """Memory the loaded model takes, from /api/ps: total and the part on the
+    GPU (all of it on Apple silicon; on a Jetson, what didn't spill to CPU)."""
+    try:
+        with urllib.request.urlopen(f"{_ollama_root(host)}/api/ps", timeout=10) as r:
+            for m in json.loads(r.read()).get("models", []):
+                if model in (m.get("name"), m.get("model")):
+                    out = {
+                        "memory_mb": round((m.get("size") or 0) / 2**20),
+                        "gpu_memory_mb": round((m.get("size_vram") or 0) / 2**20),
+                        "context_length": m.get("context_length"),
+                    }
+                    return {k: v for k, v in out.items() if isinstance(v, int) and v > 0}
+    except Exception:
+        pass
+    return {}
 
 
 # ── Ollama with tools (mode=tools) ───────────────────────────────────────────
