@@ -172,22 +172,46 @@ def _metrics(data: dict) -> dict | None:
     return out or None
 
 
-def ollama_resources(host: str, model: str) -> dict:
+def ollama_resources(host: str, model: str, attempts: int = 3) -> dict:
     """Memory the loaded model takes, from /api/ps: total and the part on the
-    GPU (all of it on Apple silicon; on a Jetson, what didn't spill to CPU)."""
+    GPU (all of it on Apple silicon; on a Jetson, what didn't spill to CPU).
+
+    Some llama.cpp builds leave memory-mapped weights out of /api/ps, which
+    then reports a few hundred MB for a multi-GB model. A figure under half
+    the model's file size is left out rather than recorded as fact.
+    """
+    root = _ollama_root(host)
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(f"{root}/api/ps", timeout=10) as r:
+                loaded = json.loads(r.read()).get("models", [])
+        except Exception:
+            loaded = []
+        for m in loaded:
+            if model in (m.get("name"), m.get("model")):
+                out = {
+                    "memory_mb": round((m.get("size") or 0) / 2**20),
+                    "gpu_memory_mb": round((m.get("size_vram") or 0) / 2**20),
+                    "context_length": m.get("context_length"),
+                }
+                file_mb = _model_file_mb(root, model)
+                if file_mb and out["memory_mb"] < file_mb / 2:
+                    del out["memory_mb"], out["gpu_memory_mb"]
+                return {k: v for k, v in out.items() if isinstance(v, int) and v > 0}
+        if attempt + 1 < attempts:
+            time.sleep(2)
+    return {}
+
+
+def _model_file_mb(root: str, model: str) -> int | None:
     try:
-        with urllib.request.urlopen(f"{_ollama_root(host)}/api/ps", timeout=10) as r:
+        with urllib.request.urlopen(f"{root}/api/tags", timeout=10) as r:
             for m in json.loads(r.read()).get("models", []):
-                if model in (m.get("name"), m.get("model")):
-                    out = {
-                        "memory_mb": round((m.get("size") or 0) / 2**20),
-                        "gpu_memory_mb": round((m.get("size_vram") or 0) / 2**20),
-                        "context_length": m.get("context_length"),
-                    }
-                    return {k: v for k, v in out.items() if isinstance(v, int) and v > 0}
+                if model in (m.get("name"), m.get("model")) and m.get("size"):
+                    return round(m["size"] / 2**20)
     except Exception:
         pass
-    return {}
+    return None
 
 
 # ── Ollama with tools (mode=tools) ───────────────────────────────────────────

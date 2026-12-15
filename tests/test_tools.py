@@ -383,7 +383,14 @@ class LoopTest(unittest.TestCase):
     def test_resources_and_speed_summary(self):
         self.assertEqual(backends.ollama_resources(self.host, "m"),
                          {"memory_mb": 3072, "gpu_memory_mb": 2048, "context_length": 8192})
-        self.assertEqual(backends.ollama_resources(self.host, "other"), {})
+        self.assertEqual(backends.ollama_resources(self.host, "other", attempts=1), {})
+        # /api/ps leaving the weights out: memory is dropped, the context kept.
+        tags = FakeOllama.TAGS
+        FakeOllama.TAGS = {"models": [{"name": "m", "size": 8 * 2**30}]}
+        try:
+            self.assertEqual(backends.ollama_resources(self.host, "m"), {"context_length": 8192})
+        finally:
+            FakeOllama.TAGS = tags
         runs = [{"test_id": "a", "status": "PASS", "duration_ms": 1,
                  "metrics": {"gen_tokens": 200, "gen_per_s": 40.0, "prompt_tokens": 2000, "prompt_per_s": 900.0}},
                 {"test_id": "b", "status": "PASS", "duration_ms": 1,
