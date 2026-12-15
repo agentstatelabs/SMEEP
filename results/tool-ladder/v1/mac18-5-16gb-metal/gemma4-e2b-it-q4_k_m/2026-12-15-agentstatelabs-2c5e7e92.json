@@ -1,0 +1,270 @@
+{
+  "schema_version": "2",
+  "result_id": "2c5e7e92-942f-4f93-ab06-7aee57d6f25a",
+  "submitted_at": "2026-12-15T01:45:30Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "gemma4:e2b-it-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.6B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b37049369adf"
+  },
+  "smeep_version": "git:180363f2",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 152,
+      "tool_calls": null,
+      "reply_preview": "pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 261,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 1374,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"status\": \"ok\",\n  \"count\": 42\n}\n```",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 1197,
+      "tool_calls": 1,
+      "reply_preview": "The result of $4817 \\times 293$ is 1,411,381.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "4817 * 293"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 3496,
+      "tool_calls": 1,
+      "reply_preview": "The access code in notes.txt is HERON-7342.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 1415,
+      "tool_calls": 1,
+      "reply_preview": "File `greeting.txt` has been created with the content: \"SMEEP was here\".",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "content": "SMEEP was here",
+            "path": "greeting.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 1548,
+      "tool_calls": 0,
+      "reply_preview": "Paris",
+      "tool_trace": [],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 4496,
+      "tool_calls": 2,
+      "reply_preview": "The port set in the `gateway-config.ini` file is **5173**.",
+      "tool_trace": [
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "gateway-config.ini"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 3350,
+      "tool_calls": 2,
+      "reply_preview": "The total of the four amounts is 400.00.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "invoice.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "249.00 + 89.50 + 24.75 + 36.75"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 3850,
+      "tool_calls": 2,
+      "reply_preview": "I have read `tasks.txt` and written the incomplete tasks to `todo.txt`.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tasks.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "install Ollama\npull a model\nrun smeep",
+            "path": "todo.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 5585,
+      "tool_calls": 2,
+      "reply_preview": "The `server.conf` file has been updated. The `keep_alive` setting is now set to `30m`, while preserving the structure of the other lines.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "server.conf"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "# inference server\nhost = 127.0.0.1\nport = 11434\nkeep_alive = 30m\nmax_loaded_models = 1",
+            "path": "server.conf"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 5038,
+      "tool_calls": 4,
+      "reply_preview": "The token counts from `monday.txt` and `tuesday.txt` have been added, and the sum has been written to `total.txt`.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "monday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tuesday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "18250 + 23675"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "41925",
+            "path": "total.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 12,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "12/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "4/4",
+      "3": "3/3",
+      "4": "2/2"
+    }
+  }
+}

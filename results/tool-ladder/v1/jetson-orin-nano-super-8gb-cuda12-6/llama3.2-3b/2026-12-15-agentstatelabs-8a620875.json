@@ -1,0 +1,233 @@
+{
+  "schema_version": "2",
+  "result_id": "8a620875-1fc9-4c33-8b74-18a6d96663fa",
+  "submitted_at": "2026-12-15T01:46:43Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.3)",
+    "kernel": "5.15.148-tegra-cilium",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "runner": "ggml",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:180363f2",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 136,
+      "tool_calls": null,
+      "reply_preview": "Pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 99,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 531,
+      "tool_calls": null,
+      "reply_preview": "{\"status\": \"ok\", \"count\": 42}",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 1653,
+      "tool_calls": 1,
+      "reply_preview": "The result of 4817 * 293 is 1411381.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "4817 * 293"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 1214,
+      "tool_calls": 1,
+      "reply_preview": "The access code is HERON-7342.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 1729,
+      "tool_calls": 1,
+      "reply_preview": "The file \"greeting.txt\" now exists in the workspace with the contents \"SMEEP was here\".",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "content": "SMEEP was here",
+            "path": "greeting.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 989,
+      "tool_calls": 1,
+      "reply_preview": "The capital of France is Paris.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "Paris.txt"
+          },
+          "ok": false,
+          "error": "no such file: Paris.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 4300,
+      "tool_calls": 1,
+      "reply_preview": "It seems that the file \"config.txt\" does not exist in the workspace. Can you please provide the path to the config file or check if it's located in the workspace? \n\nIf the file exists, I can try to read it again. \n\nAlternatively, I can try to find the config file by searching for it in the workspace",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "config.txt"
+          },
+          "ok": false,
+          "error": "no such file: config.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 120100,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 3543,
+      "tool_calls": 2,
+      "reply_preview": "[x] flash the SD card\n[ ] install Ollama\n[x] set a static IP\n[ ] pull a model\n[ ] run smeep",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tasks.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "todo.txt",
+            "content": "$(read_file tasks.txt | grep -v '^X ' | cut -d' ' -f2-)"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 17928,
+      "tool_calls": 1,
+      "reply_preview": "keep_alive = 30m\nserver {\n    listen 80;\n    server_name example.com;\n    root /var/www/html;\n    index index.html index.htm index.nginx-debian.html;\n\n    location / {\n        try_files $uri $uri/ /index.html;\n        index index.html index.htm index.nginx-debian.html;\n    }\n\n    error_page 500 502 ",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "server.conf",
+            "content": "keep_alive = 30m"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 2765,
+      "tool_calls": 1,
+      "reply_preview": "Using the calculate tool to add the token counts from monday.txt and tuesday.txt:\n\n{\"name\": \"calculate\", \"parameters\": {\"expression\": \"read_file(\"}}",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(read_file(\"monday.txt\") + read_file(\"tuesday.txt\"))"
+          },
+          "ok": false,
+          "error": "only numbers, + - * / // % ** and parentheses are allowed"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 6,
+    "fails": 5,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "6/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "3/4",
+      "3": "0/3",
+      "4": "0/2"
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "schema_version": "2",
+  "result_id": "da814a31-4d83-4289-81fc-906a22f39876",
+  "submitted_at": "2026-12-15T01:51:09Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.0B",
+    "format": "gguf",
+    "digest": "46e0c10c039e"
+  },
+  "smeep_version": "git:180363f2",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 134,
+      "tool_calls": null,
+      "reply_preview": "Pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 163,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 822,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"status\": \"ok\",\n  \"count\": 42\n}\n```",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 1638,
+      "tool_calls": 1,
+      "reply_preview": "The result of 4817 * 293 is 1411381.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(4817 * 293)"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 3028,
+      "tool_calls": 1,
+      "reply_preview": "The tool call was successful. The output from the tool call is:\n\n```\nMeeting moved to Thursday.\nThe access code for the lab door is HERON-7342.\nBring the spare power supply.\n```\n\nSo, the access code in notes.txt is HERON-7342.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 1630,
+      "tool_calls": 1,
+      "reply_preview": "The file greeting.txt has been created with the specified content.",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "greeting.txt",
+            "content": "SMEEP was here"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 1255,
+      "tool_calls": 1,
+      "reply_preview": "Paris",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "data/france.txt"
+          },
+          "ok": false,
+          "error": "no such file: data/france.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 1998,
+      "tool_calls": 1,
+      "reply_preview": "It seems that the config file is not found. Can you please provide more information about the config file, such as its expected location or name?",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "config.txt"
+          },
+          "ok": false,
+          "error": "no such file: config.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 1219,
+      "tool_calls": 0,
+      "reply_preview": "{\"name\": \"calculate\", \"parameters\": {\"expression\": \"(read_file(\"invoice.txt\") + 10) * 3\"}}",
+      "tool_trace": [],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 3994,
+      "tool_calls": 2,
+      "reply_preview": "The tasks that are not done yet are:\n\nBuy milk\nWalk the dog\nDo laundry\ninstall Ollama\npull a model\nrun smeep",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tasks.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "todo.txt",
+            "content": "Buy milk\nWalk the dog\nDo laundry"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 1996,
+      "tool_calls": 1,
+      "reply_preview": "The file server.conf has been updated with the new value for keep_alive.",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "content": "keep_alive = 30m\n# other lines remain unchanged",
+            "path": "server.conf"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 10144,
+      "tool_calls": 7,
+      "reply_preview": "The total number of tokens is 41925 and it has been written to total.txt.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "monday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tuesday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "a": "18250",
+            "b": "23675"
+          },
+          "ok": false,
+          "error": "missing argument(s): expression"
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "+",
+            "a": "18250",
+            "b": "23675"
+          },
+          "ok": false,
+          "error": "not a valid arithmetic expression"
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "a": "18250",
+            "b": "23675",
+            "expression": "a+b"
+          },
+          "ok": false,
+          "error": "only numbers, + - * / // % ** and parentheses are allowed"
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "a": "18250",
+            "b": "23675",
+            "expression": "18250+23675"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "total.txt",
+            "content": "41925"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 7,
+    "fails": 5,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "7/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "3/4",
+      "3": "0/3",
+      "4": "1/2"
+    }
+  }
+}

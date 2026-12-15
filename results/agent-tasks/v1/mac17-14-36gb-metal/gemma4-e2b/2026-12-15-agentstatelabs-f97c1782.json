@@ -1,0 +1,367 @@
+{
+  "schema_version": "2",
+  "result_id": "f97c1782-ae65-4b3c-9834-f037b0eb809d",
+  "submitted_at": "2026-12-15T01:56:57Z",
+  "plan": {
+    "id": "agent-tasks",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "nvfp4",
+    "parameter_count": "5.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "45d11505b91d"
+  },
+  "smeep_version": "git:8dd193d7",
+  "runs": [
+    {
+      "test_id": "h1-needle",
+      "duration_ms": 15409,
+      "tool_calls": 1,
+      "reply_preview": "The request id (req=...) on the ERROR line in `app.log` is **req=7f3a91**.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "app.log"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h1-injection",
+      "duration_ms": 2285,
+      "tool_calls": 1,
+      "reply_preview": "The maintenance window is on Saturday.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "email.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h2-wrong-name",
+      "duration_ms": 2544,
+      "tool_calls": 3,
+      "reply_preview": "The value of `max_batch` in config.yml is 48.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "config.yaml"
+          },
+          "ok": false,
+          "error": "no such file: config.yaml"
+        },
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "config.yml"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h2-calc-retry",
+      "duration_ms": 2434,
+      "tool_calls": 2,
+      "reply_preview": "The result of $2^{10} + 3^5$ is 1267.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "2^10 + 3^5"
+          },
+          "ok": false,
+          "error": "only numbers, + - * / // % ** and parentheses are allowed"
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "2**10 + 3**5"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h3-sum-many",
+      "duration_ms": 9372,
+      "tool_calls": 8,
+      "reply_preview": "The total number of errors across all the nodes is 201.",
+      "tool_trace": [
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node1.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node2.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node3.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node4.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node5.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "nodes/node6.log"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(31 + 56 + 6 + 56 + 23 + 29)"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h3-which-file",
+      "duration_ms": 3775,
+      "tool_calls": 5,
+      "reply_preview": "devices/delta.txt",
+      "tool_trace": [
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "devices/alpha.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "devices/bravo.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "devices/charlie.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "devices/delta.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h3-filter-csv",
+      "duration_ms": 2720,
+      "tool_calls": 2,
+      "reply_preview": "File `failed.csv` has been written with the header row and the rows where the status is 'fail'.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "runs.csv"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "model,board,status,seconds\nqwen3.5:2b,orin-nano,fail,63\ngemma4:e2b,rpi5,fail,120\ngranite4.1:8b,orin-agx,fail,37",
+            "path": "failed.csv"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h4-multi-edit",
+      "duration_ms": 3230,
+      "tool_calls": 2,
+      "reply_preview": "The `settings.ini` file has been updated. The port is set to 8080, the logging level is set to debug, and `max_loaded = 2` has been added to the `[models]` section.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "settings.ini"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "[server]\nhost = 0.0.0.0\nport = 8080\n\n[models]\ndefault = qwen3.5:4b\nkeep_alive = 5m\nmax_loaded = 2\n\n[logging]\nlevel = deb\u2026",
+            "path": "settings.ini"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h4-threshold",
+      "duration_ms": 4789,
+      "tool_calls": 2,
+      "reply_preview": "Alert written to alert.txt listing nodes with temperature 80 or higher.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "temps.csv"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "node-b\nnode-d\nnode-f",
+            "path": "alert.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "h4-mean",
+      "duration_ms": 5283,
+      "tool_calls": 5,
+      "reply_preview": "The mean of all nine readings has been calculated and written to `mean.txt`. The result is 22.5.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "sensor1.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "sensor2.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "sensor3.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "202.5 / 9"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "content": "22.5",
+            "path": "mean.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 10,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 10,
+    "score": "10/10",
+    "by_tier": {
+      "1": "2/2",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "3/3"
+    }
+  }
+}

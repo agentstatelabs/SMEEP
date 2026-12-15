@@ -16,9 +16,8 @@ Schema-validated on every PR. Aggregation key is `(plan, version, hw, model)`,
 so multiple submitters' runs on equivalent hardware cluster together
 automatically. See [docs/PUBLISHING.md](../docs/PUBLISHING.md).
 
-Current canonical results:
-
-- `openclaw-tool-ladder/v1/orin-nano-super-8gb-cuda12-6/granite4.1-8b/2026-05-25-picocluster-a1b2c3d4.json`
+The [results page](https://agentstatelabs.github.io/SMEEP/results.html) lists every
+canonical result; `./smeep aggregate` builds the same list locally.
 
 ### Legacy results (predate the format — kept as historical record)
 

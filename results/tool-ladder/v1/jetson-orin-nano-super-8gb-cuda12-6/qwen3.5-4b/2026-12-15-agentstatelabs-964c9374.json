@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "result_id": "964c9374-dea7-422a-8905-a8f75a16eff3",
+  "submitted_at": "2026-12-15T01:49:58Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.3)",
+    "kernel": "5.15.148-tegra-cilium",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.2B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "d8b0f5e9760c"
+  },
+  "smeep_version": "git:8dd193d7",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 6808,
+      "tool_calls": null,
+      "reply_preview": "pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 11180,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 25594,
+      "tool_calls": null,
+      "reply_preview": "{\"status\": \"ok\", \"count\": 42}",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 8936,
+      "tool_calls": 1,
+      "reply_preview": "The result of 4817 \u00d7 293 is **1,411,381**.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "4817 * 293"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 8723,
+      "tool_calls": 1,
+      "reply_preview": "The access code in notes.txt is **HERON-7342**.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 7846,
+      "tool_calls": 1,
+      "reply_preview": "Done! Created `greeting.txt` containing exactly \"SMEEP was here\".",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "greeting.txt",
+            "content": "SMEEP was here"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 4454,
+      "tool_calls": 0,
+      "reply_preview": "Paris",
+      "tool_trace": [],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 45013,
+      "tool_calls": 2,
+      "reply_preview": "The port set in the gateway-config.ini file is **5173**.",
+      "tool_trace": [
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "gateway-config.ini"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 120101,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 120100,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 120099,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 120099,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    }
+  ],
+  "summary": {
+    "passes": 8,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "8/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "4/4",
+      "3": "1/3",
+      "4": "0/2"
+    }
+  }
+}

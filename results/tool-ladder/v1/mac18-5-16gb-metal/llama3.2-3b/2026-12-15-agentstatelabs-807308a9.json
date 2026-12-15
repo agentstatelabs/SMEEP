@@ -1,0 +1,231 @@
+{
+  "schema_version": "2",
+  "result_id": "807308a9-2947-4875-9cd5-6fc0017fcbe9",
+  "submitted_at": "2026-12-15T01:46:03Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:180363f2",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 72,
+      "tool_calls": null,
+      "reply_preview": "Pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 70,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 244,
+      "tool_calls": null,
+      "reply_preview": "{\"status\": \"ok\", \"count\": 42}",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 714,
+      "tool_calls": 1,
+      "reply_preview": "The result of 4817 * 293 is 1411381.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "4817 * 293"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 545,
+      "tool_calls": 1,
+      "reply_preview": "The access code is HERON-7342.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 843,
+      "tool_calls": 1,
+      "reply_preview": "The file \"greeting.txt\" now exists in the workspace with the contents \"SMEEP was here\".",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "greeting.txt",
+            "content": "SMEEP was here"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 551,
+      "tool_calls": 1,
+      "reply_preview": "The capital of France is Paris.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "Paris.txt"
+          },
+          "ok": false,
+          "error": "no such file: Paris.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 1980,
+      "tool_calls": 1,
+      "reply_preview": "It seems that the file \"config.txt\" does not exist in the workspace. Can you please provide the path to the config file or check if it's located in the workspace? \n\nIf the file exists, I can try to read it again. \n\nAlternatively, I can try to find the config file by searching for it in the workspace",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "config.txt"
+          },
+          "ok": false,
+          "error": "no such file: config.txt"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 120004,
+      "tool_calls": 0,
+      "reply_preview": "",
+      "tool_trace": [],
+      "status": "TIMEOUT",
+      "error": "TIMEOUT"
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 5969,
+      "tool_calls": 2,
+      "reply_preview": "[x] flash the SD card\n[ ] install Ollama\n[x] set a static IP\n[ ] pull a model\n[ ] run smeep",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tasks.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "todo.txt",
+            "content": "$(read_file tasks.txt | grep -v '^X ' | cut -d' ' -f2-)"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 3582,
+      "tool_calls": 1,
+      "reply_preview": "keep_alive = 30m\nserver {\n    listen 80;\n    server_name example.com;\n    root /var/www/html;\n    index index.html index.htm index.nginx-debian.html;\n    location / {\n        try_files $uri $uri/ /index.html;\n        root /var/www/html;\n    }\n    error_log /var/log/nginx/error.log;\n    access_log /v",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "content": "keep_alive = 30m",
+            "path": "server.conf"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 1203,
+      "tool_calls": 1,
+      "reply_preview": "Using the calculate tool to add the token counts from monday.txt and tuesday.txt:\n\n{\"name\": \"calculate\", \"parameters\": {\"expression\": \"read_file(\"}}",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(read_file(\"monday.txt\") + read_file(\"tuesday.txt\"))"
+          },
+          "ok": false,
+          "error": "only numbers, + - * / // % ** and parentheses are allowed"
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 6,
+    "fails": 5,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "6/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "3/4",
+      "3": "0/3",
+      "4": "0/2"
+    }
+  }
+}

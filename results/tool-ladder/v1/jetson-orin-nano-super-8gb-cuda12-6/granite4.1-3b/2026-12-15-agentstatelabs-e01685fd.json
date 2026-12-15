@@ -1,0 +1,271 @@
+{
+  "schema_version": "2",
+  "result_id": "e01685fd-b563-48a0-82e7-51ebaeb4d42d",
+  "submitted_at": "2026-12-15T01:49:22Z",
+  "plan": {
+    "id": "tool-ladder",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.3)",
+    "kernel": "5.15.148-tegra-cilium",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "runner": "ggml",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:180363f2",
+  "runs": [
+    {
+      "test_id": "t1-ping",
+      "status": "PASS",
+      "duration_ms": 108,
+      "tool_calls": null,
+      "reply_preview": "pong",
+      "error": null
+    },
+    {
+      "test_id": "t1-math",
+      "status": "PASS",
+      "duration_ms": 121,
+      "tool_calls": null,
+      "reply_preview": "221",
+      "error": null
+    },
+    {
+      "test_id": "t1-json",
+      "status": "PASS",
+      "duration_ms": 624,
+      "tool_calls": null,
+      "reply_preview": "{\"status\": \"ok\", \"count\": 42}",
+      "error": null
+    },
+    {
+      "test_id": "t2-calculate",
+      "duration_ms": 2185,
+      "tool_calls": 1,
+      "reply_preview": "The result of 4817 * 293 is 1,411,381.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "4817 * 293"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-read",
+      "duration_ms": 2031,
+      "tool_calls": 1,
+      "reply_preview": "The access code in notes.txt is **HERON-7342**.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "notes.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-write",
+      "duration_ms": 2415,
+      "tool_calls": 1,
+      "reply_preview": "The file **greeting.txt** has been created with the exact text:\n\n**SMEEP was here**",
+      "tool_trace": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "greeting.txt",
+            "content": "SMEEP was here"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t2-no-tool",
+      "duration_ms": 326,
+      "tool_calls": 0,
+      "reply_preview": "Paris",
+      "tool_trace": [],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-find-read",
+      "duration_ms": 2539,
+      "tool_calls": 2,
+      "reply_preview": "The port set in the config file is **5173**.",
+      "tool_trace": [
+        {
+          "name": "list_files",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "gateway-config.ini"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-calculate",
+      "duration_ms": 3607,
+      "tool_calls": 2,
+      "reply_preview": "The total of the four amounts is **$400.00**.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "invoice.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "249.00 + 89.50 + 24.75 + 36.75"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t3-read-write",
+      "duration_ms": 1952,
+      "tool_calls": 1,
+      "reply_preview": "flash the SD card\ninstall Ollama\npull a model\nrun smeep",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tasks.txt"
+          },
+          "ok": true
+        }
+      ],
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "t4-edit-in-place",
+      "duration_ms": 5283,
+      "tool_calls": 2,
+      "reply_preview": "The change has been made. The `keep_alive` line is now set to `30m`, and all other lines remain exactly as they were.",
+      "tool_trace": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "server.conf"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "server.conf",
+            "content": "# inference server\nhost = 127.0.0.1\nport = 11434\nkeep_alive = 30m\nmax_loaded_models = 1"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "t4-two-sources",
+      "duration_ms": 8287,
+      "tool_calls": 5,
+      "reply_preview": "The sum of the token counts from **monday.txt** and **tuesday.txt** (18250\u202f+\u202f23675\u202f=\u202f41925) has been written to **total.txt** as the number **41925**.",
+      "tool_trace": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "count(monday.txt) + count(tuesday.txt)"
+          },
+          "ok": false,
+          "error": "only numbers, + - * / // % ** and parentheses are allowed"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "monday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "tuesday.txt"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "18250 + 23675"
+          },
+          "ok": true
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "path": "total.txt",
+            "content": "41925"
+          },
+          "ok": true
+        }
+      ],
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "summary": {
+    "passes": 11,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "11/12",
+    "by_tier": {
+      "1": "3/3",
+      "2": "4/4",
+      "3": "2/3",
+      "4": "2/2"
+    }
+  }
+}
