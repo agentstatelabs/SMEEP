@@ -1,0 +1,169 @@
+{
+  "schema_version": "2",
+  "result_id": "151efcd2-5c03-45db-8852-59f3262a7226",
+  "submitted_at": "2026-12-15T15:16:46Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "gemma4:e2b-it-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.6B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b37049369adf"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 5307,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2716,
+        "prompt_per_s": 2319.2,
+        "gen_tokens": 223,
+        "gen_per_s": 146.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 7494,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7702,
+        "prompt_per_s": 2224.7,
+        "gen_tokens": 199,
+        "gen_per_s": 117.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 5798,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7629,
+        "prompt_per_s": 2248.0,
+        "gen_tokens": 256,
+        "gen_per_s": 107.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 9552,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14288,
+        "prompt_per_s": 1996.1,
+        "gen_tokens": 217,
+        "gen_per_s": 91.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 8207,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 14",
+      "metrics": {
+        "prompt_tokens": 7865,
+        "prompt_per_s": 2235.0,
+        "gen_tokens": 576,
+        "gen_per_s": 123.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 5481,
+      "tool_calls": null,
+      "reply_preview": "Backups: nightly snapshots are kept for 35 days and then deleted.",
+      "metrics": {
+        "prompt_tokens": 7746,
+        "prompt_per_s": 2238.2,
+        "gen_tokens": 239,
+        "gen_per_s": 119.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 5661,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 4",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 2234.2,
+        "gen_tokens": 265,
+        "gen_per_s": 125.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 10598,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 14416,
+        "prompt_per_s": 1984.7,
+        "gen_tokens": 329,
+        "gen_per_s": 99.4
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.6
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 118.4,
+      "prompt_per_s": 2234.6
+    },
+    "passes": 8,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "8/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "2/2"
+    }
+  }
+}

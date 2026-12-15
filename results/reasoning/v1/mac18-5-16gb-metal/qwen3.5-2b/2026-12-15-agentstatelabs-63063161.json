@@ -1,0 +1,236 @@
+{
+  "schema_version": "2",
+  "result_id": "63063161-5d0b-4d5c-bb49-7b629a5759d1",
+  "submitted_at": "2026-12-15T07:18:15Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "mxfp8",
+    "parameter_count": "2.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "dfaf2605162e"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 114411,
+      "tool_calls": null,
+      "reply_preview": "To find the duration in minutes:\n\n1.  Convert the start time (09:40) to minutes from midnight: $(9 \\times 60) + 40 = 580$ minutes.\n2.  Convert the end time (13:15) to minutes from midnight: $(13 \\times 60) + 15 = 795$ minutes.\n3.  Subtract the start time from the end time: $795 - 580 = 215$ minutes.",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 1385.5,
+        "gen_tokens": 6160,
+        "gen_per_s": 53.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 300181,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 33094,
+      "tool_calls": null,
+      "reply_preview": "To find when they leave together, we need to find the Least Common Multiple (LCM) of their departure intervals (12 minutes and 18 minutes).\n\n1.  **Find the LCM:**\n    *   Multiples of 12: 12, 24, 36...\n    *   Multiples of 18: 18, 36...\n    *   The smallest common multiple is 36 minutes.\n\n2.  **Calc",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 1356.5,
+        "gen_tokens": 1720,
+        "gen_per_s": 54.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 300010,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 300007,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 300006,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 300008,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 16942,
+      "tool_calls": null,
+      "reply_preview": "Initial apples: 5\n- Eat 2 apples: $5 - 2 = 3$\n- Give away 1 apple: $3 - 1 = 2$\n- Buy oranges and eggs: No change to the number of apples.\n- Friend gives back a pear: No change to the number of apples.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 1562.0,
+        "gen_tokens": 871,
+        "gen_per_s": 54.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 300008,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 300005,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 300005,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 300006,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 300005,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 59784,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that both cards drawn are hearts, we can calculate the probability of the first card being a heart and then multiply it by the probability of the second card being a heart given that the first one was a heart (since the cards are drawn without replacement).\n\n1.  **Total numbe",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 1596.9,
+        "gen_tokens": 3150,
+        "gen_per_s": 54.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 300006,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.4,
+    "memory_mb": 2995,
+    "gpu_memory_mb": 2995,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 54.5
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 15,
+    "skips": 0,
+    "eligible": 19,
+    "score": "4/19",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/3",
+      "3": "0/3",
+      "4": "1/4",
+      "5": "1/7"
+    }
+  }
+}

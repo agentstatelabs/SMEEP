@@ -1,0 +1,229 @@
+{
+  "schema_version": "2",
+  "result_id": "ec2539f2-7464-485c-9aaa-d494d05dad9d",
+  "submitted_at": "2026-12-15T06:15:40Z",
+  "plan": {
+    "id": "structured-output",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "Q8_0",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "0689d44085e0"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "so1-person",
+      "duration_ms": 9274,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Porto\"\n}",
+      "metrics": {
+        "prompt_tokens": 43,
+        "prompt_per_s": 347.5,
+        "gen_tokens": 323,
+        "gen_per_s": 35.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so1-dates",
+      "duration_ms": 14381,
+      "tool_calls": null,
+      "reply_preview": "2025-03-03\n2024-11-09\n2026-01-17",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 688.3,
+        "gen_tokens": 509,
+        "gen_per_s": 35.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-json-only",
+      "duration_ms": 64165,
+      "tool_calls": null,
+      "reply_preview": "{\"invoice\": \"INV-20931\", \"currency\": \"EUR\", \"amount\": 1284.5}",
+      "metrics": {
+        "prompt_tokens": 100,
+        "prompt_per_s": 850.0,
+        "gen_tokens": 2234,
+        "gen_per_s": 34.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-labels",
+      "duration_ms": 30243,
+      "tool_calls": null,
+      "reply_preview": "[\n  \"billing\",\n  \"feature\",\n  \"account\",\n  \"bug\",\n  \"billing\"\n]",
+      "metrics": {
+        "prompt_tokens": 110,
+        "prompt_per_s": 881.4,
+        "gen_tokens": 1056,
+        "gen_per_s": 35.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-csv",
+      "duration_ms": 26173,
+      "tool_calls": null,
+      "reply_preview": "name,role,start_year\nDana,SRE,2021\nEli,data engineer,2023\nFatima,manager,2019",
+      "metrics": {
+        "prompt_tokens": 84,
+        "prompt_per_s": 755.0,
+        "gen_tokens": 917,
+        "gen_per_s": 35.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-format",
+      "duration_ms": 127454,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"order_id\": \"A-7731\",\n  \"items\": [\n    {\n      \"sku\": \"PC-NODE-8\",\n      \"qty\": 4\n    },\n    {\n      \"sku\": \"RACK-12U\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"PSU-65W\",\n      \"qty\": 1\n    }\n  ],\n  \"total\": 2316.00\n}",
+      "metrics": {
+        "prompt_tokens": 103,
+        "prompt_per_s": 834.7,
+        "gen_tokens": 4397,
+        "gen_per_s": 34.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-free",
+      "duration_ms": 22787,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"order_id\": \"A-7731\",\n  \"items\": [\n    {\n      \"sku\": \"PC-NODE-8\",\n      \"qty\": 4\n    },\n    {\n      \"sku\": \"RACK-12U\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"PSU-65W\",\n      \"qty\": 1\n    }\n  ],\n  \"total\": 2316.00\n}",
+      "metrics": {
+        "prompt_tokens": 114,
+        "prompt_per_s": 915.6,
+        "gen_tokens": 799,
+        "gen_per_s": 35.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-nulls",
+      "duration_ms": 10043,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"name\": \"Rosa Delgado\",\n  \"email\": \"rosa.delgado@example.org\",\n  \"phone\": null,\n  \"company\": null\n}",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 563.7,
+        "gen_tokens": 349,
+        "gen_per_s": 35.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-people",
+      "duration_ms": 28477,
+      "tool_calls": null,
+      "reply_preview": "[\n  {\n    \"name\": \"Kenji\",\n    \"team\": \"storage\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Lena\",\n    \"team\": \"networking\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Marco\",\n    \"team\": \"storage\",\n    \"on_call\": false\n  },\n  {\n    \"name\": \"Nadia\",\n    \"team\": \"networking\",\n    \"on_call\": false\n  }\n",
+      "metrics": {
+        "prompt_tokens": 82,
+        "prompt_per_s": 757.2,
+        "gen_tokens": 1005,
+        "gen_per_s": 35.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-units",
+      "duration_ms": 40976,
+      "tool_calls": null,
+      "reply_preview": "[\n  {\n    \"board\": \"Pi 5\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 128\n  },\n  {\n    \"board\": \"Orin Nano\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 500\n  },\n  {\n    \"board\": \"Rock 5B\",\n    \"ram_gb\": 16,\n    \"storage_gb\": 2000\n  },\n  {\n    \"board\": \"Zero 2\",\n    \"ram_gb\": 0.5,\n    \"storage_gb\": 32\n  }\n]",
+      "metrics": {
+        "prompt_tokens": 134,
+        "prompt_per_s": 814.9,
+        "gen_tokens": 1448,
+        "gen_per_s": 35.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-escaping",
+      "duration_ms": 82570,
+      "tool_calls": null,
+      "reply_preview": "{ \"note\": \"Run \\\"smeep run\\\" from C:\\\\smeep\\\\bin, then type \\\"y\\\".\" }",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 545.7,
+        "gen_tokens": 2928,
+        "gen_per_s": 35.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-totals",
+      "duration_ms": 28068,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"lines\": [\n    {\n      \"sku\": \"FAN-40\",\n      \"qty\": 3,\n      \"unit_price\": 12.50,\n      \"line_total\": 37.50\n    },\n    {\n      \"sku\": \"CABLE-C\",\n      \"qty\": 2,\n      \"unit_price\": 7.25,\n      \"line_total\": 14.50\n    },\n    {\n      \"sku\": \"STANDOFF-M3\",\n      \"qty\": 5,\n      \"unit_price\": 3.10,",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 707.3,
+        "gen_tokens": 993,
+        "gen_per_s": 35.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.1,
+    "memory_mb": 2324,
+    "gpu_memory_mb": 2324,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 35.3
+    },
+    "passes": 12,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "12/12",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "2/2",
+      "4": "2/2",
+      "5": "3/3"
+    }
+  }
+}

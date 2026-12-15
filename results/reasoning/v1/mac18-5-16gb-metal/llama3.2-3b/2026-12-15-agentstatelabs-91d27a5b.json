@@ -1,0 +1,343 @@
+{
+  "schema_version": "2",
+  "result_id": "91d27a5b-a847-4618-8a51-8be7994fe08d",
+  "submitted_at": "2026-12-15T09:04:18Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 2661,
+      "tool_calls": null,
+      "reply_preview": "To find the duration of the trip, we need to calculate the difference between the departure and arrival times.\n\nDeparture time: 09:40\nArrival time: 13:15\n\nFirst, let's convert both times to 24-hour format for easier calculation:\n\nDeparture time: 09:40 = 09:40\nArrival time: 13:15 = 13:15\n\nNow, let's ",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 765.0,
+        "gen_tokens": 167,
+        "gen_per_s": 64.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 1047,
+      "tool_calls": null,
+      "reply_preview": "To find the total number of eggs, we multiply the number of boxes by the number of eggs in each box:\n\n3 boxes x 12 eggs/box = 36 eggs\n\nThen, we subtract the number of eggs that broke:\n\n36 eggs - 7 eggs = 29 eggs\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 921.2,
+        "gen_tokens": 64,
+        "gen_per_s": 64.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 2274,
+      "tool_calls": null,
+      "reply_preview": "To find the final price, we need to calculate the discount and sales tax.\n\n1. Calculate the discount:\nDiscount = 25% of $80\n= 0.25 x $80\n= $20\n\n2. Calculate the discounted price:\nDiscounted price = Original price - Discount\n= $80 - $20\n= $60\n\n3. Calculate the sales tax:\nSales tax = 8% of $60\n= 0.08 ",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1061.0,
+        "gen_tokens": 143,
+        "gen_per_s": 64.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 1963,
+      "tool_calls": null,
+      "reply_preview": "To find the next time both buses leave together, we need to find the least common multiple (LCM) of 12 and 18.\n\nThe multiples of 12 are: 12, 24, 36, 48, 60, ...\nThe multiples of 18 are: 18, 36, 54, 72, ...\n\nThe first number that appears in both lists is 36, which means that 36 minutes after 08:00, b",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1183.9,
+        "gen_tokens": 123,
+        "gen_per_s": 64.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 1631,
+      "tool_calls": null,
+      "reply_preview": "To find the number of Fridays in a non-leap year, we need to calculate the number of days in the year and divide it by 7 (since there are 7 days in a week).\n\nA non-leap year has 365 days.\n\n365 \u00f7 7 = 52.14 (approximately)\n\nSince we can't have a fraction of a day, we round down to 52 weeks.\n\n52 weeks ",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 791.9,
+        "gen_tokens": 102,
+        "gen_per_s": 64.9
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 3268,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to find the net rate at which the tank is being filled. \n\nPipe A fills the tank at a rate of 1/6 of the tank per hour, and pipe B fills it at a rate of 1/3 of the tank per hour. \n\nThe combined rate of pipes A and B is (1/6 + 1/3) = (1/6 + 2/6) = 3/6 = 1/2 of the tank p",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1277.0,
+        "gen_tokens": 206,
+        "gen_per_s": 64.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 5497,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we can use the principle of inclusion-exclusion.\n\nFirst, let's count the number of integers from 1 to 200 that are divisible by 3 or 5:\n\n- Divisible by 3: 200/3 = 66 (round down to 66, since we're counting whole numbers)\n- Divisible by 5: 200/5 = 40\n\nHowever, we've counted the",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_per_s": 1027.8,
+        "gen_tokens": 255,
+        "gen_per_s": 63.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 2762,
+      "tool_calls": null,
+      "reply_preview": "Let's break down the information:\n\n1. Ana does not own the dog.\n2. The parrot's owner lives next to Ben.\n3. Cho owns neither the cat nor the parrot.\n\nFrom statement 2, we know that the parrot's owner lives next to Ben, which means Ben cannot be the parrot's owner (since the parrot's owner lives next",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1380.3,
+        "gen_tokens": 171,
+        "gen_per_s": 63.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 4329,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, let's break it down step by step:\n\n1. Let's say Bob's current age is 30.\n2. Since Alice is twice as old as Bob was when Alice was as old as Bob is now, we need to find out how old Bob was when Alice was 30.\n3. Since Alice is currently older than Bob, we know that Alice was you",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 907.8,
+        "gen_tokens": 270,
+        "gen_per_s": 63.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 2202,
+      "tool_calls": null,
+      "reply_preview": "To find the number of apples you have, let's work through the events:\n\n1. You start with 5 apples.\n2. You eat 2 apples, leaving you with 5 - 2 = 3 apples.\n3. You give 1 apple to a friend, leaving you with 3 - 1 = 2 apples.\n4. You give 2 pears to a friend, but this doesn't affect the number of apples",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1401.4,
+        "gen_tokens": 136,
+        "gen_per_s": 63.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 3954,
+      "tool_calls": null,
+      "reply_preview": "To find the angle between the hour and minute hands, we need to calculate the position of each hand.\n\nAt 3:15, the hour hand is between the 3 and 4. Since there are 12 hours on a clock, each hour represents 30 degrees (360/12). The hour hand moves 15 minutes, which is 1/4 of an hour. So, the hour ha",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 855.4,
+        "gen_tokens": 247,
+        "gen_per_s": 63.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 2094,
+      "tool_calls": null,
+      "reply_preview": "To find the probability of rolling a sum of 8 with two fair six-sided dice, we need to count the number of favorable outcomes and divide it by the total number of possible outcomes.\n\nThe possible outcomes that result in a sum of 8 are:\n\n(2,6), (3,5), (4,4), (5,3), and (6,2)\n\nThere are 5 favorable ou",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 875.2,
+        "gen_tokens": 129,
+        "gen_per_s": 63.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 2512,
+      "tool_calls": null,
+      "reply_preview": "To calculate the number of times the digit 7 appears when writing out every whole number from 1 to 300, we can break it down into several cases:\n\n1. Numbers from 7 to 99: The digit 7 appears 90 times (7, 17, 27, ..., 97).\n2. Numbers from 100 to 199: The digit 7 appears 100 times (107, 117, 127, ...,",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 824.9,
+        "gen_tokens": 156,
+        "gen_per_s": 63.7
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 4375,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14 December 2026, we need to calculate the number of days between 1 January 2026 and 14 December 2026.\n\n1. January 2026 has 31 days.\n2. February 2026 has 29 days (leap year).\n3. March 2026 has 31 days.\n4. April 2026 has 30 days.\n5. May 2026 has 31 days.\n6. June 2026 h",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 807.0,
+        "gen_tokens": 273,
+        "gen_per_s": 63.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 2443,
+      "tool_calls": null,
+      "reply_preview": "To find the number of distinct arrangements of the letters in the word LEVEL, we can use the formula for permutations of a set with repeated elements:\n\nn! / (n1! * n2! * ... * nk!)\n\nwhere n is the total number of elements, and n1, n2, ..., nk are the number of repetitions of each element.\n\nIn this c",
+      "metrics": {
+        "prompt_tokens": 36,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 672.7,
+        "gen_tokens": 150,
+        "gen_per_s": 63.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 4802,
+      "tool_calls": null,
+      "reply_preview": "To find the smallest positive integer that satisfies the given conditions, we can use the Chinese Remainder Theorem (CRT).\n\nFirst, we need to find the least common multiple (LCM) of 3, 5, and 7, which is 105.\n\nNext, we can write the system of congruences as:\n\nx \u2261 2 (mod 3)\nx \u2261 3 (mod 5)\nx \u2261 2 (mod 7",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1180.1,
+        "gen_tokens": 299,
+        "gen_per_s": 63.1
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 2140,
+      "tool_calls": null,
+      "reply_preview": "To find the number of days needed to finish the job, we first need to calculate the total work done by the 5 workers in 4 days.\n\nTotal work = 5 workers * 12 days = 60 worker-days\n\nWork done in 4 days = 5 workers * 4 days = 20 worker-days\n\nRemaining work = 60 worker-days - 20 worker-days = 40 worker-",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1154.8,
+        "gen_tokens": 132,
+        "gen_per_s": 63.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 2877,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that both cards are hearts, we need to calculate the probability of drawing a heart on the first draw and then drawing another heart on the second draw.\n\nThe probability of drawing a heart on the first draw is 13/52, since there are 13 hearts in a standard 52-card deck.\n\nAfte",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 950.5,
+        "gen_tokens": 179,
+        "gen_per_s": 63.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 2880,
+      "tool_calls": null,
+      "reply_preview": "To solve this, let's analyze the statements:\n\nA says: \"B is a knave.\"\nIf A is a knight, then B is indeed a knave. But if B is a knave, then A's statement would be a lie, which means A is not a knight. This creates a paradox.\n\nB says: \"A and I are the same type.\"\nIf B is a knight, then A and B are in",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 1211.6,
+        "gen_tokens": 179,
+        "gen_per_s": 63.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.2,
+    "memory_mb": 2974,
+    "gpu_memory_mb": 2974,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 63.6
+    },
+    "passes": 10,
+    "fails": 9,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "10/19",
+    "by_tier": {
+      "1": "2/2",
+      "2": "2/3",
+      "3": "1/3",
+      "4": "2/4",
+      "5": "3/7"
+    }
+  }
+}

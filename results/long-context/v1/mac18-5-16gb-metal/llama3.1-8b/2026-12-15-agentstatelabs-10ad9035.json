@@ -1,0 +1,178 @@
+{
+  "schema_version": "2",
+  "result_id": "10ad9035-efc2-48df-abda-6b7f12af7849",
+  "submitted_at": "2026-12-15T15:48:18Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.0B",
+    "format": "gguf",
+    "digest": "46e0c10c039e"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 4131,
+      "tool_calls": null,
+      "reply_preview": "Facilities: the spare key code for rack B is 4417.",
+      "metrics": {
+        "prompt_tokens": 2077,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 580.6,
+        "gen_tokens": 16,
+        "gen_per_s": 29.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 11009,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 5909,
+        "prompt_cached_tokens": 32,
+        "prompt_per_s": 547.7,
+        "gen_tokens": 3,
+        "gen_per_s": 37.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 12310,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5881,
+        "prompt_per_s": 563.0,
+        "gen_tokens": 3,
+        "gen_per_s": 37.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 22487,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor.",
+      "metrics": {
+        "prompt_tokens": 10960,
+        "prompt_cached_tokens": 32,
+        "prompt_per_s": 494.4,
+        "gen_tokens": 7,
+        "gen_per_s": 26.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 22451,
+      "tool_calls": null,
+      "reply_preview": "To determine which breaker circuit powers node-7, we need to find the entry where node-7 is mentioned. \n\nThe entry is: 2026-01-24 15:23  node-7: moved from rack A to rack C during the cable cleanup.\n\nHowever, there is no information about the breaker circuit that powers node-7. The entry only mentio",
+      "metrics": {
+        "prompt_tokens": 5993,
+        "prompt_cached_tokens": 32,
+        "prompt_per_s": 550.1,
+        "gen_tokens": 286,
+        "gen_per_s": 25.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 12517,
+      "tool_calls": null,
+      "reply_preview": "Here is the sentence that says how long backups are kept:\n\n\"2026-02-03 12:56  Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 5935,
+        "prompt_cached_tokens": 32,
+        "prompt_per_s": 545.9,
+        "gen_tokens": 40,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 19968,
+      "tool_calls": null,
+      "reply_preview": "To find out how many times node-3 was rebooted, we need to look for the entries that mention node-3 and the word \"rebooted\".\n\nHere are the relevant entries:\n\n* 2026-01-08 09:59  node-3: rebooted after a kernel panic.\n* 2026-02-28 09:59  node-3: rebooted by the watchdog after the NVMe stalled.\n* 2026",
+      "metrics": {
+        "prompt_tokens": 6021,
+        "prompt_cached_tokens": 32,
+        "prompt_per_s": 525.4,
+        "gen_tokens": 210,
+        "gen_per_s": 24.9
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 26364,
+      "tool_calls": null,
+      "reply_preview": "To find the current firewall idle timeout, we need to look for the most recent entry related to the firewall idle timeout.\n\nAfter reviewing the journal, we find the following entry:\n\n2026-05-10 16:52  Firewall: idle timeout raised to 90 seconds for long model downloads.\n\nThis entry indicates that th",
+      "metrics": {
+        "prompt_tokens": 11068,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 495.6,
+        "gen_tokens": 89,
+        "gen_per_s": 22.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.8,
+    "memory_mb": 6716,
+    "gpu_memory_mb": 6716,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 24.9,
+      "prompt_per_s": 546.8
+    },
+    "passes": 7,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "7/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "1/2"
+    }
+  }
+}

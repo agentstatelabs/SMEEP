@@ -1,0 +1,345 @@
+{
+  "schema_version": "2",
+  "result_id": "6d7e541f-7caf-45fb-83b4-35eb701653a3",
+  "submitted_at": "2026-12-15T08:49:53Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "llama3.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.0B",
+    "format": "gguf",
+    "digest": "46e0c10c039e"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 15972,
+      "tool_calls": null,
+      "reply_preview": "To find the duration of the trip, we need to subtract the departure time from the arrival time.\n\nDeparture time: 09:40\nArrival time: 13:15\n\nSubtracting the hours:\n13 - 9 = 4 hours\n\nSubtracting the minutes:\n15 - 40 = -25 minutes (since we're subtracting a larger number from a smaller one, we get a ne",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 153.5,
+        "gen_tokens": 160,
+        "gen_per_s": 10.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 9535,
+      "tool_calls": null,
+      "reply_preview": "To find the number of unbroken eggs, we need to first find the total number of eggs Sam bought, and then subtract the number of eggs that broke.\n\nTotal number of eggs = 3 boxes x 12 eggs/box = 36 eggs\nNumber of eggs that broke = 7 eggs\n\nNumber of unbroken eggs = Total number of eggs - Number of eggs",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 190.1,
+        "gen_tokens": 98,
+        "gen_per_s": 10.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 13319,
+      "tool_calls": null,
+      "reply_preview": "To find the final price, we need to calculate the discounted price first, and then add the sales tax.\n\nDiscounted price = Original price - (Original price x Discount percentage)\n= $80 - ($80 x 25%)\n= $80 - $20\n= $60\n\nNow, add the sales tax to the discounted price:\nSales tax = Discounted price x Sale",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 220.1,
+        "gen_tokens": 134,
+        "gen_per_s": 10.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 13563,
+      "tool_calls": null,
+      "reply_preview": "To find the next time they leave together, we need to find the least common multiple (LCM) of 12 and 18.\n\nThe multiples of 12 are: 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, ...\nThe multiples of 18 are: 18, 36, 54, 72, 90, 108, 126, ...\n\nThe first common multiple is 36, which means they will leave to",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 246.5,
+        "gen_tokens": 139,
+        "gen_per_s": 10.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 7232,
+      "tool_calls": null,
+      "reply_preview": "A non-leap year has 365 days. \n\n365 days / 7 days per week = 52 weeks with 1 day left over.\n\nSince the year starts on a Friday, the extra day is also a Friday.\n\nTherefore, the year has 52 Fridays and 1 extra Friday, making a total of 53 Fridays.\n\nANSWER: 53",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 180.3,
+        "gen_tokens": 74,
+        "gen_per_s": 10.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 17726,
+      "tool_calls": null,
+      "reply_preview": "Let's analyze the situation:\n\nPipe A fills the tank at a rate of 1/6 tank per hour.\nPipe B fills the tank at a rate of 1/3 tank per hour.\nDrain C empties the tank at a rate of 1/4 tank per hour.\n\nWhen all three are open, the net rate of filling the tank is:\n(1/6 + 1/3 - 1/4) tank per hour\n\nTo add th",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 247.7,
+        "gen_tokens": 177,
+        "gen_per_s": 10.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 56173,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to find the number of integers from 1 to 200 inclusive that are divisible by 3 or by 5, but not by 15.\n\nLet's break it down:\n\n1. First, let's find the number of integers from 1 to 200 inclusive that are divisible by 3. We can do this by dividing 200 by 3 and rounding d",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 208.6,
+        "gen_tokens": 570,
+        "gen_per_s": 10.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 13911,
+      "tool_calls": null,
+      "reply_preview": "Let's break down the information:\n\n1. Ana does not own the dog.\n2. The parrot's owner lives next to Ben.\n3. Cho owns neither the cat nor the parrot.\n\nFrom (3), we know Cho owns the dog.\n\nFrom (2), we know the parrot's owner lives next to Ben, so either Ben or the person next to Ben owns the parrot. ",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 274.5,
+        "gen_tokens": 141,
+        "gen_per_s": 10.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 14804,
+      "tool_calls": null,
+      "reply_preview": "Let's break it down:\n\nLet Alice's current age be A and Bob's current age be B (which is 30).\n\nThe statement \"Alice is twice as old as Bob was when Alice was as old as Bob is now\" can be translated into an equation:\n\nA = 2(B - (A - B))\n\nSince Bob is 30, we can substitute B = 30 into the equation:\n\nA ",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 194.9,
+        "gen_tokens": 151,
+        "gen_per_s": 10.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 14063,
+      "tool_calls": null,
+      "reply_preview": "Let's break it down step by step:\n\nInitially, I have 5 apples.\n\nI eat 2 apples, so I have 5 - 2 = 3 apples left.\n\nI give 1 apple to a friend, so I have 3 - 1 = 2 apples left.\n\nI give 2 pears to a friend, so I have 3 - 2 = 1 pear left.\n\nI buy 6 oranges and a dozen eggs, but this doesn't affect the nu",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 272.0,
+        "gen_tokens": 143,
+        "gen_per_s": 10.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 17775,
+      "tool_calls": null,
+      "reply_preview": "At 3:15, the hour hand is between the 3 and 4, and the minute hand is on the 3.\n\nThe hour hand moves 360\u00b0 in 12 hours, so it moves 30\u00b0 per hour. At 3:15, it has moved 3.25 hours, so it has moved 3.25 x 30\u00b0 = 97.5\u00b0 from the 12 o'clock position.\n\nThe minute hand moves 360\u00b0 in 60 minutes, so it moves 6",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 192.9,
+        "gen_tokens": 179,
+        "gen_per_s": 10.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 31851,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum is 8, we need to count the number of favorable outcomes (i.e., the number of ways to roll a sum of 8) and divide it by the total number of possible outcomes.\n\nThe possible outcomes when rolling two dice are:\n\n(1,1), (1,2), (1,3), (1,4), (1,5), (1,6)\n(2,1), (2,2),",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 196.6,
+        "gen_tokens": 319,
+        "gen_per_s": 10.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 20883,
+      "tool_calls": null,
+      "reply_preview": "To find the number of times the digit 7 is written, we need to consider the numbers from 1 to 300.\n\nThe digit 7 appears in the ones place in the numbers 7, 17, 27, ..., 97, 107, ..., 297. There are 30 numbers in this sequence (since 297 - 7 = 290, and 290/10 = 29, so there are 30 numbers).\n\nThe digi",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 194.3,
+        "gen_tokens": 212,
+        "gen_per_s": 10.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 19335,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14 December 2026, we can count the days from 1 January 2026.\n\n1 January 2026 was a Thursday.\n1 January 2026 to 31 December 2026 is 365 days (ignoring the extra day in a leap year, as 2024 is a leap year and 2026 is not).\n\n365 days is 52 weeks and 1 day. \n\nSo, 1 Januar",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 142.8,
+        "gen_tokens": 196,
+        "gen_per_s": 10.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 18859,
+      "tool_calls": null,
+      "reply_preview": "To find the number of distinct arrangements of the letters in the word LEVEL, we need to calculate the number of permutations.\n\nThe word LEVEL has 5 letters, with 2 L's and 1 E, 1 V.\n\nSince there are repeated letters, we need to divide the total number of permutations by the factorial of the number ",
+      "metrics": {
+        "prompt_tokens": 36,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 134.3,
+        "gen_tokens": 189,
+        "gen_per_s": 10.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 17145,
+      "tool_calls": null,
+      "reply_preview": "To find the smallest positive integer that satisfies the given conditions, we can use the Chinese Remainder Theorem (CRT). \n\nLet's denote the number as N. We have the following congruences:\n\nN \u2261 2 (mod 3)\nN \u2261 3 (mod 5)\nN \u2261 2 (mod 7)\n\nWe can rewrite the congruences as:\n\nN = 3a + 2\nN = 5b + 3\nN = 7c +",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 233.3,
+        "gen_tokens": 176,
+        "gen_per_s": 10.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 21956,
+      "tool_calls": null,
+      "reply_preview": "Let's break it down:\n\n1. First, we find the total work done by 5 workers in 1 day:\n5 workers \u00d7 12 days = 1 job\n5 workers \u00d7 1 day = 1/12 job\n\n2. In 4 days, the work done by 5 workers is:\n5 workers \u00d7 4 days = 4/12 job = 1/3 job\n\n3. Now, 3 workers leave, and 2 workers remain. We need to find the work r",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 229.1,
+        "gen_tokens": 220,
+        "gen_per_s": 10.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 15222,
+      "tool_calls": null,
+      "reply_preview": "There are 13 hearts in a standard 52-card deck.\n\nThe probability of drawing a heart on the first draw is 13/52.\n\nSince the cards are drawn without replacement, the probability of drawing a heart on the second draw is 12/51 (since one heart has already been removed from the deck).\n\nTo find the probab",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 202.3,
+        "gen_tokens": 154,
+        "gen_per_s": 10.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 19673,
+      "tool_calls": null,
+      "reply_preview": "Let's analyze the statements:\n\nA says: \"B is a knave.\" (If A is a knight, this is true. If A is a knave, this is false.)\n\nB says: \"A and I are the same type.\" (If B is a knight, this is true. If B is a knave, this is false.)\n\nIf A is a knight, then B is a knave (from A's statement). But then B's sta",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 230.4,
+        "gen_tokens": 198,
+        "gen_per_s": 10.2
+      },
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 12.3,
+    "memory_mb": 5416,
+    "gpu_memory_mb": 4078,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 10.3
+    },
+    "passes": 11,
+    "fails": 8,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "11/19",
+    "by_tier": {
+      "1": "1/2",
+      "2": "3/3",
+      "3": "2/3",
+      "4": "4/4",
+      "5": "1/7"
+    }
+  }
+}

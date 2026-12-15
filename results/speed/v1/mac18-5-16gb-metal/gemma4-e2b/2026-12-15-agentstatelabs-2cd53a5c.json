@@ -1,0 +1,120 @@
+{
+  "schema_version": "2",
+  "result_id": "2cd53a5c-f0fe-4123-914d-12b378463bcc",
+  "submitted_at": "2026-12-15T05:24:17Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "nvfp4",
+    "parameter_count": "5.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "45d11505b91d"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 4782,
+      "tool_calls": null,
+      "reply_preview": "The wind howled a mournful song around Silas\u2019s solitary tower. For thirty years, his life had been a rhythm of oil, polish, and the relentless sweep of the beam. He was a man of routine, his only companions the crashing waves and the distant cries of gulls.\n\nOne blustery Tuesday, while inspecting th",
+      "metrics": {
+        "prompt_tokens": 35,
+        "prompt_per_s": 2740.7,
+        "gen_tokens": 600,
+        "gen_per_s": 127.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 2479,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\n fourteen\nfifteen\n sixteen\n seventeen\n eighteen\n nineteen\ntwenty\ntwenty-one\ntwenty-two\n twenty-three\n twenty-four\n twenty-five\n twenty-six\n twenty-seven\n twenty-eight\n twenty-nine\nthirty\nthirty-one\nthirty-two\n thirty-three\n thir",
+      "metrics": {
+        "prompt_tokens": 30,
+        "prompt_per_s": 2089.7,
+        "gen_tokens": 453,
+        "gen_per_s": 183.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 5061,
+      "tool_calls": null,
+      "reply_preview": "This journal documents routine maintenance activities, including cleaning environmental filters, checking hardware status (SMART checks, link status), and applying kernel updates across various compute nodes. It also tracks system performance metrics, such as load tests, swap usage peaks, and resour",
+      "metrics": {
+        "prompt_tokens": 2554,
+        "prompt_cached_tokens": 19,
+        "prompt_per_s": 9859.7,
+        "gen_tokens": 708,
+        "gen_per_s": 147.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 5931,
+      "tool_calls": null,
+      "reply_preview": "This journal details routine maintenance and operational monitoring of the compute lab, including frequent hardware checks such as kernel updates, SMART status reviews, cache pruning, and addressing network and clock drift issues. Additionally, the log tracks environmental factors like ambient tempe",
+      "metrics": {
+        "prompt_tokens": 6365,
+        "prompt_per_s": 9491.4,
+        "gen_tokens": 624,
+        "gen_per_s": 123.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 3.6,
+    "memory_mb": 7050,
+    "gpu_memory_mb": 7050,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 137.7,
+      "prompt_per_s": 9675.5
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

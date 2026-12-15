@@ -1,0 +1,163 @@
+{
+  "schema_version": "2",
+  "result_id": "bf6fbb52-e551-4e4c-a041-06ba360153ba",
+  "submitted_at": "2026-12-15T15:57:17Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:9b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "9.0B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "56671c2ab938"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 74262,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2726,
+        "prompt_per_s": 669.5,
+        "gen_tokens": 1668,
+        "gen_per_s": 24.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 26303,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 701.0,
+        "gen_tokens": 326,
+        "gen_per_s": 23.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 41118,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7681,
+        "prompt_per_s": 672.3,
+        "gen_tokens": 706,
+        "gen_per_s": 23.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 36670,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 634.1,
+        "gen_tokens": 263,
+        "gen_per_s": 22.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 57400,
+      "tool_calls": null,
+      "reply_preview": "Based on the journal entries:\n1.  On **2026-01-24**, `node-7` was moved from rack A to **rack C**.\n2.  On **2026-03-08**, it is recorded that `rack C` is fed by PDU-2 on **breaker circuit 14**.\n\nTherefore, node-7 is powered by breaker circuit 14.\n\nANSWER: 14",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 671.6,
+        "gen_tokens": 1025,
+        "gen_per_s": 23.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 49244,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal, here are the entries where `node-3` was rebooted:\n\n1.  `2026-01-08 09:59  node-3: rebooted after a kernel panic.`\n2.  `2026-02-20 09:59  node-3: rebooted by the watchdog after the NVMe stalled.`\n3.  `2026-03-16 09:09  node-3: rebooted for the firmware update.`\n\nThere",
+      "metrics": {
+        "prompt_tokens": 7925,
+        "prompt_per_s": 672.5,
+        "gen_tokens": 848,
+        "gen_per_s": 23.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 50261,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal, the firewall idle timeout was initially set to 30 seconds on 2026-01-15, raised to 45 seconds on 2026-03-09, and finally raised to 90 seconds on 2026-05-10. There are no subsequent entries modifying this setting.\n\nANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 14498,
+        "prompt_per_s": 623.7,
+        "gen_tokens": 559,
+        "gen_per_s": 22.8
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.5
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 23.7,
+      "prompt_per_s": 671.6
+    },
+    "passes": 6,
+    "fails": 1,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 8,
+    "score": "6/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "2/3",
+      "4": "1/2"
+    }
+  }
+}

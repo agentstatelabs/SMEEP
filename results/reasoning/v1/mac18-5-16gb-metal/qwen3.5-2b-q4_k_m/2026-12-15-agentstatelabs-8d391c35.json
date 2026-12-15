@@ -1,0 +1,323 @@
+{
+  "schema_version": "2",
+  "result_id": "8d391c35-3f7c-45c0-bdad-0366266bbbef",
+  "submitted_at": "2026-12-15T08:37:02Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "1e2d21a4f03a"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 96995,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 1040.2,
+        "gen_tokens": 8134,
+        "gen_per_s": 85.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 97969,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 1235.5,
+        "gen_tokens": 8136,
+        "gen_per_s": 84.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 96172,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 1399.2,
+        "gen_tokens": 8127,
+        "gen_per_s": 84.6
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 18934,
+      "tool_calls": null,
+      "reply_preview": "To find when they leave together, we need to find the Least Common Multiple (LCM) of their departure intervals (12 minutes and 18 minutes).\n\n1.  **Find the LCM of 12 and 18:**\n    *   $12 = 2^2 \\times 3$\n    *   $18 = 2 \\times 3^2$\n    *   $\\text{LCM} = 2^2 \\times 3^2 = 4 \\times 9 = 36$\n\n2.  **Calcu",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 1592.9,
+        "gen_tokens": 1528,
+        "gen_per_s": 86.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 96536,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 1046.5,
+        "gen_tokens": 8144,
+        "gen_per_s": 84.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 52693,
+      "tool_calls": null,
+      "reply_preview": "To find the time until the tank is full, we calculate the net rate of filling by summing the rates of the pipes and the drain.\n\n1.  **Calculate individual rates:**\n    *   Pipe A fills the tank in 6 hours: Rate = $+ \\frac{1}{6}$ tank/hour.\n    *   Pipe B fills the tank in 3 hours: Rate = $+ \\frac{1}",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 1700.0,
+        "gen_tokens": 4406,
+        "gen_per_s": 85.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 98937,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 1260.0,
+        "gen_tokens": 8135,
+        "gen_per_s": 84.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 61852,
+      "tool_calls": null,
+      "reply_preview": "1.  **Analyze Cho's Pet:**\n    *   We know there are three pets: Cat, Dog, and Parrot.\n    *   Constraint: \"Cho owns neither the cat nor the parrot.\"\n    *   Since each person owns exactly one pet, Cho must own the remaining pet: the **Dog**.\n\n2.  **Analyze Remaining Pets:**\n    *   The remaining pe",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 1334.5,
+        "gen_tokens": 5140,
+        "gen_per_s": 84.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 55638,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age ($30$).\n\n1.  **Identify the reference time:** The phrase \"when Alice was as old as Bob is now\" means we are looking at a past moment when Alice was 30 years old.\n2.  **Calculate the time difference:** Since Alice is currently $A$, and she w",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 935.4,
+        "gen_tokens": 4582,
+        "gen_per_s": 85.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 18956,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples remaining.\nGive 1 apple to a friend: $3 - 1 = 2$ apples remaining.\nThe other items (pears, oranges, eggs) do not affect the number of apples.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 1738.8,
+        "gen_tokens": 1624,
+        "gen_per_s": 86.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 97418,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1149.2,
+        "gen_tokens": 8139,
+        "gen_per_s": 83.6
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 15346,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of two fair six-sided dice is 8, we follow these steps:\n\n1.  **Determine the total number of possible outcomes:**\n    Each die has 6 faces (numbered 1 through 6). Since there are two dice, the total number of combinations is:\n    $$6 \\times 6 = 36$$\n\n2.  **Identi",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 1158.8,
+        "gen_tokens": 1316,
+        "gen_per_s": 86.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 97269,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1159.6,
+        "gen_tokens": 8139,
+        "gen_per_s": 83.7
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 97189,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 1189.9,
+        "gen_tokens": 8137,
+        "gen_per_s": 83.8
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 99158,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 953.9,
+        "gen_tokens": 8150,
+        "gen_per_s": 83.5
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 96907,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 1484.6,
+        "gen_tokens": 8122,
+        "gen_per_s": 83.9
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 29883,
+      "tool_calls": null,
+      "reply_preview": "To solve this, we calculate the total work required in terms of \"worker-days\" (one worker working for one day).\n\n1.  **Calculate Total Work:**\n    With 5 workers working for 12 days:\n    $$5 \\text{ workers} \\times 12 \\text{ days} = 60 \\text{ worker-days}$$\n\n2.  **Calculate Work Done in First 4 Days:",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 1547.8,
+        "gen_tokens": 2458,
+        "gen_per_s": 86.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 22019,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that both cards are hearts, we can calculate the probability step-by-step using the multiplication rule for dependent events (since the cards are drawn without replacement).\n\n1.  **First Card:** There are 52 cards in a standard deck and 13 of them are hearts.\n    $$P(\\text{1s",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 1269.3,
+        "gen_tokens": 1895,
+        "gen_per_s": 86.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 98282,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 1596.5,
+        "gen_tokens": 8118,
+        "gen_per_s": 84.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.7
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 84.6
+    },
+    "passes": 8,
+    "fails": 11,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "8/19",
+    "by_tier": {
+      "1": "0/2",
+      "2": "1/3",
+      "3": "2/3",
+      "4": "3/4",
+      "5": "2/7"
+    }
+  }
+}

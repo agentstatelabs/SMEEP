@@ -1,0 +1,178 @@
+{
+  "schema_version": "2",
+  "result_id": "ad88293f-db76-4464-801a-74e77e70305c",
+  "submitted_at": "2026-12-15T10:35:10Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "nvfp4",
+    "parameter_count": "1.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "f609fc0ab12a"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 2382,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2116,
+        "prompt_per_s": 3506.2,
+        "gen_tokens": 136,
+        "gen_per_s": 76.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 3420,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND \u2192 Actually, I found it:  \n2026-01-12 16:22 Facilities: the PIN for the lab door badge reader is 2958.  \n\nTherefore, the PIN is **2958**.",
+      "metrics": {
+        "prompt_tokens": 6007,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 5299.4,
+        "gen_tokens": 170,
+        "gen_per_s": 74.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 3336,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5933,
+        "prompt_cached_tokens": 31,
+        "prompt_per_s": 5246.9,
+        "gen_tokens": 164,
+        "gen_per_s": 74.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 7456,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 11111,
+        "prompt_cached_tokens": 31,
+        "prompt_per_s": 4856.7,
+        "gen_tokens": 372,
+        "gen_per_s": 72.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 59796,
+      "tool_calls": null,
+      "reply_preview": "The log shows that node\u20117 was moved from rack\u202fA to **rack\u202fC** on 2026\u201101\u201124.  \nRack\u202fC is fed by PDU\u20112 on breaker circuit\u202f14 (as recorded on 2026\u201103\u201108).\n\nANSWER: 14",
+      "metrics": {
+        "prompt_tokens": 6078,
+        "prompt_cached_tokens": 31,
+        "prompt_per_s": 5237.8,
+        "gen_tokens": 4369,
+        "gen_per_s": 74.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 7298,
+      "tool_calls": null,
+      "reply_preview": "\"Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 6006,
+        "prompt_cached_tokens": 31,
+        "prompt_per_s": 5491.3,
+        "gen_tokens": 468,
+        "gen_per_s": 75.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 271707,
+      "tool_calls": null,
+      "reply_preview": "To determine how many times **node-3** was rebooted, scan the journal for entries mentioning `node-3` and looking for the word \u201crebooted\u201d:\n\n- **2026-01-08 09:59** \u2013 `node-3: rebooted after a kernel panic.`\n- **2026-01-28 09:59** \u2013 `node-3: rebooted to apply the new cgroup settings.`\n- **2026-03-16 0",
+      "metrics": {
+        "prompt_tokens": 6091,
+        "prompt_cached_tokens": 31,
+        "prompt_per_s": 5450.4,
+        "gen_tokens": 19216,
+        "gen_per_s": 71.0
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 31820,
+      "tool_calls": null,
+      "reply_preview": "The most recent entry concerning the firewall idle timeout is on 2026-05-10: \u201cFirewall: idle timeout raised to 90 seconds for long model downloads.\u201d This indicates the current idle timeout setting is 90 seconds.\n\nANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 11250,
+        "prompt_per_s": 5270.5,
+        "gen_tokens": 2093,
+        "gen_per_s": 72.7
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.7,
+    "memory_mb": 1593,
+    "gpu_memory_mb": 1593,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 74.7,
+      "prompt_per_s": 5258.7
+    },
+    "passes": 7,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "7/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "1/2"
+    }
+  }
+}

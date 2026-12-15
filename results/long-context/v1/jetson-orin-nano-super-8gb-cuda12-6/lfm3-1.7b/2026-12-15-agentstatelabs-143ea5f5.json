@@ -1,0 +1,173 @@
+{
+  "schema_version": "2",
+  "result_id": "143ea5f5-1d21-4a6e-8e85-0ac4f2671c14",
+  "submitted_at": "2026-12-15T08:55:59Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.7B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b36a103fe2f8"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 8952,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2116,
+        "prompt_per_s": 1601.3,
+        "gen_tokens": 354,
+        "gen_per_s": 46.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 7593,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 6011,
+        "prompt_per_s": 1673.9,
+        "gen_tokens": 176,
+        "gen_per_s": 44.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 9822,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5964,
+        "prompt_per_s": 1669.7,
+        "gen_tokens": 275,
+        "gen_per_s": 44.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 17509,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 11142,
+        "prompt_per_s": 1635.6,
+        "gen_tokens": 438,
+        "gen_per_s": 41.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 253286,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 6109,
+        "prompt_per_s": 1672.8,
+        "gen_tokens": 10275,
+        "gen_per_s": 41.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (16384 tokens) before answering"
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 12931,
+      "tool_calls": null,
+      "reply_preview": "Backups: nightly snapshots are kept for 35 days and then deleted.",
+      "metrics": {
+        "prompt_tokens": 6037,
+        "prompt_per_s": 1656.6,
+        "gen_tokens": 407,
+        "gen_per_s": 44.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 253465,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 6122,
+        "prompt_per_s": 1660.1,
+        "gen_tokens": 10262,
+        "gen_per_s": 41.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (16384 tokens) before answering"
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 136016,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 11250,
+        "prompt_per_s": 1645.2,
+        "gen_tokens": 5134,
+        "gen_per_s": 39.8
+      },
+      "status": "FAIL",
+      "error": "ran out of context (16384 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 6.3,
+    "memory_mb": 1205,
+    "gpu_memory_mb": 1205,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 42.7,
+      "prompt_per_s": 1658.3
+    },
+    "passes": 5,
+    "fails": 3,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "5/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "2/3",
+      "4": "0/2"
+    }
+  }
+}

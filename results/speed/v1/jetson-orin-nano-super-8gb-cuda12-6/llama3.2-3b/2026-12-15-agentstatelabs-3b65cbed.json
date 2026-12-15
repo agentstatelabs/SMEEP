@@ -1,0 +1,123 @@
+{
+  "schema_version": "2",
+  "result_id": "3b65cbed-90c4-49cc-a88e-23dc9e2eaf9d",
+  "submitted_at": "2026-12-15T05:45:34Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 11725,
+      "tool_calls": null,
+      "reply_preview": "The lighthouse keeper, Emily, stood at the edge of the rocky shore, gazing out at the endless expanse of ocean. She had lived in this small coastal village for over a decade, and yet, every day still brought a sense of wonder and awe. As she scanned the horizon, her eyes landed on a small, weathered",
+      "metrics": {
+        "prompt_tokens": 31,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 458.0,
+        "gen_tokens": 319,
+        "gen_per_s": 27.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 6947,
+      "tool_calls": null,
+      "reply_preview": "One\nTwo\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\nEleven\nTwelve\nThirteen\nFourteen\nFifteen\nSixteen\nSeventeen\nEighteen\nNineteen\nTwenty\nTwenty One\nTwenty Two\nTwenty Three\nTwenty Four\nTwenty Five\nTwenty Six\nTwenty Seven\nTwenty Eight\nTwenty Nine\nThirty\nThirty One\nThirty Two\nThirty Three\nThirty Four\nThirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 432.0,
+        "gen_tokens": 190,
+        "gen_per_s": 27.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 5170,
+      "tool_calls": null,
+      "reply_preview": "The compute lab's operations journal records various maintenance and performance-related activities, including software updates, hardware checks, and system monitoring, across 25 days in January 2026. The journal also notes some issues, such as link flapping, fan profile adjustments, and occasional ",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 843.8,
+        "gen_tokens": 70,
+        "gen_per_s": 25.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 9980,
+      "tool_calls": null,
+      "reply_preview": "The compute lab's operations journal records various maintenance and performance-related activities, including firmware updates, driver updates, benchmark reruns, and cache pruning, as well as issues with thermal throttling, link flapping, and clock drift. The journal also notes regular cleaning of ",
+      "metrics": {
+        "prompt_tokens": 4886,
+        "prompt_cached_tokens": 22,
+        "prompt_per_s": 806.2,
+        "gen_tokens": 84,
+        "gen_per_s": 21.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.9,
+    "memory_mb": 2557,
+    "gpu_memory_mb": 2557,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 26.2,
+      "prompt_per_s": 825.0
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

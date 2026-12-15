@@ -1,0 +1,119 @@
+{
+  "schema_version": "2",
+  "result_id": "812a21d2-e4bb-4ac3-a671-16815e81a008",
+  "submitted_at": "2026-12-15T05:54:54Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:9b",
+    "quantization": "nvfp4",
+    "parameter_count": "9.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "d63f830f28d5"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 151980,
+      "tool_calls": null,
+      "reply_preview": "Elias had kept the Black Rock lighthouse for forty years. The world below was gray, but up here, the air smelled of salt and rust. His routine was rigid: oil the lamp, check the logs. Silence was his constant companion until the day the storm broke.\n\nWhen the gale subsided, Elias descended to the ba",
+      "metrics": {
+        "prompt_tokens": 41,
+        "prompt_per_s": 349.3,
+        "gen_tokens": 7310,
+        "gen_per_s": 48.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 31524,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_per_s": 303.4,
+        "gen_tokens": 1488,
+        "gen_per_s": 47.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 40653,
+      "tool_calls": null,
+      "reply_preview": "Between January 1st and 25th, operations included routine maintenance such as dust cleaning, kernel updates, and clock synchronization alongside resource management tasks like container refreshes and model cache pruning. System health was verified through SMART checks and load tests showing no therm",
+      "metrics": {
+        "prompt_tokens": 2582,
+        "prompt_per_s": 960.6,
+        "gen_tokens": 1516,
+        "gen_per_s": 40.5,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 62954,
+      "tool_calls": null,
+      "reply_preview": "Between January and March 2026, the compute lab performed routine maintenance including dust cleaning, kernel updates, and fan profile adjustments across multiple nodes. System stability was maintained through regular SMART checks, clock synchronization, and load testing, with minor network link fla",
+      "metrics": {
+        "prompt_tokens": 6395,
+        "prompt_per_s": 959.1,
+        "gen_tokens": 2122,
+        "gen_per_s": 39.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 3.5,
+    "memory_mb": 7376,
+    "gpu_memory_mb": 7376,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 44.0,
+      "prompt_per_s": 959.9
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

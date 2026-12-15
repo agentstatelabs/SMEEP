@@ -1,0 +1,105 @@
+{
+  "schema_version": "2",
+  "result_id": "8b790802-4e0d-4bb7-bb81-d996b63eaaea",
+  "submitted_at": "2026-12-15T04:59:41Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "mxfp8",
+    "parameter_count": "2.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "dfaf2605162e"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 195794,
+      "tool_calls": null,
+      "reply_preview": "The wind howled like a dying beast against the jagged cliffs of Blackwood Lighthouse. Elias, keeper for forty years, knew the salt spray was his only companion. He wiped the lens with a rag, the glass cold and slick. The silence inside the lantern room felt heavier than the storm outside.\n\nThen, he ",
+      "metrics": {
+        "prompt_tokens": 41,
+        "prompt_per_s": 1010.0,
+        "gen_tokens": 4923,
+        "gen_per_s": 53.8,
+        "attempts": 1
+      },
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 63867,
+      "tool_calls": null,
+      "reply_preview": "The compute lab maintained system stability through routine hardware upkeep, including dust filter cleaning, kernel updates, and clock drift corrections across multiple nodes. Performance monitoring demonstrated consistent results with load tests passing without thermal throttling and benchmark resu",
+      "metrics": {
+        "prompt_tokens": 2582,
+        "prompt_per_s": 4685.9,
+        "gen_tokens": 3278,
+        "gen_per_s": 53.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.4,
+    "memory_mb": 2995,
+    "gpu_memory_mb": 2995,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 53.7,
+      "prompt_per_s": 4685.9
+    },
+    "passes": 1,
+    "fails": 0,
+    "errors": 3,
+    "skips": 0,
+    "eligible": 4,
+    "score": "1/4",
+    "by_tier": {
+      "1": "0/2",
+      "2": "1/1",
+      "3": "0/1"
+    }
+  }
+}

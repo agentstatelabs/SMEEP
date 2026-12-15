@@ -1,0 +1,326 @@
+{
+  "schema_version": "2",
+  "result_id": "6d8521f7-c7f8-4665-bd06-eeee51f008a6",
+  "submitted_at": "2026-12-15T09:26:56Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:4b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.2B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "d8b0f5e9760c"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 32791,
+      "tool_calls": null,
+      "reply_preview": "To calculate the trip duration in minutes:\n\n1.  Convert the start time (09:40) to minutes from midnight: $(9 \\times 60) + 40 = 580$ minutes.\n2.  Convert the end time (13:15) to minutes from midnight: $(13 \\times 60) + 15 = 795$ minutes.\n3.  Subtract the start time from the end time: $795 - 580 = 215",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 516.9,
+        "gen_tokens": 1434,
+        "gen_per_s": 43.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 12306,
+      "tool_calls": null,
+      "reply_preview": "Sam bought 3 boxes of 12 eggs, which equals $3 \\times 12 = 36$ eggs total. After subtracting the 7 broken eggs ($36 - 7$), there are 29 unbroken eggs left.\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 553.4,
+        "gen_tokens": 539,
+        "gen_per_s": 44.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 29262,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the price after the discount:\n$80 \\times (1 - 0.25) = 80 \\times 0.75 = \\$60$\n\nNext, calculate the sales tax on the discounted price:\n$\\$60 \\times 0.08 = \\$4.80$\n\nFinally, add the tax to the discounted price:\n$\\$60 + \\$4.80 = \\$64.80$\n\nANSWER: 64.8",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 632.6,
+        "gen_tokens": 1279,
+        "gen_per_s": 43.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 25902,
+      "tool_calls": null,
+      "reply_preview": "To find when the buses next leave together, we need to find the Least Common Multiple (LCM) of their intervals.\n\n1.  **Find the LCM of 12 and 18:**\n    *   Multiples of 12: 12, 24, 36, ...\n    *   Multiples of 18: 18, 36, ...\n    *   The smallest common multiple is 36.\n\n2.  **Add the LCM to the star",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 706.8,
+        "gen_tokens": 1133,
+        "gen_per_s": 43.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 67661,
+      "tool_calls": null,
+      "reply_preview": "A non-leap year has 365 days.\nDividing the number of days by 7 gives: $365 \\div 7 = 52$ weeks with a remainder of 1 day.\nThis means that every weekday occurs at least 52 times, and one specific weekday occurs 53 times.\nSince the year starts on a Friday, the extra remaining day is also a Friday.\nTher",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 406.8,
+        "gen_tokens": 2857,
+        "gen_per_s": 43.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 35165,
+      "tool_calls": null,
+      "reply_preview": "Here is the step-by-step working:\n\n1.  **Determine the rate of each pipe per hour:**\n    *   Pipe A fills $\\frac{1}{6}$ of the tank per hour.\n    *   Pipe B fills $\\frac{1}{3}$ of the tank per hour.\n    *   Drain C empties $\\frac{1}{4}$ of the tank per hour.\n\n2.  **Calculate the net rate:**\n    $$ \\",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 754.3,
+        "gen_tokens": 1533,
+        "gen_per_s": 43.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 110818,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 200 that are divisible by 3 or 5 but not by 15, we can use the following steps:\n\n1.  **Count multiples of 3:** $\\lfloor \\frac{200}{3} \\rfloor = 66$.\n2.  **Count multiples of 5:** $\\lfloor \\frac{200}{5} \\rfloor = 40$.\n3.  **Count multiples of 15 (LCM of 3 and ",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 562.7,
+        "gen_tokens": 4731,
+        "gen_per_s": 42.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 55950,
+      "tool_calls": null,
+      "reply_preview": "1. **Determine Cho's pet**: The problem states that Cho owns neither the cat nor the parrot. Since there are only three pets (cat, dog, parrot), Cho must own the **dog**.\n2. **Determine the Parrot owner**: We know Ana does not own the dog (which is consistent with Cho owning it). The remaining pets ",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 679.6,
+        "gen_tokens": 2357,
+        "gen_per_s": 43.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 28975,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age ($30$).\n\n1.  Identify the past time: \"When Alice was as old as Bob is now.\"\n    *   Alice's age at that time = $30$.\n    *   The number of years ago this occurred is $A - 30$.\n\n2.  Determine Bob's age at that time:\n    *   Since $A - 30$ ye",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 491.3,
+        "gen_tokens": 1196,
+        "gen_per_s": 43.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 15679,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples left.\nGive 1 apple to a friend: $3 - 1 = 2$ apples left.\nBuying oranges and eggs does not affect the apple count.\nThe pear returned by the friend does not affect the apple count.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 792.7,
+        "gen_tokens": 679,
+        "gen_per_s": 43.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 34789,
+      "tool_calls": null,
+      "reply_preview": "At 3:15, the positions of the hands relative to the 12 o'clock position are calculated as follows:\n\n1.  **Minute Hand:** At 15 minutes, the minute hand is at the number 3. The angle from 12 o'clock is $15 \\times 6^\\circ = 90^\\circ$.\n2.  **Hour Hand:** At 3:00, the hour hand is at $3 \\times 30^\\circ ",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 526.3,
+        "gen_tokens": 1503,
+        "gen_per_s": 43.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 21586,
+      "tool_calls": null,
+      "reply_preview": "There are $6 \\times 6 = 36$ total possible outcomes when rolling two six-sided dice.\n\nThe pairs that sum to 8 are:\n1.  (2, 6)\n2.  (3, 5)\n3.  (4, 4)\n4.  (5, 3)\n5.  (6, 2)\n\nThere are 5 favorable outcomes.\n\nThe probability is $\\frac{5}{36}$. Since 5 and 36 share no common factors other than 1, the frac",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 537.5,
+        "gen_tokens": 935,
+        "gen_per_s": 43.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 94875,
+      "tool_calls": null,
+      "reply_preview": "To find the total number of times the digit 7 is written from 1 to 300, we can count the occurrences in each place value (units, tens, and hundreds) separately.\n\n**1. Units Place:**\nThe digit 7 appears in the units place for every 10th number (e.g., 7, 17, 27...).\n*   In the range 1\u201399: There are 10",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 448.1,
+        "gen_tokens": 3961,
+        "gen_per_s": 42.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 98135,
+      "tool_calls": null,
+      "reply_preview": "2026 is not a leap year (divisible by 4), so February has 28 days.\nTo find the day of the week for 14 December 2026, we calculate the number of days between 1 January and 14 December.\n\n1.  **Calculate total days in months from January to November:**\n    *   Jan: 31, Feb: 28, Mar: 31, Apr: 30, May: 3",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 543.0,
+        "gen_tokens": 4181,
+        "gen_per_s": 42.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 25427,
+      "tool_calls": null,
+      "reply_preview": "To find the number of distinct arrangements of the letters in the word **LEVEL**, we use the formula for permutations with repetition:\n\n$$P = \\frac{n!}{n_1! \\cdot n_2! \\cdot ... \\cdot n_k!}$$\n\n**Step 1:** Count the total number of letters ($n$) and the frequency of each letter.\n*   Total letters ($n",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 399.1,
+        "gen_tokens": 1045,
+        "gen_per_s": 43.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 169260,
+      "tool_calls": null,
+      "reply_preview": "Let the integer be $x$. We can express the given conditions as a system of congruences:\n1.  $x \\equiv 2 \\pmod{3}$\n2.  $x \\equiv 3 \\pmod{5}$\n3.  $x \\equiv 2 \\pmod{7}$\n\nFirst, observe that conditions (1) and (3) have the same remainder ($2$). This implies that $x - 2$ is divisible by both $3$ and $7$.",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 670.6,
+        "gen_tokens": 7085,
+        "gen_per_s": 41.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 32498,
+      "tool_calls": null,
+      "reply_preview": "Total work capacity is calculated as:\n5 workers \u00d7 12 days = 60 worker-days.\n\nWork completed in the first 4 days is:\n5 workers \u00d7 4 days = 20 worker-days.\n\nRemaining work to be done is:\n60 - 20 = 40 worker-days.\n\nWith 3 workers leaving, there are now 2 workers remaining. The time needed for them to fi",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 595.4,
+        "gen_tokens": 1342,
+        "gen_per_s": 43.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 51790,
+      "tool_calls": null,
+      "reply_preview": "There are 52 cards in a standard deck, with 13 hearts.\n\n1.  **Probability of the first card being a heart:**\n    $$ \\frac{13}{52} = \\frac{1}{4} $$\n\n2.  **Probability of the second card being a heart (without replacement):**\n    After drawing one heart, there are 51 cards remaining in the deck and 12",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 509.2,
+        "gen_tokens": 2161,
+        "gen_per_s": 43.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 35593,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n1.  **Assume A is a Knight:**\n    *   A tells the truth, so \"B is a knave\" is true. Thus, B is a Knave.\n    *   B lies, so \"A and I are the same type\" is false.\n    *   Since A is a Knight and B is a Knave, they are indeed different types. The statement is false, which is consistent wi",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 620.7,
+        "gen_tokens": 1473,
+        "gen_per_s": 43.3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.5,
+    "memory_mb": 3219,
+    "gpu_memory_mb": 3219,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 43.4
+    },
+    "passes": 19,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 19,
+    "score": "19/19",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "7/7"
+    }
+  }
+}

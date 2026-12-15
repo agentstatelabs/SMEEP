@@ -1,0 +1,239 @@
+{
+  "schema_version": "2",
+  "result_id": "9086036a-7355-405b-b0fc-2968ade6eb33",
+  "submitted_at": "2026-12-15T07:00:47Z",
+  "plan": {
+    "id": "structured-output",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "llama3.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.0B",
+    "format": "gguf",
+    "digest": "46e0c10c039e"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "so1-person",
+      "duration_ms": 2950,
+      "tool_calls": null,
+      "reply_preview": "Here is the JSON object:\n```\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Porto\"\n}\n```\nI extracted the relevant information from the sentence, assuming \"Maria Lopez\" is the name, 34 is the age, and \"Porto\" is the city. Let me know if you'd like me to clarify anything!",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 272.3,
+        "gen_tokens": 81,
+        "gen_per_s": 28.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so1-dates",
+      "duration_ms": 841,
+      "tool_calls": null,
+      "reply_preview": "2025-03-03\n2024-11-09\n2026-01-17",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 443.6,
+        "gen_tokens": 21,
+        "gen_per_s": 29.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-json-only",
+      "duration_ms": 1276,
+      "tool_calls": null,
+      "reply_preview": "```\n{\n  \"invoice\": \"INV-20931\",\n  \"currency\": \"EUR\",\n  \"amount\": 1284.50\n}\n```",
+      "metrics": {
+        "prompt_tokens": 88,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 639.0,
+        "gen_tokens": 33,
+        "gen_per_s": 29.1
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "so2-labels",
+      "duration_ms": 1487,
+      "tool_calls": null,
+      "reply_preview": "Here is the classification of each support ticket as a JSON array:\n\n```\n[\n  \"billing\",\n  \"feature\",\n  \"account\",\n  \"bug\",\n  \"billing\"\n]\n```",
+      "metrics": {
+        "prompt_tokens": 99,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 695.6,
+        "gen_tokens": 39,
+        "gen_per_s": 29.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-csv",
+      "duration_ms": 1162,
+      "tool_calls": null,
+      "reply_preview": "name,role,start_year\nDana,SRE,2021\nEli,data engineer,2023\nFatima,manager,2019",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 552.3,
+        "gen_tokens": 30,
+        "gen_per_s": 29.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-format",
+      "duration_ms": 2620,
+      "tool_calls": null,
+      "reply_preview": "{\"order_id\": \"A-7731\", \"items\": [{\"sku\": \"PC-NODE-8\", \"qty\": 4}, {\"sku\": \"RACK-12U\", \"qty\": 2}, {\"sku\": \"PSU-65W\", \"qty\": 1}], \"total\": 2316.0}",
+      "metrics": {
+        "prompt_tokens": 91,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 634.1,
+        "gen_tokens": 71,
+        "gen_per_s": 28.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-free",
+      "duration_ms": 7957,
+      "tool_calls": null,
+      "reply_preview": "Here is the order extracted as JSON:\n\n```\n{\n  \"order_id\": \"A-7731\",\n  \"items\": [\n    {\"sku\": \"PC-NODE-8\", \"qty\": 4},\n    {\"sku\": \"RACK-12U\", \"qty\": 2},\n    {\"sku\": \"PSU-65W\", \"qty\": 1}\n  ],\n  \"total\": 2316.00\n}\n```\n\nNote: I assumed the total was a number, but it was specified as a string with a doll",
+      "metrics": {
+        "prompt_tokens": 91,
+        "prompt_cached_tokens": 16,
+        "prompt_per_s": 655.6,
+        "gen_tokens": 221,
+        "gen_per_s": 28.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-nulls",
+      "duration_ms": 1408,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"name\": \"Rosa Delgado\",\n  \"email\": \"rosa.delgado@example.org\",\n  \"phone\": null,\n  \"company\": null\n}",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 7,
+        "prompt_per_s": 333.2,
+        "gen_tokens": 37,
+        "gen_per_s": 29.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-people",
+      "duration_ms": 4481,
+      "tool_calls": null,
+      "reply_preview": "Here is the list of people as a JSON array of objects:\n\n```\n[\n  {\n    \"name\": \"Kenji\",\n    \"team\": \"storage\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Lena\",\n    \"team\": \"networking\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Marco\",\n    \"team\": \"storage\",\n    \"on_call\": false\n  },\n  {\n    \"name\": ",
+      "metrics": {
+        "prompt_tokens": 76,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 560.5,
+        "gen_tokens": 124,
+        "gen_per_s": 28.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-units",
+      "duration_ms": 13599,
+      "tool_calls": null,
+      "reply_preview": "Here is the JSON array with the requested information:\n\n```json\n[\n  {\n    \"board\": \"Pi 5\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 128\n  },\n  {\n    \"board\": \"Orin Nano\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 500\n  },\n  {\n    \"board\": \"Rock 5B\",\n    \"ram_gb\": 16,\n    \"storage_gb\": 2000\n  },\n  {\n    \"board\": ",
+      "metrics": {
+        "prompt_tokens": 118,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 776.2,
+        "gen_tokens": 380,
+        "gen_per_s": 28.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-escaping",
+      "duration_ms": 1301,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"note\": \"Run \\\"smeep run\\\" from C:\\\\smeep\\\\bin, then type \\\"y\\\".\"\n}\n```",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 358.6,
+        "gen_tokens": 34,
+        "gen_per_s": 29.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-totals",
+      "duration_ms": 4209,
+      "tool_calls": null,
+      "reply_preview": "{\"lines\": [\n  {\"sku\": \"FAN-40\", \"qty\": 3, \"unit_price\": 12.50, \"line_total\": 37.5},\n  {\"sku\": \"CABLE-C\", \"qty\": 2, \"unit_price\": 7.25, \"line_total\": 14.5},\n  {\"sku\": \"STANDOFF-M3\", \"qty\": 5, \"unit_price\": 3.10, \"line_total\": 15.5}\n],\n\"total\": 67.5}",
+      "metrics": {
+        "prompt_tokens": 75,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 542.7,
+        "gen_tokens": 116,
+        "gen_per_s": 28.5
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.5,
+    "memory_mb": 5676,
+    "gpu_memory_mb": 5676,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 28.8
+    },
+    "passes": 11,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 12,
+    "score": "11/12",
+    "by_tier": {
+      "1": "2/2",
+      "2": "2/3",
+      "3": "2/2",
+      "4": "2/2",
+      "5": "3/3"
+    }
+  }
+}

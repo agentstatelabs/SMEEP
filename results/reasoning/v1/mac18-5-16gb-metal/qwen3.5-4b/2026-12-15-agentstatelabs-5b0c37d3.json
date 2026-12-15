@@ -1,0 +1,325 @@
+{
+  "schema_version": "2",
+  "result_id": "5b0c37d3-54ce-4abc-9530-a2225881846f",
+  "submitted_at": "2026-12-15T09:05:16Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "nvfp4",
+    "parameter_count": "4.5B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "7f3251fa6878"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 30038,
+      "tool_calls": null,
+      "reply_preview": "Start time: 09:40 (9 hours, 40 minutes)\nEnd time: 13:15 (13 hours, 15 minutes)\n\nConvert both times to minutes from midnight:\nStart: $(9 \\times 60) + 40 = 580$ minutes\nEnd: $(13 \\times 60) + 15 = 795$ minutes\n\nCalculate the difference:\n$795 - 580 = 215$ minutes\n\nANSWER: 215",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 743.2,
+        "gen_tokens": 1159,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 14686,
+      "tool_calls": null,
+      "reply_preview": "Total eggs bought: $3 \\times 12 = 36$\nEggs broken: 7\nUnbroken eggs left: $36 - 7 = 29$\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 758.4,
+        "gen_tokens": 536,
+        "gen_per_s": 38.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 27922,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the price after the discount:\n$80 \\times (1 - 0.25) = $80 \\times 0.75 = $60$\n\nNext, calculate the sales tax on the discounted price:\n$60 \\times 0.08 = $4.80$\n\nFinally, add the tax to the discounted price:\n$60 + $4.80 = $64.80\n\nANSWER: $64.80",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 1033.6,
+        "gen_tokens": 1078,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 30644,
+      "tool_calls": null,
+      "reply_preview": "To find when they next leave together, we need to calculate the Least Common Multiple (LCM) of their departure intervals, 12 and 18.\n\n1.  **Find the LCM of 12 and 18:**\n    *   Multiples of 12: 12, 24, 36, 48...\n    *   Multiples of 18: 18, 36, 54...\n    *   The first common multiple is 36.\n\n2.  **A",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 769.5,
+        "gen_tokens": 1182,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 78905,
+      "tool_calls": null,
+      "reply_preview": "A common year (not a leap year) has 365 days.\nThere are 7 days in a week. Dividing the total days by 7 gives:\n$$365 \\div 7 = 52 \\text{ weeks with a remainder of } 1 \\text{ day}.$$\nThis means every day of the week occurs at least 52 times. The remaining 1 day corresponds to the starting weekday of th",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 732.6,
+        "gen_tokens": 3017,
+        "gen_per_s": 38.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 68169,
+      "tool_calls": null,
+      "reply_preview": "Let the capacity of the tank be 1 unit.\n\n1.  **Determine individual rates:**\n    *   Pipe A fills $\\frac{1}{6}$ of the tank per hour.\n    *   Pipe B fills $\\frac{1}{3}$ of the tank per hour.\n    *   Pipe C empties $\\frac{1}{4}$ of the tank per hour (negative rate).\n\n2.  **Calculate the net rate:**\n ",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 810.7,
+        "gen_tokens": 2611,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 109473,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 200 inclusive that are divisible by 3 or 5 but not by 15, we can use set theory and the Principle of Inclusion-Exclusion.\n\nLet $S$ be the set of integers $\\{1, 2, \\dots, 200\\}$.\nWe define three sets based on divisibility:\n1.  $A_3$: The set of numbers in $S$ ",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 763.5,
+        "gen_tokens": 4131,
+        "gen_per_s": 38.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 34428,
+      "tool_calls": null,
+      "reply_preview": "1. **Determine Cho's pet:** The problem states that \"Cho owns neither the cat nor the parrot.\" Since there are only three pets (cat, dog, parrot), Cho must own the **dog**.\n2. **Determine Ben's pet:** The remaining pets are the cat and the parrot, and the remaining owners are Ana and Ben. The proble",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 797.3,
+        "gen_tokens": 1292,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 45255,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B = 30$ be Bob's current age.\n\n1.  **Determine the time reference:** The phrase \"when Alice was as old as Bob is now\" refers to a point in the past when Alice's age was $30$. Since Alice is currently $A$, this event occurred $A - 30$ years ago.\n2.  **Calculate Bob",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 769.1,
+        "gen_tokens": 1711,
+        "gen_per_s": 38.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 21605,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples remaining.\nGive 1 apple to a friend: $3 - 1 = 2$ apples remaining.\nBuying oranges and eggs does not change the apple count.\nReceiving a pear from the friend does not change the apple count.\n\nFinal apple count: 2\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 878.6,
+        "gen_tokens": 833,
+        "gen_per_s": 38.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 40758,
+      "tool_calls": null,
+      "reply_preview": "To find the angle between the hour and minute hands at 3:15, we calculate the position of each hand relative to the 12 o'clock mark (where $0^\\circ$ is located).\n\n1.  **Minute Hand Position:**\n    The minute hand moves $6^\\circ$ per minute ($360^\\circ / 60$).\n    At 15 minutes, the position is:\n    ",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 808.8,
+        "gen_tokens": 1571,
+        "gen_per_s": 38.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 32750,
+      "tool_calls": null,
+      "reply_preview": "When rolling two fair six-sided dice, there are $6 \\times 6 = 36$ total possible outcomes.\n\nTo find the number of outcomes where the sum is 8, we list the pairs $(d_1, d_2)$ such that $d_1 + d_2 = 8$:\n- $(2, 6)$\n- $(3, 5)$\n- $(4, 4)$\n- $(5, 3)$\n- $(6, 2)$\n\nThere are 5 favorable outcomes. The probabi",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 819.3,
+        "gen_tokens": 1263,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 300004,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 175716,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14 December 2026, we calculate the number of days elapsed from 1 January 2026.\n\n1.  **Determine days in each month:** 2026 is not a leap year (not divisible by 4), so February has 28 days.\n    *   Jan: 31, Feb: 28, Mar: 31, Apr: 30, May: 31, Jun: 30, Jul: 31, Aug: 31,",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 747.6,
+        "gen_tokens": 6584,
+        "gen_per_s": 37.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 26867,
+      "tool_calls": null,
+      "reply_preview": "The word **LEVEL** has 5 letters in total.\nThe frequency of each letter is:\n- L: 2 times\n- E: 2 times\n- V: 1 time\n\nTo find the number of distinct arrangements, we use the formula for permutations with repetition:\n$$ \\frac{n!}{n_1! \\cdot n_2! \\cdot n_3!} $$\n\nWhere $n$ is the total number of letters, ",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 587.2,
+        "gen_tokens": 984,
+        "gen_per_s": 38.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 105241,
+      "tool_calls": null,
+      "reply_preview": "Let the integer be $x$. We are given the following system of congruences:\n1. $x \\equiv 2 \\pmod{3}$\n2. $x \\equiv 3 \\pmod{5}$\n3. $x \\equiv 2 \\pmod{7}$\n\nFirst, observe that conditions (1) and (3) both require a remainder of 2. This implies that $x - 2$ is divisible by both 3 and 7. Since 3 and 7 are co",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 753.3,
+        "gen_tokens": 4000,
+        "gen_per_s": 38.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 56003,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the total amount of work required to finish the job in terms of worker-days:\n$$5 \\text{ workers} \\times 12 \\text{ days} = 60 \\text{ worker-days}$$\n\nNext, determine how much work was completed in the first 4 days:\n$$5 \\text{ workers} \\times 4 \\text{ days} = 20 \\text{ worker-days}$$\n\n",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 695.3,
+        "gen_tokens": 2118,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 51664,
+      "tool_calls": null,
+      "reply_preview": "There are 52 cards in a standard deck, with 13 hearts.\n\n1.  **First Draw:** The probability of drawing a heart is $\\frac{13}{52}$. This simplifies to $\\frac{1}{4}$.\n2.  **Second Draw:** Since the first card was not replaced, there are now 51 cards remaining in the deck, and 12 hearts remain. The pro",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 786.0,
+        "gen_tokens": 1944,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 47345,
+      "tool_calls": null,
+      "reply_preview": "Let's test the possibilities for A:\n\n1.  **Assume A is a Knight:**\n    *   Since knights tell the truth, A's statement \"B is a knave\" must be true. Therefore, B is a Knave.\n    *   Now look at B's statement: \"A and I are the same type.\" Since A is a Knight and B is a Knave, they are different types.",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 784.2,
+        "gen_tokens": 1821,
+        "gen_per_s": 38.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.8,
+    "memory_mb": 3877,
+    "gpu_memory_mb": 3877,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 38.6
+    },
+    "passes": 18,
+    "fails": 0,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 19,
+    "score": "18/19",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "6/7"
+    }
+  }
+}

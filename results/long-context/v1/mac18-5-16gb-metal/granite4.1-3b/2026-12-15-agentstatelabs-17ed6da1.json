@@ -1,0 +1,178 @@
+{
+  "schema_version": "2",
+  "result_id": "17ed6da1-9e3f-40f0-a596-c8a8b7a242e1",
+  "submitted_at": "2026-12-15T15:17:46Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 1426,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2077,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 1505.7,
+        "gen_tokens": 3,
+        "gen_per_s": 81.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 4880,
+      "tool_calls": null,
+      "reply_preview": "Facilities: the PIN for the lab door badge reader is 2958.",
+      "metrics": {
+        "prompt_tokens": 5909,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1303.9,
+        "gen_tokens": 17,
+        "gen_per_s": 51.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 4510,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 5849,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1320.0,
+        "gen_tokens": 3,
+        "gen_per_s": 72.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 10574,
+      "tool_calls": null,
+      "reply_preview": "Facilities: the monthly generator test is run by Imani Okafor.",
+      "metrics": {
+        "prompt_tokens": 10960,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1078.6,
+        "gen_tokens": 17,
+        "gen_per_s": 46.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 4718,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 11",
+      "metrics": {
+        "prompt_tokens": 5993,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1315.3,
+        "gen_tokens": 6,
+        "gen_per_s": 58.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 4874,
+      "tool_calls": null,
+      "reply_preview": "\"Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 5935,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1316.3,
+        "gen_tokens": 17,
+        "gen_per_s": 52.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 4956,
+      "tool_calls": null,
+      "reply_preview": "node-3 was rebooted once. \n\nANSWER: 1",
+      "metrics": {
+        "prompt_tokens": 6021,
+        "prompt_cached_tokens": 30,
+        "prompt_per_s": 1300.5,
+        "gen_tokens": 15,
+        "gen_per_s": 52.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 10418,
+      "tool_calls": null,
+      "reply_preview": "ANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 11068,
+        "prompt_cached_tokens": 28,
+        "prompt_per_s": 1079.4,
+        "gen_tokens": 6,
+        "gen_per_s": 51.9
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.1,
+    "memory_mb": 3447,
+    "gpu_memory_mb": 3447,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "prompt_per_s": 1309.6
+    },
+    "passes": 6,
+    "fails": 2,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "6/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "2/3",
+      "4": "1/2"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "2",
+  "result_id": "e215b81c-ece8-48e1-9021-46cd13c57b8f",
+  "submitted_at": "2026-12-15T15:50:35Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:9b",
+    "quantization": "nvfp4",
+    "parameter_count": "9.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "d63f830f28d5"
+  },
+  "smeep_version": "git:148d9330",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 13511,
+      "tool_calls": null,
+      "reply_preview": "4417",
+      "metrics": {
+        "prompt_tokens": 2726,
+        "prompt_per_s": 1052.0,
+        "gen_tokens": 364,
+        "gen_per_s": 45.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 59148,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 1009.1,
+        "gen_tokens": 2331,
+        "gen_per_s": 45.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 120492,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7681,
+        "prompt_per_s": 1000.3,
+        "gen_tokens": 5858,
+        "gen_per_s": 51.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 26644,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 949.6,
+        "gen_tokens": 297,
+        "gen_per_s": 42.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 34405,
+      "tool_calls": null,
+      "reply_preview": "Based on the journal entries:\n1.  On `2026-01-24`, `node-7` was moved from rack A to **rack C** (`node-7: moved from rack A to rack C during the cable cleanup.`).\n2.  On `2026-03-08`, the power configuration for that rack is recorded (`Power: rack C is fed by PDU-2 on breaker circuit 14.`).\n\nANSWER:",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 978.7,
+        "gen_tokens": 904,
+        "gen_per_s": 40.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 85168,
+      "tool_calls": null,
+      "reply_preview": "\"Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 7789,
+        "prompt_per_s": 961.8,
+        "gen_tokens": 3164,
+        "gen_per_s": 43.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 29121,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal provided, here are the instances where `node-3` was rebooted:\n\n1.  `2026-01-08 09:59  node-3: rebooted after a kernel panic.`\n2.  `2026-03-16 09:09  node-3: rebooted for the firmware update.`\n\nThere are no other entries indicating a reboot for node-3.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 7925,
+        "prompt_per_s": 936.4,
+        "gen_tokens": 761,
+        "gen_per_s": 42.9
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 28260,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal, the firewall idle timeout was initially set to 30 seconds on 2026-01-15 and was later raised to 90 seconds on 2026-05-10. There are no subsequent entries modifying this setting.\n\nANSWER: 90",
+      "metrics": {
+        "prompt_tokens": 14498,
+        "prompt_per_s": 871.6,
+        "gen_tokens": 306,
+        "gen_per_s": 41.5
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.0
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 43.1,
+      "prompt_per_s": 970.2
+    },
+    "passes": 7,
+    "fails": 1,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "7/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "1/2"
+    }
+  }
+}
