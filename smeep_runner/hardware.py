@@ -48,6 +48,26 @@ def _slug(s: str) -> str:
     return re.sub(r"-+", "-", s).strip("-")
 
 
+# Words that make board names long without telling boards apart.
+_BOARD_NOISE = {"nvidia", "engineering", "reference", "developer", "kit", "devkit", "board", "platform"}
+
+# Sizes RAM is sold in. The OS reports less than that (a Jetson Orin Nano
+# 8 GB shows 7.4), and the fingerprint should name the board as sold.
+_RAM_SIZES = [1, 2, 3, 4, 6, 8, 12, 16, 18, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512]
+
+
+def _board_slug(board: str) -> str:
+    slug = re.sub(r"-rev-[0-9a-z-]*$", "", _slug(board))
+    return "-".join(w for w in slug.split("-") if w not in _BOARD_NOISE)
+
+
+def _nominal_gb(ram: float) -> int:
+    for size in _RAM_SIZES:
+        if 0.85 * size <= ram <= size:
+            return size
+    return int(round(ram))
+
+
 def _read(path: str) -> str:
     try:
         with open(path) as f:
@@ -67,6 +87,13 @@ def _detect_linux_board() -> str:
 
 
 def _detect_linux_cpu() -> str:
+    # On ARM, /proc/cpuinfo says "ARMv8 Processor rev 1"; lscpu names the core.
+    lscpu = _run(["lscpu"])
+    name = re.search(r"^Model name:\s*(.+)$", lscpu, re.M)
+    count = re.search(r"^CPU\(s\):\s*(\d+)$", lscpu, re.M)
+    if name and not name.group(1).strip().startswith("-"):
+        n = f" ({count.group(1)} cores)" if count else ""
+        return name.group(1).strip() + n
     for line in _read("/proc/cpuinfo").splitlines():
         if line.startswith("model name") or line.startswith("Model"):
             return line.split(":", 1)[1].strip()
@@ -89,7 +116,9 @@ def _detect_nvidia_gpu() -> tuple[str, str]:
     cuda = _run(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"])
     if not name:
         return "", ""
-    cuda_v = _run(["nvidia-smi", "--version"])
+    # Older drivers (Jetson's included) have no --version; the plain header
+    # still says "CUDA Version: 12.6".
+    cuda_v = _run(["nvidia-smi", "--version"]) + _run(["nvidia-smi"])
     m = re.search(r"CUDA Version\s*:\s*([\d.]+)", cuda_v)
     accel = f"cuda{m.group(1)}" if m else (f"nvidia-{cuda}" if cuda else "nvidia")
     return name.splitlines()[0].strip(), accel
@@ -183,6 +212,9 @@ def detect() -> Hardware:
         ram = _detect_linux_ram_gb()
         gpu, accel = _detect_nvidia_gpu()
         os_name = _read("/etc/os-release").split("PRETTY_NAME=")[-1].split("\n")[0].strip().strip('"')
+        l4t = re.search(r"R(\d+) \(release\), REVISION: ([\d.]+)", _read("/etc/nv_tegra_release"))
+        if l4t:
+            os_name += f" (L4T R{l4t.group(1)}.{l4t.group(2)})"
     elif system == "Darwin":
         board = _detect_darwin_board()
         cpu = _detect_darwin_cpu()
@@ -204,11 +236,11 @@ def detect() -> Hardware:
 
     parts = []
     if board:
-        parts.append(_slug(board))
+        parts.append(_board_slug(board))
     elif cpu:
         parts.append(_slug(cpu)[:32])
     if ram >= 1:
-        parts.append(f"{int(round(ram))}gb")
+        parts.append(f"{_nominal_gb(ram)}gb")
     if accel:
         parts.append(_slug(accel))
     fingerprint = "-".join(p for p in parts if p) or "unknown"

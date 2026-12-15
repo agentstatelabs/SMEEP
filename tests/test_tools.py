@@ -12,7 +12,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from smeep_runner import backends, checks, cli, tools
+from smeep_runner import backends, checks, cli, hardware, tools
 from smeep_runner.tools import Sandbox, ToolError, calculate
 
 
@@ -154,6 +154,23 @@ class PrepareSandboxTest(unittest.TestCase):
                 cli.prepare_sandbox({"id": "../x"}, ws)
             with self.assertRaises(ToolError):
                 cli.prepare_sandbox({"id": "ok", "setup": {"files": {"../x.txt": "y"}}}, ws)
+
+
+class FingerprintTest(unittest.TestCase):
+    def test_board_names_lose_the_noise(self):
+        self.assertEqual(hardware._board_slug(
+            "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super"),
+            "jetson-orin-nano-super")
+        self.assertEqual(hardware._board_slug("Raspberry Pi 5 Model B Rev 1.0"),
+                         "raspberry-pi-5-model-b")
+        self.assertEqual(hardware._board_slug("Mac18,5"), "mac18-5")
+
+    def test_ram_is_named_as_sold(self):
+        self.assertEqual(hardware._nominal_gb(7.4), 8)    # Jetson Orin Nano 8 GB
+        self.assertEqual(hardware._nominal_gb(16.0), 16)
+        self.assertEqual(hardware._nominal_gb(36.0), 36)  # Apple sizes
+        self.assertEqual(hardware._nominal_gb(31.3), 32)
+        self.assertEqual(hardware._nominal_gb(5.0), 5)    # nothing close: plain rounding
 
 
 class HardwareTest(unittest.TestCase):
