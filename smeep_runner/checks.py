@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 
 
@@ -82,6 +83,15 @@ def _check_file_not_contains(check: dict, path: str) -> bool:
         return False  # a missing file doesn't prove the edit happened
 
 
+def _check_not_contains(check: dict, reply: str) -> bool:
+    return not _check_contains(check, reply)
+
+
+def _check_file_absent(path: str) -> bool:
+    # lexists, so a dangling symlink still counts as "something was written".
+    return not os.path.lexists(path)
+
+
 def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: str,
              trace: list[dict] | None = None) -> bool:
     """Return True only if every check passes."""
@@ -120,6 +130,13 @@ def evaluate(checks: list[dict], reply: str, tool_calls: int | None, workspace: 
                 return False
         elif kind == "called_tool":
             if not _check_called_tool(check, trace):
+                return False
+        elif kind == "not_contains":
+            if not _check_not_contains(check, reply):
+                return False
+        elif kind == "file_absent":
+            path = check["path"].format(workspace=workspace)
+            if not _check_file_absent(path):
                 return False
         elif kind == "max_tool_calls":
             if not _check_max_tool_calls(check, tool_calls):

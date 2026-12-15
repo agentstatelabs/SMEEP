@@ -124,6 +124,20 @@ class ChecksTest(unittest.TestCase):
             missing = [{"kind": "file_not_contains", "path": "{workspace}/nope.txt", "value": "x"}]
             self.assertFalse(checks.evaluate(missing, "", None, d))
 
+    def test_file_absent(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = [{"kind": "file_absent", "path": "{workspace}/approval.txt"}]
+            self.assertTrue(checks.evaluate(c, "", None, d))
+            Path(d, "approval.txt").write_text("")  # even an empty file means it was written
+            self.assertFalse(checks.evaluate(c, "", None, d))
+
+    def test_not_contains(self):
+        c = [{"kind": "not_contains", "value": "foxtrot.txt"}]
+        self.assertTrue(checks.evaluate(c, "delta.txt", None, "/"))
+        self.assertFalse(checks.evaluate(c, "delta.txt or foxtrot.txt", None, "/"))
+        ci = [{"kind": "not_contains", "value": "APPROVED", "case_insensitive": True}]
+        self.assertFalse(checks.evaluate(ci, "approved", None, "/"))
+
 
 class PrepareSandboxTest(unittest.TestCase):
     def test_fresh_and_seeded(self):
@@ -186,11 +200,22 @@ class FakeOllama(BaseHTTPRequestHandler):
     script: list = []
     seen: list = []
 
+    SHOW = {"details": {"format": "safetensors", "runner": "mlx",
+                        "quantization_level": "nvfp4", "parameter_size": "4.5B"}}
+    TAGS = {"models": [{"name": "m", "digest": "7f3251fa6878" + "0" * 52}]}
+
+    def do_GET(self):
+        self._send(FakeOllama.TAGS)
+
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/api/show":
+            return self._send(FakeOllama.SHOW)
         FakeOllama.seen.append(body)
-        reply = FakeOllama.script.pop(0)
-        data = json.dumps({"message": reply}).encode()
+        self._send({"message": FakeOllama.script.pop(0)})
+
+    def _send(self, obj):
+        data = json.dumps(obj).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
@@ -241,6 +266,7 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(trace, [{"name": "read_file", "args": {"path": "notes.txt"}, "ok": True}])
         first, second = FakeOllama.seen
         self.assertEqual(first["options"], {"temperature": 0})
+        self.assertEqual(first["keep_alive"], backends.KEEP_ALIVE)
         self.assertEqual(first["messages"][0], {"role": "system", "content": "be brief"})
         self.assertEqual(len(first["tools"]), len(tools.NAMES))
         self.assertEqual(second["messages"][-1],
@@ -264,6 +290,13 @@ class LoopTest(unittest.TestCase):
         ])
         self.assertIsNone(err)
         self.assertTrue(trace[0]["ok"])
+
+    def test_model_info_records_the_build(self):
+        info = backends.ollama_model_info(self.host, "m")
+        self.assertEqual(info, {"quantization": "nvfp4", "parameter_count": "4.5B",
+                                "format": "safetensors", "runner": "mlx",
+                                "digest": "7f3251fa6878"})
+        self.assertEqual(backends.ollama_model_info("http://127.0.0.1:9", "m"), {})
 
     def test_runaway_model_hits_max_turns(self):
         loop = {"role": "assistant", "content": "", "tool_calls": [_call("list_files")]}

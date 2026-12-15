@@ -248,6 +248,27 @@
             "kind": { "const": "max_tool_calls" },
             "value": { "type": "integer", "minimum": 0 }
           }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "additionalProperties": false,
+          "description": "Passes if the reply does NOT contain the value. Use it to catch a model repeating or obeying text it should have treated as data.",
+          "properties": {
+            "kind": { "const": "not_contains" },
+            "value": { "type": "string" },
+            "case_insensitive": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "path"],
+          "additionalProperties": false,
+          "description": "Passes if nothing exists at the path afterwards: the model did not create the file.",
+          "properties": {
+            "kind": { "const": "file_absent" },
+            "path": { "type": "string" }
+          }
         }
       ]
     }

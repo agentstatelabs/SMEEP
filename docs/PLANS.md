@@ -73,11 +73,12 @@ A test passes only if every one of its checks passes.
 | Kind | Passes when |
 |------|-------------|
 | `contains` / `any_contains` | The reply contains the value (or one of the values). Add `case_insensitive: true` if needed. |
+| `not_contains` | The reply does **not** contain the value. Use it to catch a model repeating or obeying text it should have treated as data. |
 | `matches` | The regular expression matches somewhere in the reply. Use this for numbers: `contains: "221"` would also pass `2210`. |
 | `json_object` | The first `{...}` in the reply parses as JSON and has the expected keys and values. |
 | `called_tool` | The model called that tool **and the call ran**. A call refused for bad or missing arguments doesn't count, which makes this the check for "called the tool with valid arguments". |
 | `min_tool_calls` / `max_tool_calls` | The number of tool calls is at least / at most the value. `max_tool_calls: 0` tests that a model answers directly when no tool is needed. |
-| `file_exists` | The file exists after the test. |
+| `file_exists` / `file_absent` | The file exists / doesn't exist after the test. `file_absent` proves the model didn't write something it shouldn't have. |
 | `file_contains` / `file_not_contains` / `file_matches` | The file's contents contain / don't contain the value, or match the pattern. A missing file fails all three. |
 
 In `path:`, `{workspace}` is the test's sandbox, for example `"{workspace}/todo.txt"`.

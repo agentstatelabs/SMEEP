@@ -43,11 +43,60 @@ def ollama_version(host: str) -> str:
         return ""
 
 
+# Keep the model loaded for the whole run, whatever the server's default
+# (a Jetson set to OLLAMA_KEEP_ALIVE=0 would otherwise reload it for every
+# request and every test's time would include the load). The run unloads the
+# model when it finishes.
+KEEP_ALIVE = "10m"
+
+
+def ollama_model_info(host: str, model: str) -> dict:
+    """What the tag actually resolved to on this server: on Apple silicon the
+    same tag can be an MLX build, elsewhere GGUF. Empty fields are left out."""
+    root = _ollama_root(host)
+    info: dict = {}
+    try:
+        req = urllib.request.Request(
+            f"{root}/api/show", data=json.dumps({"model": model}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as r:
+            d = json.loads(r.read()).get("details") or {}
+        info = {
+            "quantization": d.get("quantization_level"),
+            "parameter_count": d.get("parameter_size"),
+            "format": d.get("format"),
+            "runner": d.get("runner") or ("ggml" if d.get("format") == "gguf" else None),
+        }
+        with urllib.request.urlopen(f"{root}/api/tags", timeout=10) as r:
+            for m in json.loads(r.read()).get("models", []):
+                if model in (m.get("name"), m.get("model")):
+                    info["digest"] = (m.get("digest") or "")[:12]
+    except Exception:
+        pass
+    return {k: v for k, v in info.items() if isinstance(v, str) and v}
+
+
+def ollama_unload(host: str, model: str) -> None:
+    root = _ollama_root(host)
+    req = urllib.request.Request(
+        f"{root}/api/generate",
+        data=json.dumps({"model": model, "keep_alive": 0}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+    except Exception:
+        pass
+
+
 def ollama_preload(host: str, model: str, timeout: int = 300) -> tuple[bool, float]:
     """Warm a model into memory. Returns (loaded, elapsed_seconds)."""
     root = _ollama_root(host)
     payload = json.dumps(
-        {"model": model, "prompt": "hi", "stream": False, "options": {"num_predict": 5}}
+        {"model": model, "prompt": "hi", "stream": False, "keep_alive": KEEP_ALIVE,
+         "options": {"num_predict": 5}}
     ).encode()
     req = urllib.request.Request(
         f"{root}/api/generate", data=payload,
@@ -66,7 +115,7 @@ def run_infer(host: str, model: str, prompt: str, timeout: int,
               options: dict | None = None):
     """Call Ollama /api/generate. Returns (reply, None, ms, err)."""
     root = _ollama_root(host)
-    body = {"model": model, "prompt": prompt, "stream": False}
+    body = {"model": model, "prompt": prompt, "stream": False, "keep_alive": KEEP_ALIVE}
     if options:
         body["options"] = options
     payload = json.dumps(body).encode()
@@ -141,7 +190,8 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return None, calls, elapsed_ms(), "TIMEOUT", trace
-        body = {"model": model, "messages": messages, "tools": offered, "stream": False}
+        body = {"model": model, "messages": messages, "tools": offered, "stream": False,
+                "keep_alive": KEEP_ALIVE}
         if options:
             body["options"] = options
         req = urllib.request.Request(

@@ -90,7 +90,20 @@
       "properties": {
         "id": { "type": "string" },
         "quantization": { "type": "string" },
-        "parameter_count": { "type": "string" }
+        "parameter_count": { "type": "string" },
+        "format": {
+          "type": "string",
+          "description": "Weights format the tag resolved to on this server, e.g. gguf or safetensors. The same Ollama tag can be MLX on Apple silicon and GGUF elsewhere."
+        },
+        "runner": {
+          "type": "string",
+          "description": "Engine that ran the model, e.g. ggml (llama.cpp) or mlx."
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$",
+          "description": "First 12 hex digits of the model's digest, to tell two downloads of one tag apart."
+        }
       }
     },
     "smeep_version": {

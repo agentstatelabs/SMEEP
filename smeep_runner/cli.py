@@ -324,6 +324,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s\n")
         return 1
     print(f"✓ {args.model} loaded in {load_s:.0f}s")
+    model_info = backends.ollama_model_info(args.host, args.model)
+    if model_info:
+        print("• model build: " + ", ".join(f"{k} {v}" for k, v in model_info.items()))
 
     print(f"• hardware fingerprint: {hw.fingerprint}")
 
@@ -338,6 +341,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         cleanup_paths(test.get("cleanup", []), args.workspace)
         runs.append(r)
         print(f"  {r['status']}  ({r['duration_ms']} ms)")
+
+    backends.ollama_unload(args.host, args.model)
 
     # The endpoint isn't recorded: it's usually a private hostname, and the
     # hardware block already says where the model ran.
@@ -362,6 +367,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         "runtime": runtime_block,
         "model": {
             "id": args.model,
+            **model_info,
             **({"quantization": args.quantization} if args.quantization else {}),
         },
         "smeep_version": smeep_version(),

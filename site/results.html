@@ -269,7 +269,7 @@
     runs.forEach(function (r) {
       var pct = Math.round(ratio(r) * 100);
       var modelCell = h('td', null, h('span', { class: 'model-id', text: r.model.id }),
-        r.model.quantization ? h('span', { class: 'sub', text: r.model.quantization }) : null,
+        build(r.model) ? h('span', { class: 'sub', text: build(r.model) }) : null,
         r.current ? null : h('span', { class: 'sub' }, h('span', { class: 'badge old', text: 'plan v' + r.plan_version + ', older' })));
       var row = h('tr', { class: 'run', tabindex: '0', 'aria-expanded': open[r.result_id] ? 'true' : 'false' },
         modelCell,
@@ -303,12 +303,21 @@
     return h('div', { class: 'table-wrap' }, h('table', { class: 'results' }, h('thead', null, head), body));
   }
 
+  // "MLX · nvfp4" or "Q4_K_M": the same tag can be a different build on
+  // different machines, so show which one ran.
+  function build(m) {
+    var engine = m.runner === 'mlx' ? 'MLX' : '';
+    return [engine, m.quantization].filter(Boolean).join(' · ');
+  }
+
   function details(r) {
     var hw = r.hardware, rt = r.runtime || {};
     function item(k, v) { return v ? h('span', null, k + ' ', h('b', { text: String(v) })) : null; }
     var meta = h('div', { class: 'detail-meta' },
       item('Runtime', [rt.name, rt.version].filter(Boolean).join(' ')),
       item('Plan', r.plan + ' v' + r.plan_version),
+      item('Model build', [r.model.format, r.model.runner, r.model.quantization, r.model.parameter_count].filter(Boolean).join(' · ')),
+      item('Digest', r.model.digest),
       item('OS', hw.os), item('Kernel', hw.kernel), item('GPU', hw.gpu), item('CPU', hw.cpu),
       item('Hardware id', hw.fingerprint), item('SMEEP', r.smeep_version),
       h('span', null, h('a', { href: REPO_FILE + encodeURI(r.path), text: 'Raw result file' })));
