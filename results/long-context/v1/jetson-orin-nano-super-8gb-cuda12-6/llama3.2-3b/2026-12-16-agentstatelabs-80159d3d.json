@@ -1,0 +1,180 @@
+{
+  "schema_version": "2",
+  "result_id": "80159d3d-6a54-412e-9a5c-28f3d6481a7a",
+  "submitted_at": "2026-12-16T00:23:10Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.2B",
+    "format": "gguf",
+    "digest": "a80c4f17acd5"
+  },
+  "smeep_version": "git:43338c5a",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 2989,
+      "tool_calls": null,
+      "reply_preview": "The spare key code for rack B is 4417.",
+      "metrics": {
+        "prompt_tokens": 2077,
+        "prompt_cached_tokens": 20,
+        "prompt_per_s": 837.1,
+        "gen_tokens": 13,
+        "gen_per_s": 26.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 8282,
+      "tool_calls": null,
+      "reply_preview": "The PIN for the lab door badge reader is 2958.",
+      "metrics": {
+        "prompt_tokens": 5909,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 779.4,
+        "gen_tokens": 14,
+        "gen_per_s": 21.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 8556,
+      "tool_calls": null,
+      "reply_preview": "There is no mention of the password for the guest Wi-Fi network in the provided operations journal.",
+      "metrics": {
+        "prompt_tokens": 5849,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 778.9,
+        "gen_tokens": 20,
+        "gen_per_s": 21.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 16547,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor runs the monthly generator test.",
+      "metrics": {
+        "prompt_tokens": 10960,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 695.7,
+        "gen_tokens": 12,
+        "gen_per_s": 18.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 20290,
+      "tool_calls": null,
+      "reply_preview": "To determine which breaker circuit powers node-7, we need to look at the journal entry for node-7. The relevant entry is:\n\n2026-01-25 16:02  node-8: link flapped once on eth0; cable reseated.\n2026-01-25 09:49  Lab: dust filters on the intake fans cleaned.\n2026-01-25 16:02  node-8: link flapped once ",
+      "metrics": {
+        "prompt_tokens": 5993,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 777.4,
+        "gen_tokens": 253,
+        "gen_per_s": 20.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 8586,
+      "tool_calls": null,
+      "reply_preview": "\"Backups: nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 5935,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 777.7,
+        "gen_tokens": 17,
+        "gen_per_s": 21.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 14578,
+      "tool_calls": null,
+      "reply_preview": "To find the number of times node-3 was rebooted, we need to count the number of entries in the journal that contain the phrase \"rebooted\".\n\nAfter reviewing the journal, we can see that node-3 was rebooted 3 times:\n\n- 2026-01-09 09:59: node-3: rebooted after a kernel panic.\n- 2026-02-03 09:29: node-3",
+      "metrics": {
+        "prompt_tokens": 6021,
+        "prompt_cached_tokens": 47,
+        "prompt_per_s": 770.3,
+        "gen_tokens": 134,
+        "gen_per_s": 20.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 20439,
+      "tool_calls": null,
+      "reply_preview": "To find the current firewall idle timeout, we need to look for the line that mentions the idle timeout. The line that mentions the idle timeout is:\n\n\"2026-01-15 09:19  Firewall: idle timeout set to 30 seconds.\"\n\nTherefore, the current firewall idle timeout is 30 seconds.\n\nANSWER: 30",
+      "metrics": {
+        "prompt_tokens": 11068,
+        "prompt_cached_tokens": 45,
+        "prompt_per_s": 693.4,
+        "gen_tokens": 70,
+        "gen_per_s": 17.2
+      },
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 8.3,
+    "memory_mb": 2989,
+    "gpu_memory_mb": 2989,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 20.5,
+      "prompt_per_s": 777.5
+    },
+    "passes": 5,
+    "fails": 3,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "5/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "1/2",
+      "3": "3/3",
+      "4": "0/2"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "2",
+  "result_id": "833e456b-be38-4d52-a6a9-484501e20b49",
+  "submitted_at": "2026-12-15T23:42:17Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": ""
+  },
+  "model": {
+    "id": "llama3.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.0B",
+    "format": "gguf",
+    "digest": "46e0c10c039e"
+  },
+  "smeep_version": "git:43338c5a",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 26333,
+      "tool_calls": null,
+      "reply_preview": "The lighthouse keeper, Emily, had been tending to the towering structure for nigh on five years. She knew every nook and cranny, every creak and groan of the old wooden beams. But on this particular evening, as she was making her rounds, she spotted something peculiar on the rocky shore below. A bot",
+      "metrics": {
+        "prompt_tokens": 31,
+        "prompt_cached_tokens": 7,
+        "prompt_per_s": 113.9,
+        "gen_tokens": 340,
+        "gen_per_s": 13.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 17265,
+      "tool_calls": null,
+      "reply_preview": "One\nTwo\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\nEleven\nTwelve\nThirteen\nFourteen\nFifteen\nSixteen\nSeventeen\nEighteen\nNineteen\nTwenty\nTwenty-One\nTwenty-Two\nTwenty-Three\nTwenty-Four\nTwenty-Five\nTwenty-Six\nTwenty-Seven\nTwenty-Eight\nTwenty-Nine\nThirty\nThirty-One\nThirty-Two\nThirty-Three\nThirty-Four\nThirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 7,
+        "prompt_per_s": 99.8,
+        "gen_tokens": 222,
+        "gen_per_s": 13.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 12233,
+      "tool_calls": null,
+      "reply_preview": "Here is a two-sentence summary of the journal:\n\nThe compute lab's operations team performed routine maintenance tasks, including refreshing container images, updating kernel versions, and cleaning dust filters on intake fans, to ensure the lab's systems were running smoothly. Additionally, the team ",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 7,
+        "prompt_per_s": 381.4,
+        "gen_tokens": 81,
+        "gen_per_s": 12.0,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 301384,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 11.9,
+    "memory_mb": 5416,
+    "gpu_memory_mb": 4944,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 13.1,
+      "prompt_per_s": 381.4
+    },
+    "passes": 3,
+    "fails": 0,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 4,
+    "score": "3/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "0/1"
+    }
+  }
+}
