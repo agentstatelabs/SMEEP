@@ -1,0 +1,429 @@
+{
+  "schema_version": "2",
+  "result_id": "9d1c8c60-5602-48e6-bd12-b0a0028455f6",
+  "submitted_at": "2026-12-16T08:27:05Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.2B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "d8b0f5e9760c"
+  },
+  "smeep_version": "git:f3bc6eff",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 78143,
+      "tool_calls": null,
+      "reply_preview": "To calculate the trip duration in minutes:\n\n1.  **Calculate the time difference:**\n    *   From 09:40 to 13:40 is exactly 4 hours ($13 - 9 = 4$).\n    *   $4 \\text{ hours} \\times 60 \\text{ minutes/hour} = 240 \\text{ minutes}$.\n\n2.  **Adjust for the actual arrival time:**\n    *   The train arrives at ",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 207.9,
+        "gen_tokens": 1474,
+        "gen_per_s": 18.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 28644,
+      "tool_calls": null,
+      "reply_preview": "Sam bought 3 boxes of 12 eggs, which equals $3 \\times 12 = 36$ eggs total. After subtracting the 7 broken eggs ($36 - 7$), there are 29 unbroken eggs left.\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 251.0,
+        "gen_tokens": 539,
+        "gen_per_s": 19.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 39415,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the price after the discount:\n$80 \\times (1 - 0.25) = \\$80 \\times 0.75 = \\$60$\n\nNext, calculate the sales tax on the discounted price:\n$\\$60 \\times 0.08 = \\$4.80$\n\nFinally, add the tax to the discounted price:\n$\\$60 + \\$4.80 = \\$64.80$\n\nANSWER: 64.80",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 294.5,
+        "gen_tokens": 746,
+        "gen_per_s": 19.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 50215,
+      "tool_calls": null,
+      "reply_preview": "To find the next time they leave together, we need to find the Least Common Multiple (LCM) of their intervals.\n\n1.  Bus A leaves every 12 minutes.\n2.  Bus B leaves every 18 minutes.\n3.  Find the LCM of 12 and 18:\n    *   Multiples of 12: 12, 24, **36**, ...\n    *   Multiples of 18: 18, **36**, ...\n ",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 298.4,
+        "gen_tokens": 948,
+        "gen_per_s": 19.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 127835,
+      "tool_calls": null,
+      "reply_preview": "A non-leap year has 365 days.\nDividing the number of days by 7 gives:\n$365 \\div 7 = 52$ weeks with a remainder of $1$ day.\n\nThis means that every weekday occurs at least 52 times in the year. The remaining 1 day corresponds to the starting weekday of the year. Since the year starts on a Friday, ther",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 252.0,
+        "gen_tokens": 2395,
+        "gen_per_s": 18.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 57501,
+      "tool_calls": null,
+      "reply_preview": "Rate of Pipe A = $1/6$ tank per hour\nRate of Pipe B = $1/3$ tank per hour\nRate of Drain C = $-1/4$ tank per hour\n\nNet Rate = $\\frac{1}{6} + \\frac{1}{3} - \\frac{1}{4}$\nNet Rate = $\\frac{2}{12} + \\frac{4}{12} - \\frac{3}{12} = \\frac{3}{12} = \\frac{1}{4}$ tank per hour\n\nTime to fill the tank = $1 \\div \\",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 332.5,
+        "gen_tokens": 1087,
+        "gen_per_s": 19.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 288357,
+      "tool_calls": null,
+      "reply_preview": "Let $N = 200$. We are looking for the number of integers in the range $[1, 200]$ that satisfy the condition: divisible by 3 or divisible by 5, but not divisible by 15.\n\nLet $A_3$ be the set of integers in this range divisible by 3.\nLet $A_5$ be the set of integers in this range divisible by 5.\nLet $",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 270.9,
+        "gen_tokens": 5317,
+        "gen_per_s": 18.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 74020,
+      "tool_calls": null,
+      "reply_preview": "1.  **Determine Cho's pet:** Cho owns neither the cat nor the parrot, so Cho must own the dog.\n2.  **Determine Ana's pet:** Ana does not own the dog (which is already owned by Cho). The remaining pets are the cat and the parrot.\n3.  **Analyze the Parrot constraint:** The parrot's owner lives next to",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 340.2,
+        "gen_tokens": 1402,
+        "gen_per_s": 19.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 108876,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age ($30$).\n\n1.  **Identify the past time:** The condition refers to a time when Alice was as old as Bob is now ($30$). Since this uses \"was\", it implies the past, so Alice must currently be older than $30$.\n2.  **Calculate the time difference:",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 273.1,
+        "gen_tokens": 2041,
+        "gen_per_s": 18.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 44129,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples remaining.\nGive 1 apple to a friend: $3 - 1 = 2$ apples remaining.\nBuying oranges and eggs, or receiving pears back, does not affect the number of apples.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 332.0,
+        "gen_tokens": 830,
+        "gen_per_s": 19.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 150990,
+      "tool_calls": null,
+      "reply_preview": "To find the angle between the hands at 3:15, we calculate the position of each hand relative to the 12 o'clock position (0\u00b0):\n\n1.  **Minute Hand:** At 15 minutes, the minute hand points directly at the number 3. Since there are 60 minute marks in a circle ($360^\\circ$), each mark is $6^\\circ$.\n    $",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 249.6,
+        "gen_tokens": 2817,
+        "gen_per_s": 18.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 300098,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 300099,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 300100,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 85059,
+      "tool_calls": null,
+      "reply_preview": "The word **LEVEL** has a total of 5 letters.\nThe frequency of each letter is:\n*   L: 2\n*   E: 2\n*   V: 1\n\nTo find the number of distinct arrangements, we use the formula for permutations with repetition:\n$$ \\frac{n!}{n_1! \\times n_2! \\times n_3!} $$\n\nSubstituting the values:\n$$ \\frac{5!}{2! \\times 2",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 90.7,
+        "gen_tokens": 1066,
+        "gen_per_s": 18.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 237369,
+      "tool_calls": null,
+      "reply_preview": "Let the integer be $x$. We are given the following conditions:\n1.  $x \\equiv 2 \\pmod{3}$\n2.  $x \\equiv 3 \\pmod{5}$\n3.  $x \\equiv 2 \\pmod{7}$\n\nFirst, observe that conditions (1) and (3) have the same remainder. This implies that $x - 2$ is divisible by both 3 and 7. Since 3 and 7 are coprime, their l",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 319.1,
+        "gen_tokens": 4396,
+        "gen_per_s": 18.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 82817,
+      "tool_calls": null,
+      "reply_preview": "Total work capacity is calculated as:\n5 workers $\\times$ 12 days = 60 worker-days.\n\nWork completed in the first 4 days by all 5 workers is:\n5 workers $\\times$ 4 days = 20 worker-days.\n\nRemaining work to be done is:\n60 - 20 = 40 worker-days.\n\nWith 3 workers leaving, there are now 2 workers remaining.",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 308.1,
+        "gen_tokens": 1558,
+        "gen_per_s": 18.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 104534,
+      "tool_calls": null,
+      "reply_preview": "There are 52 cards in a standard deck, with 13 hearts.\n\n1.  **Probability of the first card being a heart:**\n    $$ \\frac{13}{52} = \\frac{1}{4} $$\n\n2.  **Probability of the second card being a heart (given the first was a heart):**\n    Since one heart has been removed, there are now 51 cards remaini",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 276.3,
+        "gen_tokens": 1967,
+        "gen_per_s": 18.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 97543,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n1.  **Assume A is a Knight:**\n    *   Knights tell the truth. So, A's statement (\"B is a knave\") is true.\n    *   This means B is a Knave.\n    *   Knaves lie. So, B's statement (\"A and I are the same type\") must be false.\n    *   Since A is a Knight and B is a Knave, they are indeed di",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 315.0,
+        "gen_tokens": 1825,
+        "gen_per_s": 18.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 72571,
+      "tool_calls": null,
+      "reply_preview": "To find the average speed, we use the formula: Average Speed = Total Distance / Total Time.\n\n1.  **Total Distance:** The cyclist travels 18 km up and 18 km down.\n    $$18 + 18 = 36 \\text{ km}$$\n\n2.  **Total Time:**\n    *   Time up the hill: $18 \\text{ km} / 12 \\text{ km/h} = 1.5 \\text{ hours}$\n    *",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 305.5,
+        "gen_tokens": 1368,
+        "gen_per_s": 18.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 106438,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n1.  **Initial State:** The barrel contains 40 litres of pure juice.\n2.  **First Replacement:** You remove 8 litres (which is $\\frac{8}{40} = \\frac{1}{5}$ of the total volume).\n    *   Juice remaining: $40 - (40 \\times \\frac{1}{5}) = 32$ litres.\n    *   The barrel now contains 32 litres",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_per_s": 330.7,
+        "gen_tokens": 1997,
+        "gen_per_s": 18.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 269378,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of three fair six-sided dice is exactly 10, we first determine the total number of possible outcomes and then the number of favorable outcomes.\n\n**1. Total Number of Outcomes:**\nSince there are 3 dice and each has 6 faces, the total number of outcomes is:\n$$6 \\ti",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 264.1,
+        "gen_tokens": 4973,
+        "gen_per_s": 18.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 300079,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 300100,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 248962,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 1000 that are not divisible by 2, 3, or 5, we can use the Principle of Inclusion-Exclusion (PIE).\n\nLet $N = 1000$. We want to find the count of numbers in $\\{1, \\dots, N\\}$ that are not multiples of 2, 3, or 5.\nFirst, we calculate the number of integers divis",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 177.6,
+        "gen_tokens": 4589,
+        "gen_per_s": 18.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 303159,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 304161,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 300098,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 300100,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 262409,
+      "tool_calls": null,
+      "reply_preview": "Let the positions in the race be ranked from 1 (first/best) to 5 (last/worst). We can translate the given conditions into inequalities regarding position numbers:\n\n1.  **Ada finished ahead of Bo**: $Pos(A) < Pos(B)$\n2.  **Ada finished behind Cy**: $Pos(C) < Pos(A)$\n3.  **Di finished ahead of Ada**: ",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_per_s": 330.1,
+        "gen_tokens": 4823,
+        "gen_per_s": 18.4
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 5.8,
+    "memory_mb": 3095,
+    "gpu_memory_mb": 3095,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 18.9
+    },
+    "passes": 21,
+    "fails": 0,
+    "errors": 9,
+    "skips": 0,
+    "eligible": 30,
+    "score": "21/30",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "3/4",
+      "5": "5/7",
+      "6": "4/6",
+      "7": "1/5"
+    }
+  }
+}

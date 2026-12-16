@@ -1,0 +1,456 @@
+{
+  "schema_version": "2",
+  "result_id": "49366aa2-8105-46ab-9820-7749c048a98d",
+  "submitted_at": "2026-12-16T14:06:28Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "nvfp4",
+    "parameter_count": "4.5B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "7f3251fa6878"
+  },
+  "smeep_version": "git:f3bc6eff",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 30212,
+      "tool_calls": null,
+      "reply_preview": "Start time: 09:40 (9 hours, 40 minutes)\nEnd time: 13:15 (13 hours, 15 minutes)\n\nConvert both times to minutes from midnight:\nStart: $(9 \\times 60) + 40 = 580$ minutes\nEnd: $(13 \\times 60) + 15 = 795$ minutes\n\nCalculate the difference:\n$795 - 580 = 215$ minutes\n\nANSWER: 215",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 768.4,
+        "gen_tokens": 1159,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 14007,
+      "tool_calls": null,
+      "reply_preview": "Total eggs bought: $3 \\times 12 = 36$\nEggs broken: 7\nUnbroken eggs left: $36 - 7 = 29$\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 846.8,
+        "gen_tokens": 536,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 35792,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the price after the 25% discount:\n$80 \\times (1 - 0.25) = $80 \\times 0.75 = $60$\n\nNext, calculate the 8% sales tax on the discounted price:\n$60 \\times 0.08 = $4.80$\n\nFinally, add the tax to the discounted price:\n$60 + $4.80 = $64.80$\n\nANSWER: $64.80",
+      "metrics": {
+        "prompt_tokens": 62,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 944.6,
+        "gen_tokens": 1372,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 30868,
+      "tool_calls": null,
+      "reply_preview": "To find when they next leave together, we need to calculate the Least Common Multiple (LCM) of their departure intervals, 12 and 18.\n\n1.  **Find the LCM of 12 and 18:**\n    *   Multiples of 12: 12, 24, 36, 48...\n    *   Multiples of 18: 18, 36, 54...\n    *   The first common multiple is 36.\n\n2.  **A",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 771.0,
+        "gen_tokens": 1182,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 46390,
+      "tool_calls": null,
+      "reply_preview": "A non-leap year has 365 days.\nDividing 365 by 7 gives $52$ weeks with a remainder of $1$ day ($365 = 52 \\times 7 + 1$).\nIn any 52-week period, each day of the week occurs exactly 52 times.\nThe remaining 1 day is the first day of the year. Since the year starts on a Friday, this extra day is also a F",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 732.9,
+        "gen_tokens": 1774,
+        "gen_per_s": 38.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 300008,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 109164,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 200 inclusive that are divisible by 3 or 5 but not by 15, we can use set theory and the Principle of Inclusion-Exclusion.\n\nLet $S$ be the set of integers $\\{1, 2, \\dots, 200\\}$.\nWe define three sets based on divisibility:\n1.  $A_3$: The set of numbers in $S$ ",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 765.6,
+        "gen_tokens": 4131,
+        "gen_per_s": 38.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 53588,
+      "tool_calls": null,
+      "reply_preview": "1.  **Determine Cho's pet:** The problem states that \"Cho owns neither the cat nor the parrot.\" Since there are only three pets (cat, dog, parrot), Cho must own the **dog**.\n2.  **Determine Ben's pet:** The remaining pets are the cat and the parrot. The statement \"The parrot's owner lives next to Be",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 863.6,
+        "gen_tokens": 2052,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 45427,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B = 30$ be Bob's current age.\n\n1.  **Determine the time reference:** The phrase \"when Alice was as old as Bob is now\" refers to a point in the past when Alice's age was $30$. Since Alice is currently $A$, this event occurred $A - 30$ years ago.\n2.  **Calculate Bob",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 768.0,
+        "gen_tokens": 1711,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 21676,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples remaining.\nGive 1 apple to a friend: $3 - 1 = 2$ apples remaining.\nBuying oranges and eggs does not change the apple count.\nReceiving a pear from the friend does not change the apple count.\n\nFinal apple count: 2\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 879.3,
+        "gen_tokens": 833,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 51235,
+      "tool_calls": null,
+      "reply_preview": "At 3:15, the positions of the hands relative to the 12 o'clock position are calculated as follows:\n\n1.  **Minute Hand:** At 15 minutes, the minute hand points directly at the number 3. Since each hour mark represents $30^\\circ$, this is $3 \\times 30^\\circ = 90^\\circ$.\n2.  **Hour Hand:** At 3:00, the",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 710.6,
+        "gen_tokens": 1921,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 33244,
+      "tool_calls": null,
+      "reply_preview": "When rolling two fair six-sided dice, the total number of possible outcomes is $6 \\times 6 = 36$.\n\nTo find the probability that the sum is 8, we count the number of favorable outcomes $(d_1, d_2)$ where $d_1 + d_2 = 8$:\n- (2, 6)\n- (3, 5)\n- (4, 4)\n- (5, 3)\n- (6, 2)\n\nThere are 5 favorable outcomes. Th",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 845.0,
+        "gen_tokens": 1275,
+        "gen_per_s": 38.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 300008,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 175761,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14 December 2026, we calculate the number of days elapsed from 1 January 2026.\n\n1.  **Determine days in each month:** 2026 is not a leap year (not divisible by 4), so February has 28 days.\n    *   Jan: 31, Feb: 28, Mar: 31, Apr: 30, May: 31, Jun: 30, Jul: 31, Aug: 31,",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 739.7,
+        "gen_tokens": 6584,
+        "gen_per_s": 37.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 26491,
+      "tool_calls": null,
+      "reply_preview": "The word **LEVEL** has 5 letters in total.\nThe frequency of each letter is:\n- L: 2 times\n- E: 2 times\n- V: 1 time\n\nTo find the number of distinct arrangements, we use the formula for permutations with repetition:\n$$ \\frac{n!}{n_1! \\cdot n_2! \\cdot n_3!} $$\n\nWhere $n$ is the total number of letters, ",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 579.4,
+        "gen_tokens": 984,
+        "gen_per_s": 38.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 105699,
+      "tool_calls": null,
+      "reply_preview": "Let the integer be $x$. We are given the following system of congruences:\n1. $x \\equiv 2 \\pmod{3}$\n2. $x \\equiv 3 \\pmod{5}$\n3. $x \\equiv 2 \\pmod{7}$\n\nFirst, observe that conditions (1) and (3) both require a remainder of 2. This implies that $x - 2$ is divisible by both 3 and 7. Since 3 and 7 are co",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 754.4,
+        "gen_tokens": 4000,
+        "gen_per_s": 37.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 56619,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the total amount of work required to finish the job in terms of worker-days:\n$$5 \\text{ workers} \\times 12 \\text{ days} = 60 \\text{ worker-days}$$\n\nNext, determine how much work was completed in the first 4 days:\n$$5 \\text{ workers} \\times 4 \\text{ days} = 20 \\text{ worker-days}$$\n\n",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 691.2,
+        "gen_tokens": 2118,
+        "gen_per_s": 38.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 52855,
+      "tool_calls": null,
+      "reply_preview": "There are 52 cards in a standard deck, with 13 hearts.\n\n1.  **First Draw:** The probability of drawing a heart is $\\frac{13}{52}$. This simplifies to $\\frac{1}{4}$.\n2.  **Second Draw:** Since the first card was not replaced, there are now 51 cards remaining in the deck, and 12 hearts remain. The pro",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 777.2,
+        "gen_tokens": 1944,
+        "gen_per_s": 38.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 300009,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 101984,
+      "tool_calls": null,
+      "reply_preview": "To find the average speed for the round trip, we calculate the total distance divided by the total time.\n\n1.  **Total Distance**: The cyclist travels 18 km up and 18 km down.\n    $$d_{\\text{total}} = 18 + 18 = 36 \\text{ km}$$\n2.  **Total Time**:\n    *   Time going up: $t_1 = \\frac{18}{12} = 1.5$ hou",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 701.5,
+        "gen_tokens": 3859,
+        "gen_per_s": 38.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 55566,
+      "tool_calls": null,
+      "reply_preview": "Initial volume: 40 litres (100% juice).\nEach time 8 litres are removed and replaced, the fraction of juice remaining is multiplied by $(1 - \\frac{8}{40}) = \\frac{32}{40} = \\frac{4}{5}$.\n\nAfter the first replacement:\nJuice remaining = $40 \\times \\frac{4}{5} = 32$ litres.\n\nAfter the second replacement",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_per_s": 816.5,
+        "gen_tokens": 2127,
+        "gen_per_s": 38.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 176786,
+      "tool_calls": null,
+      "reply_preview": "The total number of possible outcomes when rolling three fair six-sided dice is $6 \\times 6 \\times 6 = 216$.\n\nTo find the number of favorable outcomes where the sum is exactly 10, we list the combinations of three numbers $(a, b, c)$ such that $1 \\le a, b, c \\le 6$ and $a + b + c = 10$. We count the",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 742.3,
+        "gen_tokens": 6553,
+        "gen_per_s": 37.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 86182,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of $7^{2026}$, we need to calculate $7^{2026} \\pmod{100}$.\n\nWe examine the powers of 7 modulo 100:\n1. $7^1 = 7$\n2. $7^2 = 49$\n3. $7^3 = 7 \\times 49 = 343 \\equiv 43 \\pmod{100}$\n4. $7^4 = 7 \\times 43 = 301 \\equiv 1 \\pmod{100}$\n\nThe powers of 7 modulo 100 repeat in a cycle o",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_per_s": 640.9,
+        "gen_tokens": 3202,
+        "gen_per_s": 38.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 273581,
+      "tool_calls": null,
+      "reply_preview": "To calculate the number of days from 17 March 2026 to 4 October 2027 (inclusive), we break the period down by year and month.\n\n**Year 2026 (March 17 to December 31):**\n*   **March:** $31 - 17 + 1 = 15$ days\n*   **April to December:** Sum of full months ($30+31+30+31+31+30+31+30+31 = 275$ days)\n*   *",
+      "metrics": {
+        "prompt_tokens": 62,
+        "prompt_per_s": 809.5,
+        "gen_tokens": 10094,
+        "gen_per_s": 37.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 136795,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 1000 inclusive that are not divisible by 2, 3, or 5, we use the Principle of Inclusion-Exclusion (PIE).\n\nLet $N = 1000$. We want to calculate $N - |A_2 \\cup A_3 \\cup A_5|$, where $A_k$ is the set of integers in $\\{1, ..., N\\}$ divisible by $k$. The size of $A",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 734.1,
+        "gen_tokens": 5169,
+        "gen_per_s": 37.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 149854,
+      "tool_calls": null,
+      "reply_preview": "To find the number of different paths from $(0,0)$ to $(5,4)$ avoiding the blocked point $(2,2)$, we can use the method of subtraction: calculate the total number of unrestricted paths and subtract the number of paths that pass through the blocked point.\n\n1.  **Calculate Total Paths:**\n    To go fro",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 700.1,
+        "gen_tokens": 5589,
+        "gen_per_s": 37.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 160842,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 1 March 2028, we calculate the total number of days elapsed from 1 January 2026 to 1 March 2028 and determine the shift modulo 7.\n\n1.  **From 1 Jan 2026 to 1 Jan 2027**:\n    *   2026 is not a leap year (365 days).\n    *   $365 \\div 7 = 52$ remainder $1$.\n    *   Shift",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 736.6,
+        "gen_tokens": 5994,
+        "gen_per_s": 37.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 196787,
+      "tool_calls": null,
+      "reply_preview": "Based on the clues provided, we can determine the finishing order as follows:\n\n1.  **Analyze the relative positions:**\n    *   \"Ada finished ahead of Bo but behind Cy\": This establishes the sequence **Cy $\\to$ Ada $\\to$ Bo**.\n    *   \"Ed finished immediately after Bo\": This means **Bo** and **Ed** a",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_per_s": 733.4,
+        "gen_tokens": 7318,
+        "gen_per_s": 37.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.8,
+    "memory_mb": 3877,
+    "gpu_memory_mb": 3877,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 38.3
+    },
+    "passes": 25,
+    "fails": 0,
+    "errors": 5,
+    "skips": 0,
+    "eligible": 30,
+    "score": "25/30",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "2/3",
+      "4": "4/4",
+      "5": "5/7",
+      "6": "6/6",
+      "7": "3/5"
+    }
+  }
+}
