@@ -1,0 +1,493 @@
+{
+  "schema_version": "2",
+  "result_id": "fae96ec1-fb11-4118-abc8-89a80cf9b1ae",
+  "submitted_at": "2026-12-16T06:38:20Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "nvfp4",
+    "parameter_count": "1.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "f609fc0ab12a"
+  },
+  "smeep_version": "git:f3bc6eff",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 6994,
+      "tool_calls": null,
+      "reply_preview": "The time from 09:40 to 13:15 is calculated as follows:  \n- From 09:40 to 13:40 is 4 hours (240 minutes).  \n- But 13:15 is 25 minutes earlier than 13:40, so subtract 25 minutes \u2192 240 \u2212 25 = 215 minutes.  \n\nAlternatively: 3 hours 35 minutes = 3\u00d760 + 35 = 180 + 35 = 215 minutes.\n\nANSWER: 215",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1485.5,
+        "gen_tokens": 549,
+        "gen_per_s": 79.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 1712,
+      "tool_calls": null,
+      "reply_preview": "Sam bought \\(3 \\times 12 = 36\\) eggs.  \nAfter 7 break, the number of unbroken eggs is \\(36 - 7 = 29\\).\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1902.6,
+        "gen_tokens": 132,
+        "gen_per_s": 78.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 5664,
+      "tool_calls": null,
+      "reply_preview": "The jacket\u2019s original price is \\$80.  \nAfter a 25% discount, the price becomes \\(80 \\times (1 - 0.25) = 80 \\times 0.75 = \\$60\\).  \n\nSales tax of 8% is added to the discounted price:  \n\\(60 \\times 0.08 = \\$4.80\\).  \n\nFinal price = discounted price + tax = \\(60 + 4.80 = \\$64.80\\).\n\nANSWER: 64.80",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 2146.2,
+        "gen_tokens": 445,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 7080,
+      "tool_calls": null,
+      "reply_preview": "The departure intervals are 12\u202fmin for bus\u202fA and 18\u202fmin for bus\u202fB.  \nFind the smallest positive integer \\(t\\) such that \\(t\\) is a multiple of both 12 and 18:\n\n\\[\n\\text{LCM}(12,18)=\\frac{12\\times18}{\\gcd(12,18)}=\\frac{216}{6}=36\\text{ minutes}.\n\\]\n\nStarting at 08:00, adding 36 minutes gives the next",
+      "metrics": {
+        "prompt_tokens": 66,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1692.2,
+        "gen_tokens": 556,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 24139,
+      "tool_calls": null,
+      "reply_preview": "For a non\u2011leap year there are \\(365\\) days.  \nSince the year begins on a **Friday**, the Fridays fall on days whose numbers satisfy  \n\n\\[\nd \\equiv 1 \\pmod{7}\n\\]\n\n(i.e., day\u202f1, day\u202f8, day\u202f15, \u2026).  \n\nThe number of such days in the interval \\(1\\le d\\le 365\\) is  \n\n\\[\n\\left\\lfloor\\frac{365-1}{7}\\right\\r",
+      "metrics": {
+        "prompt_tokens": 43,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 1654.2,
+        "gen_tokens": 1893,
+        "gen_per_s": 78.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 10036,
+      "tool_calls": null,
+      "reply_preview": "The rates are:\n- Pipe\u202fA: \\( \\frac{1}{6} \\) tank per hour  \n- Pipe\u202fB: \\( \\frac{1}{3} \\) tank per hour  \n- Drain\u202fC: \\( -\\frac{1}{4} \\) tank per hour  \n\nNet rate when all are open:\n\\[\n\\frac{1}{6}+\\frac{1}{3}-\\frac{1}{4}\n= \\frac{1}{6}+\\frac{2}{6}-\\frac{1}{4}\n= \\frac{3}{6}-\\frac{1}{4}\n= \\frac{1}{2}-\\frac",
+      "metrics": {
+        "prompt_tokens": 75,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1906.8,
+        "gen_tokens": 790,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 22102,
+      "tool_calls": null,
+      "reply_preview": "To find the integers from 1 to 200 that are divisible by 3 or 5 but **not** by 15:\n\n- Multiples of 3: \\(\\left\\lfloor \\frac{200}{3} \\right\\rfloor = 66\\)\n- Multiples of 5: \\(\\left\\lfloor \\frac{200}{5} \\right\\rfloor = 40\\)\n- Multiples of both 3 and 5 (i.e., 15): \\(\\left\\lfloor \\frac{200}{15} \\right\\rfl",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1841.8,
+        "gen_tokens": 1739,
+        "gen_per_s": 78.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 25420,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n- Cho does **not** own cat or parrot \u21d2 Cho must own the dog.\n- Ana does **not** own the dog \u21d2 Ana\u2019s pet is either cat or parrot.\n- \u201cThe parrot\u2019s owner lives next to Ben.\u201d  \n  Since Cho already has the dog, the parrot must belong to Ana, and Ana must be adjacent to Ben.  \n  Hence Ben is",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 2025.4,
+        "gen_tokens": 1993,
+        "gen_per_s": 78.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 10701,
+      "tool_calls": null,
+      "reply_preview": "Let  \n\n- \\(A\\) = Alice\u2019s present age  \n- \\(B\\) = Bob\u2019s present age = 30  \n\n\u201cWhen Alice was as old as Bob is now\u201d means the time in the past when Alice was 30.  \nIf that was \\(t\\) years ago, then  \n\n\\[\nA - t = 30 \\quad\\Rightarrow\\quad t = A - 30 .\n\\]\n\nAt that same time Bob\u2019s age was  \n\n\\[\nB - t = 30 ",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1901.2,
+        "gen_tokens": 844,
+        "gen_per_s": 79.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 6057,
+      "tool_calls": null,
+      "reply_preview": "Starting with 5 apples:\n- Eat 2 apples \u2192 \\(5 - 2 = 3\\) apples.\n- Give 1 apple to a friend \u2192 \\(3 - 1 = 2\\) apples.\n- Buying oranges/eggs doesn\u2019t affect apples.\n- Friend returns 1 pear (irrelevant to apples).\n\nFinal number of apples = **2**.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 2028.1,
+        "gen_tokens": 476,
+        "gen_per_s": 79.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 12683,
+      "tool_calls": null,
+      "reply_preview": "At 3:15 the minute hand points at \\(15 \\times 6^\\circ = 90^\\circ\\).  \nThe hour hand moves \\(0.5^\\circ\\) per minute, so in 15 minutes it advances \\(15 \\times 0.5^\\circ = 7.5^\\circ\\) beyond the 3\u2011o\u2019clock position (\\(3 \\times 30^\\circ = 90^\\circ\\)). Thus the hour hand is at \\(90^\\circ + 7.5^\\circ = 97.",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1789.0,
+        "gen_tokens": 1000,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 7888,
+      "tool_calls": null,
+      "reply_preview": "The total number of equally likely outcomes when rolling two fair six-sided dice is \\(6 \\times 6 = 36\\).  \nTo obtain a sum of 8, the ordered pairs \\((a,b)\\) with \\(a+b=8\\) and \\(1 \\le a,b \\le 6\\) are:  \n\\((2,6),\\ (3,5),\\ (4,4),\\ (5,3),\\ (6,2)\\).  \nThere are 5 such pairs.  \n\nHence, the probability is",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1447.2,
+        "gen_tokens": 515,
+        "gen_per_s": 79.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 40737,
+      "tool_calls": null,
+      "reply_preview": "To find how many times the digit **7** appears from 1 to 300, count occurrences in each position:\n\n- **Tens digit = 7**: Numbers 70\u201379, 170\u2013179, 270\u2013279 \u2192 \\(10+10+10 = 30\\) occurrences.\n- **Units digit = 7**: Numbers ending in 7: 7,\u202f17,\u202f\u2026,\u202f97 (10); 107,\u202f117,\u202f\u2026,\u202f197 (10); 207,\u202f217,\u202f\u2026,\u202f297 (10) \u2192 \\(10",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_per_s": 1844.4,
+        "gen_tokens": 3179,
+        "gen_per_s": 78.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 45517,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14\u202fDecember\u202f2026, start from the known reference:  \n- 1\u202fJanuary\u202f2026 is a **Thursday** (offset\u202f0).\n\nCount the days from 1\u202fJanuary to 14\u202fDecember\u202f2026:\n\n- Total days in 2026 (non\u2011leap year): 365  \n- Cumulative days before December:  \n  Jan\u202f31 \u2192 31  \n  Feb\u202f28 \u2192 59  \n  M",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1691.1,
+        "gen_tokens": 3547,
+        "gen_per_s": 78.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 4443,
+      "tool_calls": null,
+      "reply_preview": "The word **LEVEL** has 5 letters: L, E, V, E, L.  \nCounting repeats: L appears 2 times, E appears 2 times, V appears once.  \n\nNumber of distinct arrangements = \\(\\dfrac{5!}{2!\\,2!\\,1!} = \\dfrac{120}{2\\cdot2} = \\dfrac{120}{4}=30\\).\n\nANSWER: 30",
+      "metrics": {
+        "prompt_tokens": 38,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1453.8,
+        "gen_tokens": 349,
+        "gen_per_s": 79.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 11872,
+      "tool_calls": null,
+      "reply_preview": "We need \\(N\\) such that  \n\\(N \\equiv 2 \\pmod{3}\\),  \n\\(N \\equiv 3 \\pmod{5}\\),  \n\\(N \\equiv 2 \\pmod{7}\\).\n\nSince \\(N \\equiv 2 \\pmod{3}\\) and \\(N \\equiv 2 \\pmod{7}\\), it follows that \\(N-2\\) is a multiple of \\(\\operatorname{lcm}(3,7)=21\\). Thus write  \n\\(N = 21t + 2\\).\n\nSubstitute into the third congr",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 2399.4,
+        "gen_tokens": 936,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 9144,
+      "tool_calls": null,
+      "reply_preview": "The total job requires \\(5 \\times 12 = 60\\) worker\u2011days.  \nIn the first 4 days, 5 workers work: \\(5 \\times 4 = 20\\) worker\u2011days completed.  \nRemaining work: \\(60 - 20 = 40\\) worker\u2011days.  \nAfter 4 days, 3 workers leave, leaving 2 workers. Their combined daily rate is 2 workers.  \nDays needed to fini",
+      "metrics": {
+        "prompt_tokens": 66,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1690.1,
+        "gen_tokens": 720,
+        "gen_per_s": 79.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 9651,
+      "tool_calls": null,
+      "reply_preview": "The total number of ways to choose any 2 cards from 52 is \\(\\binom{52}{2}= \\frac{52\\cdot51}{2}=1326\\).  \nThe number of ways to choose 2 hearts from the 13 hearts is \\(\\binom{13}{2}= \\frac{13\\cdot12}{2}=78\\).\n\n\\[\nP(\\text{both hearts})=\\frac{\\binom{13}{2}}{\\binom{52}{2}}=\\frac{78}{1326}\n\\]\n\nSimplify: ",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 1537.4,
+        "gen_tokens": 691,
+        "gen_per_s": 79.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 11703,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n- Let \\(K\\) = knight (truth\u2011teller), \\(N\\) = knave (liar).\n- A says \u201cB is a knave.\u201d\n  - If **A = K**, then his statement is true \u21d2 B = N.\n    - B (a knave) says \u201cA and I are the same type.\u201d  \n      Since A = K and B = N, they are *different* \u2192 the claim is false.  \n      A knave must l",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 1816.0,
+        "gen_tokens": 921,
+        "gen_per_s": 79.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 6507,
+      "tool_calls": null,
+      "reply_preview": "The total distance for the round trip is \\(18 \\text{ km} + 18 \\text{ km} = 36 \\text{ km}\\).\n\nTime up the hill: \\(\\frac{18}{12} = 1.5 \\text{ h}\\).\n\nTime down the hill: \\(\\frac{18}{36} = 0.5 \\text{ h}\\).\n\nTotal time: \\(1.5 + 0.5 = 2.0 \\text{ h}\\).\n\nAverage speed: \\(\\frac{\\text{total distance}}{\\text{t",
+      "metrics": {
+        "prompt_tokens": 66,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1696.0,
+        "gen_tokens": 510,
+        "gen_per_s": 79.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 14647,
+      "tool_calls": null,
+      "reply_preview": "**Working**\n\n- Initial volume \\(V = 40\\)\u202fL, all juice.\n- First replacement: remove 8\u202fL of pure juice \u2192 32\u202fL juice left. Add 8\u202fL water.  \n  Juice after step\u202f1 = \\(32\\)\u202fL (since 32/40 = 0.8).\n- Second replacement: the mixture is uniform, so the 8\u202fL taken out contain \\(0.8 \\times 8 = 6.4\\)\u202fL juice.  \n ",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1946.8,
+        "gen_tokens": 1152,
+        "gen_per_s": 78.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 300005,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 15041,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of \\(7^{2026}\\), compute \\(7^{2026} \\bmod 100\\).\n\nFirst note that  \n\\(7^1 \\equiv 7\\)  \n\\(7^2 \\equiv 49\\)  \n\\(7^3 \\equiv 343 \\equiv 43\\)  \n\\(7^4 \\equiv 2401 \\equiv 1 \\pmod{100}\\).\n\nSo the powers of 7 repeat every 4 exponents modulo 100.  \n\nDivide the exponent 2026 by 4:  \n",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_per_s": 1222.5,
+        "gen_tokens": 1104,
+        "gen_per_s": 79.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 160780,
+      "tool_calls": null,
+      "reply_preview": "**Working**\n\n- Days from 17\u202fMar\u202f2026 to 31\u202fDec\u202f2026 (inclusive):  \n  March\u202f15\u202f+\u202fApril\u202f30\u202f+\u202fMay\u202f31\u202f+\u202fJune\u202f30\u202f+\u202fJuly\u202f31\u202f+\u202fAugust\u202f31\u202f+\u202fSeptember\u202f30\u202f+\u202fOctober\u202f31\u202f+\u202fNovember\u202f30\u202f+\u202fDecember\u202f31 = **290 days**.\n\n- Days from 17\u202fMar\u202f2027 to 4\u202fOct\u202f2027 (inclusive):  \n  March\u202f15\u202f+\u202fApril\u202f30\u202f+\u202fMay\u202f31\u202f+\u202fJune\u202f30\u202f+\u202fJ",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 2033.6,
+        "gen_tokens": 12191,
+        "gen_per_s": 75.8
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 34608,
+      "tool_calls": null,
+      "reply_preview": "To find the integers from 1 to 1000 that are **not** divisible by 2,\u202f3, or\u202f5, use inclusion\u2013exclusion.\n\n- Total numbers: \\(1000\\)\n- \\(|A|\\) (multiples of 2): \\(\\left\\lfloor\\frac{1000}{2}\\right\\rfloor = 500\\)\n- \\(|B|\\) (multiples of 3): \\(\\left\\lfloor\\frac{1000}{3}\\right\\rfloor = 333\\)\n- \\(|C|\\) (mul",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 1425.3,
+        "gen_tokens": 2604,
+        "gen_per_s": 78.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 70144,
+      "tool_calls": null,
+      "reply_preview": "To count the ways, let \\(d_n\\) be the number of admissible ways to reach step \\(n\\) without ever landing on step\u202f7.  \n\\(d_0=1\\). For \\(n\\ge1\\),\n\n\\[\nd_n=\\sum_{\\substack{s\\in\\{1,2,3\\}\\\\ n-s\\ge0,\\; n-s\\neq7}} d_{\\,n-s},\n\\]\n\nwith the convention that \\(d_7=0\\) (we cannot land on step\u202f7).\n\nCompute success",
+      "metrics": {
+        "prompt_tokens": 82,
+        "prompt_per_s": 1643.8,
+        "gen_tokens": 5354,
+        "gen_per_s": 77.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 13097,
+      "tool_calls": null,
+      "reply_preview": "The total number of unrestricted paths from \\((0,0)\\) to \\((5,4)\\) requires \\(5\\) right moves and \\(4\\) up moves, i.e., \\(\\binom{9}{5}=126\\).\n\nTo count paths that pass through the blocked point \\((2,2)\\):\n- Paths from \\((0,0)\\) to \\((2,2)\\): need \\(2\\) right and \\(2\\) up \u2192 \\(\\binom{4}{2}=6\\).\n- Path",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 1462.4,
+        "gen_tokens": 918,
+        "gen_per_s": 78.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 37757,
+      "tool_calls": null,
+      "reply_preview": "To count integers \\(n\\) with \\(1\\le n\\le 1000\\) whose decimal digits sum to 10:\n\n* Numbers \\(1\\)\u2013\\(999\\) can be written as three\u2011digit strings \\((d_2d_1d_0)\\) with \\(0\\le d_i\\le 9\\).  \n  We need \\(d_2+d_1+d_0=10\\).\n\n* Unrestricted non\u2011negative solutions of \\(d_2+d_1+d_0=10\\) is \\(\\binom{10+3-1}{3-1}",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 1772.4,
+        "gen_tokens": 2953,
+        "gen_per_s": 78.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 54194,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for **1\u202fMarch\u202f2028**:\n\n1. **Find 1\u202fJan\u202f2028\u2019s weekday**  \n   - 1\u202fJan\u202f2026 = Thursday.  \n   - 2026 is not a leap year \u2192 365 days \u2192 365\u202fmod\u202f7 = 1 \u2192 1\u202fJan\u202f2027 = Thursday\u202f+\u202f1 = **Friday**.  \n   - 2027 is not a leap year \u2192 365 days \u2192 365\u202fmod\u202f7 = 1 \u2192 1\u202fJan\u202f2028 = Friday\u202f+\u202f1 = ",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 1719.6,
+        "gen_tokens": 4212,
+        "gen_per_s": 77.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 47806,
+      "tool_calls": null,
+      "reply_preview": "The conditions give the order  \n\n- \\( \\text{Cy} \\) ahead of \\(\\text{Ada}\\) and \\(\\text{Ada}\\) ahead of \\(\\text{Bo}\\):\u2003\\( \\text{Cy} < \\text{Ada} < \\text{Bo}\\).  \n- \\(\\text{Ed}\\) is right after \\(\\text{Bo}\\):\u2003\\(\\text{Bo}\\) at position \\(k\\), \\(\\text{Ed}\\) at \\(k+1\\).  \n- \\(\\text{Di}\\) is neither first",
+      "metrics": {
+        "prompt_tokens": 76,
+        "prompt_per_s": 1552.5,
+        "gen_tokens": 3648,
+        "gen_per_s": 77.9
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.8,
+    "memory_mb": 1593,
+    "gpu_memory_mb": 1593,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 79.0
+    },
+    "passes": 28,
+    "fails": 1,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 30,
+    "score": "28/30",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "7/7",
+      "6": "4/6",
+      "7": "5/5"
+    }
+  }
+}

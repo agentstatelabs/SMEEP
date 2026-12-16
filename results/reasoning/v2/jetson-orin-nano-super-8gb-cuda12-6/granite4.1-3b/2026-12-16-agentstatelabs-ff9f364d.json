@@ -1,0 +1,512 @@
+{
+  "schema_version": "2",
+  "result_id": "ff9f364d-abcb-40b5-b1c7-bd7bff7e8285",
+  "submitted_at": "2026-12-16T08:17:05Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:f3bc6eff",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 3340,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the time difference between 09:40 and 13:15. From 09:40 to 13:00 is 3 hours, which is 180 minutes. Then from 13:00 to 13:15 is an additional 15 minutes. Adding these together gives 180 + 15 = 195 minutes.\n\nANSWER: 195",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 494.4,
+        "gen_tokens": 76,
+        "gen_per_s": 23.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 2318,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the total number of eggs Sam bought:  \n3 boxes \u00d7 12 eggs per box = 36 eggs.\n\nThen subtract the broken eggs:  \n36 eggs - 7 broken eggs = 29 unbroken eggs.\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 446.9,
+        "gen_tokens": 52,
+        "gen_per_s": 23.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 4730,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the discount amount: 25% of $80 is (0.25 * 80) = $20. Subtract the discount from the original price: $80 - $20 = $60. Next, calculate the sales tax on the discounted price: 8% of $60 is (0.08 * 60) = $4.80. Finally, add the sales tax to the discounted price: $60 + $4.80 = $64.80. \n\n",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 510.8,
+        "gen_tokens": 108,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 3700,
+      "tool_calls": null,
+      "reply_preview": "The next time both buses leave together is when the time interval is a common multiple of 12 and 18 minutes. The least common multiple (LCM) of 12 and 18 is 36 minutes.\n\nSince both buses start at 08:00, adding 36 minutes gives the next departure time.\n\n08:00 + 36 minutes = 08:36.\n\nANSWER: 08:36",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 566.5,
+        "gen_tokens": 84,
+        "gen_per_s": 23.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 2868,
+      "tool_calls": null,
+      "reply_preview": "A non\u2011leap year has 365 days, which is 52 weeks plus 1 day. Since the year starts on a Friday, the extra day will be on the day of the week that follows Friday, which is Saturday. Therefore, there are 52 Fridays in the year.\n\nANSWER: 52",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 437.8,
+        "gen_tokens": 65,
+        "gen_per_s": 23.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 11431,
+      "tool_calls": null,
+      "reply_preview": "Let's calculate the rates at which each pipe fills or empties the tank.\n\nPipe A fills the tank in 6 hours, so its rate is \\( \\frac{1}{6} \\) tank per hour.\nPipe B fills the tank in 3 hours, so its rate is \\( \\frac{1}{3} \\) tank per hour.\nPipe C empties the tank in 4 hours, so its rate is \\( -\\frac{1}",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 573.7,
+        "gen_tokens": 262,
+        "gen_per_s": 23.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 7127,
+      "tool_calls": null,
+      "reply_preview": "First, count the integers divisible by 3.  \n\\( \\left\\lfloor \\frac{200}{3} \\right\\rfloor = 66 \\).\n\nNext, count the integers divisible by 5.  \n\\( \\left\\lfloor \\frac{200}{5} \\right\\rfloor = 40 \\).\n\nNow, count the integers divisible by 15 (since we want to exclude these).  \n\\( \\left\\lfloor \\frac{200}{15",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 494.9,
+        "gen_tokens": 164,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 6299,
+      "tool_calls": null,
+      "reply_preview": "Let's denote the owners by their pets:\n\n- Ana cannot own the dog, so Ana owns either the cat or the parrot.\n- Cho owns neither the cat nor the parrot, so Cho must own the dog.\n- The parrot's owner lives next to Ben, so the parrot cannot belong to Ana (since Ana could not be next to Ben if Ana owned ",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 608.1,
+        "gen_tokens": 144,
+        "gen_per_s": 23.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 9916,
+      "tool_calls": null,
+      "reply_preview": "Let Alice's current age be A and Bob's current age be B. We know B = 30.\n\nLet x be the number of years ago when Alice was as old as Bob is now (i.e., 30 years old). At that time, Alice's age was A - x, and Bob's age was B - x = 30 - x.\n\nSince Alice was 30 years old x years ago, we have:\nA - x = 30.\n",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 453.4,
+        "gen_tokens": 228,
+        "gen_per_s": 23.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 2513,
+      "tool_calls": null,
+      "reply_preview": "You start with 5 apples. You eat 2 apples, leaving you with 3 apples. Then you give away 1 apple to your friend, reducing your count to 2 apples. No further changes to the number of apples occur. \n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 608.9,
+        "gen_tokens": 56,
+        "gen_per_s": 23.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 7382,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the position of the hour hand. At 3:00, the hour hand is at 90\u00b0 (since each hour represents 30\u00b0). In 15 minutes, it moves an additional \\( \\frac{15}{60} \\times 30\u00b0 = 7.5\u00b0 \\). So, at 3:15, the hour hand is at \\( 90\u00b0 + 7.5\u00b0 = 97.5\u00b0 \\).\n\nNext, calculate the position of the minute hand.",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 477.3,
+        "gen_tokens": 170,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 6525,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of two fair six-sided dice is 8, we first determine all possible outcomes when rolling two dice. Each die has 6 faces, so there are \\(6 \\times 6 = 36\\) total possible outcomes.\n\nNext, we identify the combinations that result in a sum of 8:\n- (2, 6)\n- (3, 5)\n- (4,",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 494.8,
+        "gen_tokens": 150,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 10028,
+      "tool_calls": null,
+      "reply_preview": "**Working**\n\n1. **Units place:**  \n   In each block of 10 numbers (1\u201110, 11\u201120, \u2026, 291\u2011300) the digit 7 appears once in the units place.  \n   There are \\(30\\) such blocks (since \\(300/10 = 30\\)).  \n   \u2192 \\(30\\) sevens.\n\n2. **Tens place:**  \n   In each block of 100 numbers (1\u2011100, 101\u2011200, 201\u2011300) th",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 465.7,
+        "gen_tokens": 231,
+        "gen_per_s": 23.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 11690,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 14 December 2026, we first calculate the number of days between 1 January 2026 and 14 December 2026.\n\n1. January has 31 days.\n2. February has 28 days (2026 is not a leap year).\n3. March has 31 days.\n4. April has 30 days.\n5. May has 31 days.\n6. June has 30 days.\n7. Jul",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 457.0,
+        "gen_tokens": 269,
+        "gen_per_s": 23.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 6992,
+      "tool_calls": null,
+      "reply_preview": "The word **LEVEL** has 5 letters in total.  \n- The letter **L** appears twice.  \n- The letters **E**, **V**, and **L** each appear once.\n\nTo count the distinct arrangements (permutations) of these letters, we use the formula for permutations of a multiset:\n\n\\[\n\\text{Number of arrangements} = \\frac{5",
+      "metrics": {
+        "prompt_tokens": 36,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 398.8,
+        "gen_tokens": 161,
+        "gen_per_s": 23.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 18644,
+      "tool_calls": null,
+      "reply_preview": "We need a number \\(N\\) such that  \n\n\\[\n\\begin{cases}\nN \\equiv 2 \\pmod{3},\\\\[2pt]\nN \\equiv 3 \\pmod{5},\\\\[2pt]\nN \\equiv 2 \\pmod{7}.\n\\end{cases}\n\\]\n\nSince the remainders for the moduli 3 and 7 are both 2, write  \n\n\\[\nN = 2 + 3a = 2 + 7b \\quad\\text{for some integers } a,b.\n\\]\n\nEquating the two expressio",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 566.5,
+        "gen_tokens": 428,
+        "gen_per_s": 23.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 7710,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the total amount of work in terms of \"worker-days\". Five workers can finish the job in 12 days, so the total work required is:\n\n5 workers \u00d7 12 days = 60 worker-days.\n\nIn the first 4 days, the 5 workers complete:\n\n5 workers \u00d7 4 days = 20 worker-days of work.\n\nThis leaves:\n\n60 worker-",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 515.4,
+        "gen_tokens": 177,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 4083,
+      "tool_calls": null,
+      "reply_preview": "First card is a heart: 13/52. After drawing one heart, there are 12 hearts left out of 51 remaining cards. So the probability of drawing a second heart is 12/51. Multiply the two probabilities: (13/52) * (12/51) = (1/4) * (12/51) = 12/204 = 1/17 after simplification.\n\nANSWER: 1/17",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 471.1,
+        "gen_tokens": 93,
+        "gen_per_s": 23.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 10158,
+      "tool_calls": null,
+      "reply_preview": "Assume A is a knight (truth-teller). Then A's statement \"B is a knave\" must be true, so B is a knave. If B is a knave, then B's statement \"A and I are the same type\" must be false. Since B is a knave, A cannot be a knave, which contradicts A being a knight. Therefore, A cannot be a knight.\n\nAssume A",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 535.5,
+        "gen_tokens": 233,
+        "gen_per_s": 23.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 6366,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the time taken to ride up the hill:  \nTime up = Distance / Speed = 18 km / 12 km/h = 1.5 hours.\n\nNext, calculate the time taken to ride down the hill:  \nTime down = Distance / Speed = 18 km / 36 km/h = 0.5 hours.\n\nTotal time for the round trip = 1.5 hours + 0.5 hours = 2 hours.\n\nTot",
+      "metrics": {
+        "prompt_tokens": 64,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 565.5,
+        "gen_tokens": 146,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 7200,
+      "tool_calls": null,
+      "reply_preview": "Initially, the barrel contains 40 litres of juice. After the first operation, you remove 8 litres of juice, leaving 32 litres of juice. The mixture now is 32 litres of juice and 8 litres of water. When you replace the removed 8 litres with water, the barrel again contains 32 litres of juice.\n\nAfter ",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 4,
+        "prompt_per_s": 555.2,
+        "gen_tokens": 165,
+        "gen_per_s": 23.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 15509,
+      "tool_calls": null,
+      "reply_preview": "We need the number of ordered triples \\((a,b,c)\\) of dice rolls (each from 1 to 6) such that  \n\n\\[\na+b+c = 10 .\n\\]\n\nFirst, ignore the upper bound of 6 and count all non\u2011negative solutions to  \n\n\\[\na+b+c = 10 .\n\\]\n\nUsing stars\u2011and\u2011bars, the number of solutions is  \n\n\\[\n\\binom{10-1}{3-1} = \\binom{9}{2",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 445.6,
+        "gen_tokens": 356,
+        "gen_per_s": 23.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 28427,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of \\(7^{2026}\\), we need to compute \\(7^{2026} \\mod 100\\).\n\nFirst, note that \\(100 = 4 \\times 25\\). We will use the Chinese Remainder Theorem by finding the results modulo 4 and modulo 25 separately.\n\n1. **Modulo 4:**\n   \\(7 \\equiv 3 \\pmod{4}\\), so we need \\(3^{2026} \\pmo",
+      "metrics": {
+        "prompt_tokens": 39,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 429.2,
+        "gen_tokens": 650,
+        "gen_per_s": 23.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 13983,
+      "tool_calls": null,
+      "reply_preview": "First, calculate the number of days from 17 March 2026 to 31 December 2026. \n\n- March 17 to March 31: 14 days\n- April: 30 days\n- May: 31 days\n- June: 30 days\n- July: 31 days\n- August: 31 days\n- September: 30 days\n- October: 31 days\n- November: 30 days\n- December: 31 days\n\nTotal for 2026 = 14 + 30 + ",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 461.5,
+        "gen_tokens": 321,
+        "gen_per_s": 23.2
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 15274,
+      "tool_calls": null,
+      "reply_preview": "First, count the total number of integers from 1 to 1000, which is 1000.\n\nNext, find how many integers are divisible by each of 2, 3, and 5 using the floor function:\n\n- Divisible by 2: \u230a1000/2\u230b = 500\n- Divisible by 3: \u230a1000/3\u230b = 333\n- Divisible by 5: \u230a1000/5\u230b = 200\n\nNow, account for the overlaps usi",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 465.5,
+        "gen_tokens": 351,
+        "gen_per_s": 23.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 28868,
+      "tool_calls": null,
+      "reply_preview": "Let's denote the number of ways to reach step \\( n \\) as \\( W(n) \\). We need to consider the last step taken to reach step 12 without landing on step 7.\n\n1. If you take 1 step from step 11, you must have been at step 10. So, \\( W(12) \\) includes \\( W(10) \\).\n2. If you take 2 steps from step 10, you ",
+      "metrics": {
+        "prompt_tokens": 76,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 588.4,
+        "gen_tokens": 658,
+        "gen_per_s": 22.9
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 11780,
+      "tool_calls": null,
+      "reply_preview": "To go from (0,0) to (5,4) you must make 5 right moves (R) and 4 up moves (U), a total of 9 moves. Without any restrictions, the number of distinct sequences of these moves is  \n\n\\[\n\\binom{9}{5} = \\binom{9}{4} = \\frac{9!}{5!4!} = 126.\n\\]\n\nThe point (2,2) lies on a path if and only if the path passes ",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 527.6,
+        "gen_tokens": 270,
+        "gen_per_s": 23.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 18588,
+      "tool_calls": null,
+      "reply_preview": "We need to find the number of integers between 1 and 1000 whose digits sum to 10. We can consider numbers with up to three digits (000 to 999) and the number 1000 itself.\n\n1. **Three-digit numbers (100 to 999):**  \n   Let the number be represented as \\(abc\\) where \\(a, b, c\\) are its digits. We need",
+      "metrics": {
+        "prompt_tokens": 43,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 446.4,
+        "gen_tokens": 427,
+        "gen_per_s": 23.1
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 11252,
+      "tool_calls": null,
+      "reply_preview": "To find the day of the week for 1 March 2028, we need to calculate the number of days between 1 January 2026 (which is a Thursday) and 1 March 2028.\n\n1. From 1 January 2026 to 31 December 2026 is 2026 days. Since 2026 is not a leap year, there are 365 days in 2026.\n2. From 1 January 2027 to 31 Decem",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 465.4,
+        "gen_tokens": 259,
+        "gen_per_s": 23.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 4365,
+      "tool_calls": null,
+      "reply_preview": "The order can be deduced as follows:\n\n1. Cy must be first because Ada finished ahead of Bo and Ada was ahead of Cy.\n2. Bo finished immediately after Cy, so Bo is second.\n3. Ed finished immediately after Bo, placing Ed in third position.\n4. Di is neither first nor last and finished ahead of Ada, so D",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 555.4,
+        "gen_tokens": 99,
+        "gen_per_s": 23.4
+      },
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.9,
+    "memory_mb": 2492,
+    "gpu_memory_mb": 2492,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 23.4
+    },
+    "passes": 19,
+    "fails": 11,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 30,
+    "score": "19/30",
+    "by_tier": {
+      "1": "1/2",
+      "2": "2/3",
+      "3": "2/3",
+      "4": "4/4",
+      "5": "4/7",
+      "6": "5/6",
+      "7": "1/5"
+    }
+  }
+}

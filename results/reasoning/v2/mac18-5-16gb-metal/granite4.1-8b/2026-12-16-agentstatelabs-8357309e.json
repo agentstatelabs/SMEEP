@@ -1,0 +1,478 @@
+{
+  "schema_version": "2",
+  "result_id": "8357309e-97f7-4a6d-a029-f055ee6cf2e2",
+  "submitted_at": "2026-12-16T16:28:38Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac18-5-16gb-metal",
+    "board": "Mac18,5",
+    "cpu": "Apple M6",
+    "ram_gb": 16.0,
+    "os": "macOS 27.2",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.12"
+  },
+  "model": {
+    "id": "granite4.1:8b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "8.8B",
+    "format": "gguf",
+    "digest": "444af1c4b2fe"
+  },
+  "smeep_version": "git:f3bc6eff",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 6189,
+      "tool_calls": null,
+      "reply_preview": "To find the duration of the trip, calculate the time difference between 09:40 and 13:15.\n\n1. From 09:40 to 13:15:\n   - From 09:40 to 12:40 is 3 hours.\n   - From 12:40 to 13:15 is 35 minutes.\n\n2. Convert the total time to minutes:\n   - 3 hours = 3 \u00d7 60 = 180 minutes\n   - 35 minutes\n\n3. Add the minute",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_per_s": 342.8,
+        "gen_tokens": 137,
+        "gen_per_s": 25.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 4507,
+      "tool_calls": null,
+      "reply_preview": "Sam starts with 3 boxes, each containing 12 eggs.  \nTotal eggs = 3 \u00d7 12 = 36 eggs.  \n\n7 eggs break, so the number of unbroken eggs = 36 \u2212 7 = 29 eggs.  \n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 349.3,
+        "gen_tokens": 57,
+        "gen_per_s": 26.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 10722,
+      "tool_calls": null,
+      "reply_preview": "To find the final price of the jacket, follow these steps:\n\n1. **Calculate the discount amount:**\n   \\[\n   \\text{Discount} = 25\\% \\times \\$80 = 0.25 \\times 80 = \\$20\n   \\]\n\n2. **Subtract the discount from the original price to get the discounted price:**\n   \\[\n   \\text{Discounted Price} = \\$80 - \\$2",
+      "metrics": {
+        "prompt_tokens": 60,
+        "prompt_per_s": 377.7,
+        "gen_tokens": 215,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 11435,
+      "tool_calls": null,
+      "reply_preview": "To find the next time both buses leave together, we need to determine the least common multiple (LCM) of their departure intervals.\n\n- Bus A's interval: 12 minutes\n- Bus B's interval: 18 minutes\n\n**Step 1: Prime factorization**\n- \\(12 = 2^2 \\times 3\\)\n- \\(18 = 2 \\times 3^2\\)\n\n**Step 2: LCM calculati",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_per_s": 440.8,
+        "gen_tokens": 230,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 6944,
+      "tool_calls": null,
+      "reply_preview": "A non-leap year has 365 days, which is 52 weeks plus 1 extra day (365 = 52 \u00d7 7 + 1). Since the year starts on a Friday, each week will contain exactly one Friday. Therefore, there are 52 full weeks, each contributing one Friday, plus the extra day. The extra day will be the same day of the week as t",
+      "metrics": {
+        "prompt_tokens": 45,
+        "prompt_per_s": 305.5,
+        "gen_tokens": 116,
+        "gen_per_s": 25.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 19695,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to determine the net rate at which the tank is being filled when all three pipes are open.\n\n1. **Rate of Pipe A**: Pipe A fills the tank in 6 hours, so its rate is \\( \\frac{1}{6} \\) of the tank per hour.\n2. **Rate of Pipe B**: Pipe B fills the tank in 3 hours, so its r",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_per_s": 472.7,
+        "gen_tokens": 443,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 15547,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to count the integers between 1 and 200 that are divisible by 3 or 5, but exclude those that are divisible by 15 (since they are counted in both the multiples of 3 and 5).\n\n1. **Count multiples of 3:**\n   \\[\n   \\left\\lfloor \\frac{200}{3} \\right\\rfloor = 66\n   \\]\n   So,",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_per_s": 333.0,
+        "gen_tokens": 338,
+        "gen_per_s": 25.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 11196,
+      "tool_calls": null,
+      "reply_preview": "Let's analyze the given information step by step:\n\n1. **Ana does not own the dog.**  \n   - Ana can own either the cat or the parrot.\n\n2. **Cho owns neither the cat nor the parrot.**  \n   - Therefore, Cho must own the dog.\n\n3. **The parrot's owner lives next to Ben.**  \n   - Since Cho owns the dog, B",
+      "metrics": {
+        "prompt_tokens": 82,
+        "prompt_per_s": 526.0,
+        "gen_tokens": 228,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 11185,
+      "tool_calls": null,
+      "reply_preview": "Let \\( A \\) be Alice's current age and \\( B = 30 \\) be Bob's current age.\n\nLet \\( x \\) be the number of years ago when Alice was as old as Bob is now (i.e., \\( A - x = B \\)).\n\nAt that time, Bob's age was \\( B + x \\).\n\nAccording to the problem, Alice is now twice as old as Bob was at that time:\n\\[ A ",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 355.7,
+        "gen_tokens": 228,
+        "gen_per_s": 25.7
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 6104,
+      "tool_calls": null,
+      "reply_preview": "Starting with 5 apples:\n1. Eat 2 apples: \\(5 - 2 = 3\\) apples remaining.\n2. Give 1 apple to a friend: \\(3 - 1 = 2\\) apples remaining.\n3. Friend gives back 1 pear (does not affect apple count): \\(2\\) apples still remaining.\n\nThe oranges and eggs do not affect the apple count.\n\nThus, the final number ",
+      "metrics": {
+        "prompt_tokens": 82,
+        "prompt_per_s": 527.8,
+        "gen_tokens": 98,
+        "gen_per_s": 25.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 17232,
+      "tool_calls": null,
+      "reply_preview": "To find the smaller angle between the hour and minute hands at 3:15, we calculate the positions of each hand and then find the absolute difference between these positions.\n\n1. **Minute Hand Position:**\n   - At 15 minutes past the hour, the minute hand is at the 3 on the clock.\n   - Each minute repre",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_per_s": 311.7,
+        "gen_tokens": 401,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 14109,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of two fair six-sided dice is 8, we first determine all possible outcomes that result in this sum.\n\nEach die can show a number from 1 to 6. We list the pairs \\((a, b)\\) where \\(a\\) is the result of the first die and \\(b\\) is the result of the second die, such tha",
+      "metrics": {
+        "prompt_tokens": 51,
+        "prompt_per_s": 324.1,
+        "gen_tokens": 303,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 13343,
+      "tool_calls": null,
+      "reply_preview": "To count how many times the digit **7** appears from 1 to 300, we consider each digit position (hundreds, tens, and units).\n\n**1. Units place (ones):**  \nNumbers with a 7 in the units place are:  \n7, 17, 27, ..., 297.  \nThese form an arithmetic sequence with first term 7 and common difference 10.  \n",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 325.1,
+        "gen_tokens": 281,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 18170,
+      "tool_calls": null,
+      "reply_preview": "To determine the day of the week for 14 December 2026, given that 1 January 2026 is a Thursday, we can calculate the number of days between these two dates and use modular arithmetic (mod 7) to find the resulting day.\n\n1. **Calculate the day of the year for 14 December 2026:**\n   - January has 31 da",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_per_s": 318.7,
+        "gen_tokens": 403,
+        "gen_per_s": 25.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 8985,
+      "tool_calls": null,
+      "reply_preview": "To find the number of distinct arrangements of the letters in the word **LEVEL**, we use the formula for permutations of multiset:\n\n\\[\n\\frac{n!}{n_1! \\times n_2! \\times \\cdots \\times n_k!}\n\\]\n\nwhere \\( n \\) is the total number of letters, and \\( n_i \\) are the frequencies of each distinct letter.\n\nF",
+      "metrics": {
+        "prompt_tokens": 39,
+        "prompt_per_s": 251.0,
+        "gen_tokens": 170,
+        "gen_per_s": 25.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 32254,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to find the smallest positive integer \\( x \\) that satisfies the following system of congruences:\n\n\\[\n\\begin{cases}\nx \\equiv 2 \\pmod{3}, \\\\\nx \\equiv 3 \\pmod{5}, \\\\\nx \\equiv 2 \\pmod{7}.\n\\end{cases}\n\\]\n\nSince the moduli 3, 5, and 7 are pairwise coprime, we can apply the ",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_per_s": 417.6,
+        "gen_tokens": 759,
+        "gen_per_s": 25.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 12883,
+      "tool_calls": null,
+      "reply_preview": "**Step\u2011by\u2011step reasoning:**\n\n1. **Total work required**  \n   Let the work done by one worker in one day be \\(r\\).  \n   Five workers working for 12 days complete the job:  \n   \\[\n   5 \\times 12 \\times r = 60r = \\text{Total work}.\n   \\]\n\n2. **Work done in the first 4 days**  \n   In those 4 days all fi",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_per_s": 424.2,
+        "gen_tokens": 267,
+        "gen_per_s": 25.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 18991,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that both cards drawn are hearts from a standard 52-card deck without replacement, we proceed as follows:\n\n1. **Total number of hearts in the deck**: There are 13 hearts in a standard deck of 52 cards.\n\n2. **Probability of drawing the first heart**: The probability of drawing",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 368.5,
+        "gen_tokens": 426,
+        "gen_per_s": 25.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 11765,
+      "tool_calls": null,
+      "reply_preview": "Let's analyze the statements logically:\n\n1. **Assume A is a knight (truth-teller).**\n   - A's statement: \"B is a knave\" would be true.\n   - Therefore, B must be a knave.\n   - B's statement: \"A and I are the same type\" would then be false (since B is a knave and A is a knight).\n   - This is consisten",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_per_s": 439.4,
+        "gen_tokens": 241,
+        "gen_per_s": 25.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 17845,
+      "tool_calls": null,
+      "reply_preview": "To find the average speed for the entire round trip, we use the formula:\n\n\\[\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n\\]\n\n**Step 1: Calculate the total distance.**  \nThe cyclist rides up 18 km and down 18 km, so:\n\n\\[\n\\text{Total distance} = 18 \\, \\text{km} + 18 \\, \\text",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_per_s": 416.5,
+        "gen_tokens": 396,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 9309,
+      "tool_calls": null,
+      "reply_preview": "After the first operation, the barrel still contains 40 litres, but only \\(40 - 8 = 32\\) litres of juice remain. The fraction of juice in the barrel is now \\(\\frac{32}{40} = 0.8\\).\n\nWhen you remove 8 litres of this mixture, you remove \\(0.8 \\times 8 = 6.4\\) litres of juice and \\(1.6\\) litres of wate",
+      "metrics": {
+        "prompt_tokens": 75,
+        "prompt_per_s": 488.2,
+        "gen_tokens": 180,
+        "gen_per_s": 25.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 28358,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of three fair six-sided dice is exactly 10, we first determine the number of favorable outcomes and then divide by the total number of possible outcomes.\n\n**Step 1: Total possible outcomes**  \nEach die has 6 faces, so the total number of outcomes when rolling thr",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 350.0,
+        "gen_tokens": 662,
+        "gen_per_s": 25.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 20012,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of \\(7^{2026}\\), we need to compute \\(7^{2026} \\mod 100\\).\n\n1. **Euler's Totient Function**: Since \\(100 = 2^2 \\times 5^2\\), we have \\(\\phi(100) = 100 \\left(1 - \\frac{1}{2}\\right)\\left(1 - \\frac{1}{5}\\right) = 40\\).\n\n2. **Reduce the Exponent**: Because \\(\\gcd(7, 100) = 1\\",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 285.9,
+        "gen_tokens": 450,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 14852,
+      "tool_calls": null,
+      "reply_preview": "To calculate the number of days from 17 March 2026 to 4 October 2027, inclusive, we break the period into segments:\n\n1. **From 17 March 2026 to 31 March 2026**  \n   March has 31 days.  \n   Days = 31 - 17 + 1 = 15 days\n\n2. **Full year 2026 (April to February 2027)**  \n   2026 is not a leap year, so i",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 341.7,
+        "gen_tokens": 322,
+        "gen_per_s": 25.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 22911,
+      "tool_calls": null,
+      "reply_preview": "To find the number of integers from 1 to 1000 that are divisible by none of 2, 3, or 5, we use the principle of inclusion-exclusion.\n\n1. **Total numbers from 1 to 1000:**  \n   \\( N = 1000 \\)\n\n2. **Numbers divisible by each:**\n   - Divisible by 2: \\( \\left\\lfloor \\frac{1000}{2} \\right\\rfloor = 500 \\)",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_per_s": 318.8,
+        "gen_tokens": 524,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 27330,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we need to count the number of ways to reach step 12 without landing on the broken step 7, using steps of size 1, 2, or 3.\n\n1. **Define the problem recursively**: Let \\( f(n) \\) be the number of ways to reach step \\( n \\) without landing on step 7. The recurrence relation is:\n",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_per_s": 510.6,
+        "gen_tokens": 634,
+        "gen_per_s": 25.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 21868,
+      "tool_calls": null,
+      "reply_preview": "To solve this problem, we first calculate the total number of unrestricted paths from \\((0,0)\\) to \\((5,4)\\) using only right (R) and up (U) moves. Then, we subtract the paths that pass through the blocked point \\((2,2)\\).\n\n**Step 1: Total unrestricted paths from \\((0,0)\\) to \\((5,4)\\).**\n\nTo go fro",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 458.4,
+        "gen_tokens": 521,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 63133,
+      "tool_calls": null,
+      "reply_preview": "To find the integers from 1 to 1000 whose digits sum to exactly 10, we consider numbers with up to three digits (since 1000 has four digits, but its digit sum is 1).\n\n### Step 1: Consider numbers with up to three digits\nWe need to find all combinations of three digits \\(a, b, c\\) (where \\(a\\) is the",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_per_s": 294.2,
+        "gen_tokens": 1527,
+        "gen_per_s": 25.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 20045,
+      "tool_calls": null,
+      "reply_preview": "To determine the day of the week for 1 March 2028, given that 1 January 2026 was a Thursday, we can count the number of days between these two dates and use modular arithmetic (mod 7) to find the corresponding day of the week.\n\n1. **Calculate the number of days from 1 January 2026 to 1 January 2028:",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 306.7,
+        "gen_tokens": 452,
+        "gen_per_s": 25.6
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 21135,
+      "tool_calls": null,
+      "reply_preview": "Let's analyze the given conditions step by step:\n\n1. **Ada finished ahead of Bo but behind Cy.**  \n   This implies:  \n   \\[\n   \\text{Cy} > \\text{Ada} > \\text{Bo}\n   \\]\n\n2. **Ed finished immediately after Bo.**  \n   This means Bo and Ed are consecutive, with Ed right after Bo:  \n   \\[\n   \\text{Bo} > ",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 457.1,
+        "gen_tokens": 479,
+        "gen_per_s": 25.5
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.4
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 25.6
+    },
+    "passes": 25,
+    "fails": 5,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 30,
+    "score": "25/30",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "2/3",
+      "4": "3/4",
+      "5": "5/7",
+      "6": "6/6",
+      "7": "4/5"
+    }
+  }
+}
