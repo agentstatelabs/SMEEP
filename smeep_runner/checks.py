@@ -5,9 +5,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 
 
 def _norm(s: str, ci: bool) -> str:
+    # NFC, so "é" as one code point and as "e" plus an accent compare equal.
+    s = unicodedata.normalize("NFC", s)
     return s.lower() if ci else s
 
 

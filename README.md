@@ -75,8 +75,8 @@ Beyond tool calling:
 | Plan | What it measures |
 |------|------------------|
 | `speed` | Cold load time, memory, generation speed, and prompt processing on 2k- and 5k-token prompts. Each test runs three times; timings are medians. |
-| `structured-output` | JSON on request and JSON only, extraction with and without Ollama's schema constraint, `null` instead of invented fields, fixed labels, CSV, dates, unit conversion and escaping. |
-| `reasoning` | Word problems, calendar and clock questions, counting, probability and logic puzzles, each with one right answer. |
+| `structured-output` | JSON on request and JSON only, extraction with and without Ollama's schema constraint, `null` instead of invented fields, fixed labels, CSV, dates, unit conversion and escaping. v2 adds CSV quoting, time zones, filtering, grouping, merging records, non-ASCII names, invoices with discounts and tax, and typed table conversion. |
+| `reasoning` | Word problems, calendar and clock questions, counting, probability and logic puzzles, each with one right answer. v2 adds classic traps, counting under constraints, modular arithmetic, leap years and a deduction puzzle. |
 | `long-context` | Questions about a 2k–11k-token journal: find a fact at different depths, join two facts, count events, quote exactly, take the latest value, and say NOT FOUND when the answer isn't there. Loads the model with a 16k context. |
 
 Every run now records load time, memory and tokens per second, whatever the plan.

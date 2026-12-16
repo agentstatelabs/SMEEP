@@ -144,6 +144,9 @@ class ChecksTest(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertFalse(checks.evaluate([{"kind": "json", "expected": bad}], reply, None, "/"))
         self.assertTrue(checks.evaluate([{"kind": "json", "expected": {"phone": None}}], '{"phone": null}', None, "/"))
+        # The same accented name, composed and decomposed.
+        self.assertTrue(checks.evaluate([{"kind": "json", "expected": {"name": "Zo\u00eb"}}],
+                                        '{"name": "Zoe\u0308"}', None, "/"))
         self.assertFalse(checks.evaluate([{"kind": "json"}], "no json here", None, "/"))
         self.assertFalse(checks.evaluate([{"kind": "json"}], '{"a": ', None, "/"))
 

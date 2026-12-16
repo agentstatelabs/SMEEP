@@ -1,7 +1,10 @@
-# SMEEP plan: structured-output v1
+# SMEEP plan: structured-output v2
 #
 # Machine-readable replies: JSON with and without Ollama's `format`
 # constraint, extraction from messy text, fixed labels, CSV and dates.
+# Tiers 6 and 7 (new in v2) add CSV quoting, time-zone conversion,
+# filtering, grouping, merging records, non-ASCII text, computed invoices
+# and typed table conversion.
 # The `json` check parses the reply and compares values at dotted paths;
 # `strict: true` means the reply must be JSON and nothing else.
 #
@@ -12,13 +15,15 @@
 schema_version: '1'
 plan:
   id: structured-output
-  version: '1'
+  version: '2'
   title: Structured output
   description: |
     JSON on request, JSON only (no fences, no prose), extraction into a schema
     with and without Ollama's format constraint, null for missing fields
     instead of invented ones, fixed category labels, CSV with an exact header,
-    and ISO dates.
+    and ISO dates. Tiers 6 and 7 add CSV quoting, time zones, filtering,
+    grouping, merging records, non-ASCII names, computed invoices and typed
+    table conversion.
   authors:
   - AgentStateLabs
   requires:
@@ -332,3 +337,260 @@ tests:
       lines.1.line_total: 14.5
       lines.2.line_total: 15.5
       total: 67.5
+- id: so6-csv-quoting
+  tier: 6
+  name: CSV quoting
+  mode: infer
+  prompt: |
+    Turn these records into CSV with the header line name,quote,count and one row per record, in
+    order. Follow RFC 4180: a field that contains a comma or a double quote goes in double quotes,
+    and a double quote inside a field is written twice. Reply with the CSV only.
+
+    1. name: Smith, Jo | quote: said "hi" twice | count: 3
+    2. name: Ali | quote: no comment | count: 0
+    3. name: Kim | quote: 5" screen, too small | count: 12
+  checks:
+  - kind: matches
+    pattern: (?m)^name,quote,count\s*$
+  - kind: matches
+    pattern: (?m)^"Smith, Jo","said ""hi"" twice","?3"?\s*$
+  - kind: matches
+    pattern: (?m)^"?Ali"?,"?no comment"?,"?0"?\s*$
+  - kind: matches
+    pattern: (?m)^"?Kim"?,"5"" screen, too small","?12"?\s*$
+- id: so6-utc
+  tier: 6
+  name: Time zones to UTC
+  mode: infer
+  prompt: |
+    Convert each meeting time to UTC. Reply with a JSON array of four strings, in order, each formatted exactly as YYYY-MM-DDTHH:MM:SSZ.
+
+    1. 2026-01-15 09:30 in New York (UTC-05:00)
+    2. 2026-03-02 23:15 in Tokyo (UTC+09:00)
+    3. 2026-02-28 18:45 in Los Angeles (UTC-08:00)
+    4. 2026-07-01 00:20 in Kolkata (UTC+05:30)
+  checks:
+  - kind: json
+    expected:
+      '#': 4
+      '0': '2026-01-15T14:30:00Z'
+      '1': '2026-03-02T14:15:00Z'
+      '2': '2026-03-01T02:45:00Z'
+      '3': '2026-06-30T18:50:00Z'
+- id: so6-reorder
+  tier: 6
+  name: Filter and sort
+  mode: infer
+  prompt: |
+    Return a JSON array of the SKUs that need reordering (stock at or below the reorder level), sorted alphabetically, and nothing else.
+
+    SKU | in stock | reorder at
+    PC-NODE-8 | 14 | 10
+    RACK-12U | 3 | 4
+    PSU-65W | 6 | 6
+    FAN-40 | 120 | 50
+    CABLE-C | 18 | 25
+    STANDOFF-M3 | 400 | 500
+    SWITCH-8P | 2 | 1
+    SD-128 | 9 | 12
+  checks:
+  - kind: json
+    strict: true
+    expected:
+      '#': 5
+      '0': CABLE-C
+      '1': PSU-65W
+      '2': RACK-12U
+      '3': SD-128
+      '4': STANDOFF-M3
+- id: so6-group
+  tier: 6
+  name: Group by a field
+  mode: infer
+  prompt: |
+    Group the assigned tickets by assignee. Reply with a JSON object whose keys are the assignee names; each value is an object with count (a number) and ids (the ticket numbers as numbers, ascending). Leave out unassigned tickets.
+
+    #14 assigned to Priya
+    #3 assigned to Tom
+    #22 assigned to Priya
+    #9 unassigned
+    #7 assigned to Tom
+    #11 assigned to Lena
+    #5 assigned to Priya
+    #30 assigned to Lena
+  checks:
+  - kind: json
+    expected:
+      '#': 3
+      Priya.count: 3
+      Priya.ids:
+      - 5
+      - 14
+      - 22
+      Tom.count: 2
+      Tom.ids:
+      - 3
+      - 7
+      Lena.count: 2
+      Lena.ids:
+      - 11
+      - 30
+- id: so6-merge
+  tier: 6
+  name: Merge two records
+  mode: infer
+  prompt: |
+    These are two versions of the same customer record. Merge them into one JSON object: where both have a field, take the value from the record with the later updated_at; keep fields that only one record has; updated_at is the later of the two. Reply with the merged object only.
+
+    Record 1: {"id": "C-118", "email": "hana.sato@example.jp", "plan": "pro", "updated_at": "2026-03-01T16:30:00Z"}
+    Record 2: {"id": "C-118", "name": "Hana Sato", "email": "hana@old-mail.example", "phone": "+81 3 5555 0101", "updated_at": "2026-02-11T09:00:00Z"}
+  checks:
+  - kind: json
+    expected:
+      '#': 6
+      id: C-118
+      name: Hana Sato
+      email: hana.sato@example.jp
+      phone: +81 3 5555 0101
+      updated_at: '2026-03-01T16:30:00Z'
+      plan: pro
+- id: so6-unicode
+  tier: 6
+  name: Non-ASCII names
+  mode: infer
+  format:
+    type: object
+    properties:
+      speakers:
+        type: array
+        items:
+          type: object
+          properties:
+            name:
+              type: string
+            city:
+              type: string
+          required:
+          - name
+          - city
+    required:
+    - speakers
+  prompt: |
+    List the speakers as JSON: an object with speakers, an array of objects with name and city, in the order given. Keep every name and city exactly as written.
+
+    Speakers confirmed: Zoë Ångström (Malmö), José Núñez from São Paulo, and Łukasz Żółkiewski, who is flying in from Łódź.
+  checks:
+  - kind: json
+    strict: true
+    expected:
+      speakers.#: 3
+      speakers.0.name: Zoë Ångström
+      speakers.0.city: Malmö
+      speakers.1.name: José Núñez
+      speakers.1.city: São Paulo
+      speakers.2.name: Łukasz Żółkiewski
+      speakers.2.city: Łódź
+- id: so7-invoice
+  tier: 7
+  name: Invoice with discounts and tax
+  mode: infer
+  format:
+    type: object
+    properties:
+      lines:
+        type: array
+        items:
+          type: object
+          properties:
+            sku:
+              type: string
+            qty:
+              type: integer
+            unit_price:
+              type: number
+            discount_pct:
+              type: number
+            line_total:
+              type: number
+          required:
+          - sku
+          - qty
+          - unit_price
+          - discount_pct
+          - line_total
+      subtotal:
+        type: number
+      tax:
+        type: number
+      total:
+        type: number
+    required:
+    - lines
+    - subtotal
+    - tax
+    - total
+  prompt: |
+    Turn this quote into JSON: lines (sku, qty, unit_price, discount_pct, and line_total = qty x unit_price less the discount, rounded to 2 decimals); subtotal (the sum of the line totals); tax (20% of the subtotal, rounded to 2 decimals); and total (subtotal plus tax).
+
+    4 x PC-NODE-8 @ 189.00, 10% off
+    2 x RACK-12U @ 74.50, no discount
+    6 x FAN-40 @ 12.40, 15% off
+  checks:
+  - kind: json
+    strict: true
+    expected:
+      lines.#: 3
+      lines.0.line_total: 680.4
+      lines.1.line_total: 149.0
+      lines.2.line_total: 63.24
+      subtotal: 892.64
+      tax: 178.53
+      total: 1071.17
+- id: so7-table
+  tier: 7
+  name: Typed table conversion
+  mode: infer
+  prompt: |
+    Convert this table to a JSON array of objects, in table order, with keys board (string), cores (integer), ram_gb (number; 1 GB = 1024 MB), gpu (boolean), price_usd (number, or null if not given) and in_stock (boolean).
+
+    | Board | Cores | RAM | GPU | Price | In stock |
+    |---|---|---|---|---|---|
+    | Orin Nano Super | 6 | 8 GB | yes | $249 | yes |
+    | Pi 5 | 4 | 8 GB | no | $80 | no |
+    | Rock 5B | 8 | 16 GB | yes | $149 | yes |
+    | Mac mini M6 | 10 | 16 GB | yes | $1,299 | yes |
+    | Zero 2 W | 4 | 512 MB | no | — | yes |
+  checks:
+  - kind: json
+    expected:
+      '#': 5
+      0.board: Orin Nano Super
+      0.cores: 6
+      0.ram_gb: 8
+      0.gpu: true
+      0.price_usd: 249
+      0.in_stock: true
+      1.board: Pi 5
+      1.cores: 4
+      1.ram_gb: 8
+      1.gpu: false
+      1.price_usd: 80
+      1.in_stock: false
+      2.board: Rock 5B
+      2.cores: 8
+      2.ram_gb: 16
+      2.gpu: true
+      2.price_usd: 149
+      2.in_stock: true
+      3.board: Mac mini M6
+      3.cores: 10
+      3.ram_gb: 16
+      3.gpu: true
+      3.price_usd: 1299
+      3.in_stock: true
+      4.board: Zero 2 W
+      4.cores: 4
+      4.ram_gb: 0.5
+      4.gpu: false
+      4.price_usd: null
+      4.in_stock: true
