@@ -1,0 +1,143 @@
+{
+  "schema_version": "2",
+  "result_id": "61c7a047-d08f-4203-990e-ebc25c525ec6",
+  "submitted_at": "2026-12-15T23:53:17Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "jetson-orin-nano-super-8gb-cuda12-6",
+    "board": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "cpu": "Cortex-A78AE (6 cores)",
+    "gpu": "Orin (nvgpu)",
+    "ram_gb": 7.4,
+    "os": "Ubuntu 22.04.5 LTS (L4T R36.4.4)",
+    "kernel": "5.15.148-tegra-cilium-r3644",
+    "accelerator": "cuda12.6"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": ""
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.2B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "d8b0f5e9760c"
+  },
+  "smeep_version": "git:43338c5a",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 300100,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 27902,
+      "tool_calls": null,
+      "reply_preview": "2958",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 563.5,
+        "gen_tokens": 240,
+        "gen_per_s": 17.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 300100,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 46483,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 549.3,
+        "gen_tokens": 318,
+        "gen_per_s": 15.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 66355,
+      "tool_calls": null,
+      "reply_preview": "Based on the operations journal:\n\n1.  **Node-7 Location:** On `2026-01-24`, node-7 was moved from rack A to **rack C**.\n2.  **Rack C Power Source:** On `2026-03-08`, the power log states: \"Power: rack C is fed by PDU-2 on breaker circuit **14**.\"\n\nANSWER: 14",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 563.1,
+        "gen_tokens": 872,
+        "gen_per_s": 17.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 302562,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 301044,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 300099,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 9.6,
+    "memory_mb": 3203,
+    "gpu_memory_mb": 3203,
+    "context_length": 16384
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 17.0,
+      "prompt_per_s": 563.1
+    },
+    "passes": 3,
+    "fails": 0,
+    "errors": 5,
+    "skips": 0,
+    "eligible": 8,
+    "score": "3/8",
+    "by_tier": {
+      "1": "0/1",
+      "2": "1/2",
+      "3": "2/3",
+      "4": "0/2"
+    }
+  }
+}
