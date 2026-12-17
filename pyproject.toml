@@ -22,9 +22,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://agentstatelabs.github.io/SMEEP/"
+Homepage = "https://opensmeep.com/"
 Source = "https://github.com/agentstatelabs/SMEEP"
-Results = "https://agentstatelabs.github.io/SMEEP/results.html"
+Results = "https://opensmeep.com/results.html"
 
 [project.scripts]
 smeep = "smeep_runner.cli:main"
