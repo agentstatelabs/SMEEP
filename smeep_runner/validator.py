@@ -133,16 +133,19 @@ def _validate_uuid_unique(result_path: Path, result: dict, results_root: Path) -
     return []
 
 
-def validate(result_path: Path, repo_root: Path) -> list[Issue]:
-    """Top-level validator. Pass a single result.json + the SMEEP repo root."""
+def validate(result_path: Path, repo_root: Path, plans_dir: Path | None = None,
+             schemas_dir: Path | None = None) -> list[Issue]:
+    """Top-level validator. Pass a single result.json and the directory that
+    holds results/ (the repo root in a clone). Plans and schemas default to
+    the ones beside results/."""
     try:
         result = json.loads(result_path.read_text())
     except Exception as e:
         return [Issue("error", f"cannot read JSON: {e}")]
 
     issues: list[Issue] = []
-    issues += _validate_schema(result, repo_root / "schemas")
-    issues += _validate_plan_exists(result, repo_root / "plans")
+    issues += _validate_schema(result, schemas_dir or repo_root / "schemas")
+    issues += _validate_plan_exists(result, plans_dir or repo_root / "plans")
     issues += _validate_path(result_path, result, repo_root)
     issues += _validate_uuid_unique(result_path, result, repo_root / "results")
     return issues

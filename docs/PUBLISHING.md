@@ -9,15 +9,17 @@ naturally cluster together for aggregation.
 
 ```bash
 # 1. Run a plan
-./smeep run tool-ladder \
+smeep run tool-ladder \
   --model granite4.1:8b \
   --github yourhandle
-# Model on another machine? Run `./smeep hardware > hw.json` there, then add
+# Model on another machine? Run `smeep hardware > hw.json` there, then add
 #   --host http://<board>:11434 --hardware-file hw.json
 
 # 2. The result is written to results/<plan>/v<ver>/<hw>/<model>/<date>-<you>-<uuid8>.json
+#    (under the folder you ran it from, or the repo's results/ in a clone)
 
 # 3. Open a PR with that one file. CI validates schema and metadata.
+smeep submit results/<plan>/v<ver>/<hw>/<model>/<file>.json
 ```
 
 That's the whole flow. Sections below explain *why* it's shaped that way.
@@ -62,7 +64,7 @@ it; nobody has to spot it by eye.
 (e.g. `orin-nano-super-8gb-cuda12-6`). You can inspect it:
 
 ```bash
-./smeep hardware
+smeep hardware
 ```
 
 When you publish, `smeep submit` shows the detected fingerprint and asks you

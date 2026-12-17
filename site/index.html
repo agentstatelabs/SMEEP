@@ -170,39 +170,38 @@
   <section class="block" id="run">
     <div class="wrap">
       <h2>Run it on your hardware</h2>
-      <p class="section-intro">You need Python, <a href="https://ollama.com">Ollama</a>, and a model. Results land at a path derived from the plan, your hardware and the model — you never name the file.</p>
+      <p class="section-intro">You need Python 3.10 or newer, <a href="https://pipx.pypa.io">pipx</a>, <a href="https://ollama.com">Ollama</a>, and a model. Results land in <code>results/</code>, at a path derived from the plan, your hardware and the model — you never name the file.</p>
       <div class="steps">
         <div class="step">
           <div>
             <h3>Get SMEEP</h3>
-            <div class="code"><pre><code>git clone https://github.com/agentstatelabs/SMEEP
-cd SMEEP
-pip install -r requirements.txt</code></pre></div>
+            <div class="code"><pre><code>pipx install git+https://github.com/agentstatelabs/SMEEP
+smeep plans</code></pre></div>
           </div>
         </div>
         <div class="step">
           <div>
             <h3>Check what SMEEP sees</h3>
             <p>Your hardware fingerprint decides which results yours are grouped with.</p>
-            <div class="code"><pre><code>./smeep hardware</code></pre></div>
+            <div class="code"><pre><code>smeep hardware</code></pre></div>
           </div>
         </div>
         <div class="step">
           <div>
             <h3>Run the ladder against a model</h3>
             <div class="code"><pre><code>ollama pull granite4.1:8b
-./smeep run tool-ladder \
+smeep run tool-ladder \
   --model granite4.1:8b \
   --github yourhandle</code></pre></div>
             <p>Most current small models pass all of the ladder. For something harder, run <code>agent-tasks</code> the same way. Beyond tool calling there are <code>speed</code>, <code>structured-output</code>, <code>reasoning</code> and <code>long-context</code>.</p>
-            <p>Driving a board from your laptop? Run <code>./smeep hardware &gt; hw.json</code> on the board, then add <code>--host http://&lt;board&gt;:11434 --hardware-file hw.json</code> so the result records the board, not the laptop.</p>
+            <p>Driving a board from your laptop? Run <code>smeep hardware &gt; hw.json</code> on the board, then add <code>--host http://&lt;board&gt;:11434 --hardware-file hw.json</code> so the result records the board, not the laptop.</p>
           </div>
         </div>
         <div class="step">
           <div>
             <h3>Publish it</h3>
-            <p>Validates the result and opens a pull request. Without the <a href="https://cli.github.com/">GitHub CLI</a> it prints the manual steps instead.</p>
-            <div class="code"><pre><code>./smeep submit results/&lt;path it printed&gt;</code></pre></div>
+            <p>Validates the result and opens a pull request, from a fork if you don't have push access. Add <code>--dry-run</code> to see the steps first. Without the <a href="https://cli.github.com/">GitHub CLI</a> it prints the manual steps instead.</p>
+            <div class="code"><pre><code>smeep submit results/&lt;path it printed&gt;</code></pre></div>
           </div>
         </div>
       </div>

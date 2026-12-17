@@ -37,3 +37,22 @@ jobs:
                   print(f"INVALID  {f}: {'/'.join(map(str, e.absolute_path))}: {e.message}")
           sys.exit(1 if bad else 0)
           PY
+
+  package:
+    # What `pipx install git+https://github.com/agentstatelabs/SMEEP` gives
+    # people: the installed command, run outside the repo, on the oldest
+    # Python we support.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pipx install --python "$(which python)" .
+      - name: The installed copy works outside the repo
+        working-directory: ${{ runner.temp }}
+        run: |
+          smeep version
+          smeep plans
+          test "$(smeep plans | grep -c ' tests ')" = "$(ls "$GITHUB_WORKSPACE"/plans/*.yaml | wc -l)"
+          smeep hardware

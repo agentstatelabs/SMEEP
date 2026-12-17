@@ -1,6 +1,6 @@
 # Writing a plan
 
-A plan is a YAML file in `plans/` that lists tests to run against a model. `./smeep run <plan-id>`
+A plan is a YAML file in `plans/` that lists tests to run against a model. `smeep run <plan-id>`
 runs it; the result records the plan id and version, so results are only ever compared with
 results from the same plan version. The full format is in
 [schemas/plan.schema.json](../schemas/plan.schema.json), and CI checks every plan against it.

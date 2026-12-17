@@ -24,18 +24,20 @@ GitLab copy on our own infrastructure, but it is a downstream mirror — don't s
 
 ## Submitting a result
 
-You need Ollama and a model that supports tool calling.
+Install SMEEP (see the [README](README.md#quick-start)), then:
 
 ```bash
 # 1. Run a plan. The result lands at a canonical path — you never name the file.
-./smeep run tool-ladder --model granite4.1:8b --github yourhandle
+smeep run tool-ladder --model granite4.1:8b --github yourhandle
 
-# 2. Validate and open a PR.
-./smeep submit results/<the path it printed>
+# 2. Validate it and open a PR. --dry-run shows the steps without touching GitHub.
+smeep submit results/<the path it printed>
 ```
 
-`smeep submit` needs the [`gh`](https://cli.github.com/) CLI. Without it, it prints
-manual fork-and-PR steps instead.
+`smeep submit` uses the [`gh`](https://cli.github.com/) CLI: it clones the repo into a
+temporary folder, forks it to your account if you don't have push access, adds your file
+on a new branch, and opens the pull request. Without `gh`, it prints the manual
+fork-and-PR steps instead.
 
 Your PR should answer, in the body:
 

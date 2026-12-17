@@ -250,7 +250,7 @@
   function emptyPlan() {
     return h('div', { class: 'empty' },
       h('p', { text: 'Nothing published for this plan yet. Yours could be the first.' }),
-      h('p', null, h('code', { text: './smeep run ' + state.plan + ' --model <model> --github <you>' })),
+      h('p', null, h('code', { text: 'smeep run ' + state.plan + ' --model <model> --github <you>' })),
       h('p', null, h('a', { href: './#run', text: 'How to run SMEEP and publish a result' })));
   }
 
