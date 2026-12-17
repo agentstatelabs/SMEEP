@@ -1,0 +1,511 @@
+{
+  "schema_version": "2",
+  "result_id": "3906bcdd-249a-4434-a813-341ae8f73117",
+  "submitted_at": "2026-12-16T22:49:54Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "nvfp4",
+    "parameter_count": "5.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "45d11505b91d"
+  },
+  "smeep_version": "git:68a218ec",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 5064,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Calculate the time from 09:40 to 10:00:\n   $60 - 40 = 20$ minutes.\n\n2. Calculate the time from 10:00 to 13:00:\n   $3$ hours $\\times 60$ minutes/hour $= 180$ minutes.\n\n3. Calculate the time from 13:00 to 13:15:\n   $15$ minutes.\n\n4. Add the durations:\n$20 \\text{ minutes} + 180 \\text{ minut",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1799.1,
+        "gen_tokens": 832,
+        "gen_per_s": 165.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 1796,
+      "tool_calls": null,
+      "reply_preview": "Total eggs bought: $3 \\times 12 = 36$\nUnbroken eggs: $36 - 7 = 29$\n\nANSWER: 29",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2159.1,
+        "gen_tokens": 293,
+        "gen_per_s": 166.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 3115,
+      "tool_calls": null,
+      "reply_preview": "Discounted Price Calculation:\n1. Calculate the discount amount: $80 \\times 0.25 = \\$20$\n2. Calculate the price after discount: $\\$80 - \\$20 = \\$60$\n\nSales Tax Calculation:\n3. Calculate the sales tax (8% of $60): $60 \\times 0.08 = \\$4.80$\n4. Calculate the final price: $\\$60 + \\$4.80 = \\$64.80$\n\nANSWE",
+      "metrics": {
+        "prompt_tokens": 60,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2309.9,
+        "gen_tokens": 582,
+        "gen_per_s": 188.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 3748,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Determine the intervals: Bus A leaves every 12 minutes. Bus B leaves every 18 minutes.\n2. Find the Least Common Multiple (LCM) of 12 and 18 to find how often they leave together.\nMultiples of 12: 12, 24, **36**, 48, 60, ...\nMultiples of 18: 18, **36**, 54, 72, ...\nThe LCM is 36 minutes.\n",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 5172.8,
+        "gen_tokens": 720,
+        "gen_per_s": 193.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 3746,
+      "tool_calls": null,
+      "reply_preview": "The year has 365 days.\nTo find the number of Fridays, we divide the total number of days by 7 to find the number of full weeks and the remainder.\n\n$365 \\div 7 = 52$ with a remainder of $1$.\n\nThis means the year consists of 52 full weeks and 1 extra day.\n\n1.  The 52 full weeks account for $52 \\times ",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_cached_tokens": 12,
+        "prompt_per_s": 2237.1,
+        "gen_tokens": 663,
+        "gen_per_s": 178.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 4812,
+      "tool_calls": null,
+      "reply_preview": "The problem requires calculating the net rate at which the tank fills when all three pipes are operating simultaneously.\n\n1.  **Determine the filling/draining rates:**\n    *   Pipe A fills: $1/6$ tank per hour.\n    *   Pipe B fills: $1/3$ tank per hour.\n    *   Pipe C drains: $1/4$ tank per hour (ne",
+      "metrics": {
+        "prompt_tokens": 75,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 5149.4,
+        "gen_tokens": 861,
+        "gen_per_s": 179.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 10937,
+      "tool_calls": null,
+      "reply_preview": "We are looking for the number of integers $N$ such that $1 \\le N \\le 200$, and $N$ is divisible by 3 or 5, but $N$ is not divisible by 15.\n\nLet $A$ be the set of numbers divisible by 3, $B$ be the set of numbers divisible by 5, and $C$ be the set of numbers divisible by 15. We want to find $|(A \\cup",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2819.8,
+        "gen_tokens": 2058,
+        "gen_per_s": 188.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 8989,
+      "tool_calls": null,
+      "reply_preview": "Cho owns neither the cat nor the parrot. Since there are only three pets (cat, dog, parrot), Cho must own the dog. (Cho = Dog).\n\nThe remaining pets are the cat and the parrot, owned by Ana and Ben.\n\nAna does not own the dog (already satisfied).\n\nThe parrot's owner lives next to Ben. This implies tha",
+      "metrics": {
+        "prompt_tokens": 78,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2154.6,
+        "gen_tokens": 1398,
+        "gen_per_s": 156.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 6509,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age.\nWe are given $B = 30$.\n\nThe problem states that Alice is twice as old as Bob was when Alice was as old as Bob is now (30).\n\n1. Determine the time elapsed since Alice was 30.\nThe time elapsed is $A - 30$.\n\n2. Determine Bob's age at that tim",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 5448.2,
+        "gen_tokens": 1071,
+        "gen_per_s": 165.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 1492,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Starting apples: 5\n2. I eat 2 apples: $5 - 2 = 3$ apples\n3. I give 1 apple to a friend: $3 - 1 = 2$ apples\n4. (The actions involving pears, oranges, and eggs do not affect the number of apples.)\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 78,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1400.3,
+        "gen_tokens": 333,
+        "gen_per_s": 233.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 6178,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n1.  **Calculate the position of the Minute Hand:**\n    The minute hand moves $6^\\circ$ per minute. At 15 minutes, the minute hand is at $15 \\times 6^\\circ = 90^\\circ$ from the 12 position.\n\n2.  **Calculate the position of the Hour Hand:**\n    The hour hand moves $0.5^\\circ$ per minute.",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 5305.8,
+        "gen_tokens": 1099,
+        "gen_per_s": 178.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 3682,
+      "tool_calls": null,
+      "reply_preview": "The total number of possible outcomes when rolling two six-sided dice is $6 \\times 6 = 36$.\n\nWe need to find the combinations $(d_1, d_2)$ such that their sum $d_1 + d_2 = 8$.\nThe possible pairs are:\n1. (2, 6)\n2. (3, 5)\n3. (4, 4)\n4. (5, 3)\n5. (6, 2)\n\nThere are 5 favorable outcomes.\n\nThe probability ",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2160.9,
+        "gen_tokens": 728,
+        "gen_per_s": 199.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 14732,
+      "tool_calls": null,
+      "reply_preview": "We need to count how many times the digit 7 appears when writing out all whole numbers from 1 to 300. We can count the occurrences based on the place value (units, tens, hundreds).\n\n1. **Numbers from 1 to 99:**\n* **Units place:** Numbers ending in 7: 7, 17, 27, 37, 47, 57, 67, 77, 87, 97 (10 times).",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4048.0,
+        "gen_tokens": 2433,
+        "gen_per_s": 165.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 13861,
+      "tool_calls": null,
+      "reply_preview": "The calculation involves finding the total number of days between January 1, 2026, and December 14, 2026, and then determining the shift in the day of the week modulo 7.\n\n1.  **Calculate the number of days elapsed:**\n    *   Days remaining in January: $31 - 1 = 30$\n    *   February (2026 is not a le",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1093.2,
+        "gen_tokens": 2125,
+        "gen_per_s": 154.3
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 2110,
+      "tool_calls": null,
+      "reply_preview": "The word is LEVEL.\nTotal number of letters $n = 5$.\nThe letters are L, E, V, E, L.\n\nWe have repetitions:\nNumber of L's ($n_L$) = 2\nNumber of E's ($n_E$) = 2\nNumber of V's ($n_V$) = 1\n\nThe formula for distinct arrangements is $\\frac{n!}{n_1! n_2! \\cdots n_k!}$.\n\nNumber of distinct arrangements = $\\fr",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2124.4,
+        "gen_tokens": 306,
+        "gen_per_s": 147.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 5948,
+      "tool_calls": null,
+      "reply_preview": "We are looking for the smallest positive integer $x$ satisfying the following congruences:\n1. $x \\equiv 2 \\pmod{3}$\n2. $x \\equiv 3 \\pmod{5}$\n3. $x \\equiv 2 \\pmod{7}$\n\nStep 1: Combine congruences 1 and 3.\nSince $x \\equiv 2 \\pmod{3}$ and $x \\equiv 2 \\pmod{7}$, and $\\gcd(3, 7) = 1$, we have $x \\equiv 2",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2806.3,
+        "gen_tokens": 1320,
+        "gen_per_s": 223.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 4141,
+      "tool_calls": null,
+      "reply_preview": "Total work required = 5 workers $\\times$ 12 days = 60 worker-days.\n\nWork done in the first 4 days = 5 workers $\\times$ 4 days = 20 worker-days.\n\nRemaining work = $60 - 20 = 40$ worker-days.\n\nAfter 4 days, 3 workers leave, leaving $5 - 3 = 2$ workers.\n\nTime needed for the remaining workers = $\\frac{\\",
+      "metrics": {
+        "prompt_tokens": 67,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4183.8,
+        "gen_tokens": 570,
+        "gen_per_s": 138.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 6017,
+      "tool_calls": null,
+      "reply_preview": "The total number of cards is 52. There are 13 hearts in the deck.\n\nWe calculate the probability of drawing two hearts sequentially without replacement.\n\n1. Probability that the first card is a heart ($P(H_1)$):\nThere are 13 hearts out of 52 cards.\n$$P(H_1) = \\frac{13}{52} = \\frac{1}{4}$$\n\n2. Probabi",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1165.3,
+        "gen_tokens": 1116,
+        "gen_per_s": 187.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 4497,
+      "tool_calls": null,
+      "reply_preview": "A is a knight.\n\nWorking:\nLet K denote Knight (truth-teller) and N denote Knave (liar).\n\nWe analyze the possibilities for A:\n\nCase 1: A is a Knight (K).\nIf A is K, A's statement (\"B is a knave\") must be true. Thus, B is a Knave (N).\nNow check B's statement. Since B is N, B's statement (\"A and I are t",
+      "metrics": {
+        "prompt_tokens": 69,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4124.0,
+        "gen_tokens": 801,
+        "gen_per_s": 179.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 3183,
+      "tool_calls": null,
+      "reply_preview": "Working:\n1. Calculate the time taken for the trip up:\nTime up = Distance / Speed = $18 \\text{ km} / 12 \\text{ km/h} = 1.5 \\text{ hours}$.\n\n2. Calculate the time taken for the trip down:\nTime down = Distance / Speed = $18 \\text{ km} / 36 \\text{ km/h} = 0.5 \\text{ hours}$.\n\n3. Calculate the total dist",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4301.0,
+        "gen_tokens": 754,
+        "gen_per_s": 238.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 6641,
+      "tool_calls": null,
+      "reply_preview": "**Working:**\n\n1. **Initial State:** The barrel holds 40 litres of juice. The concentration of juice is 100%.\n\n2. **First Removal (8 litres):**\n   * We remove 8 litres of the mixture. Since the initial concentration is 100%, 8 litres of pure juice is removed.\n   * Juice remaining = $40 - 8 = 32$ litr",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_cached_tokens": 12,
+        "prompt_per_s": 3803.8,
+        "gen_tokens": 1091,
+        "gen_per_s": 165.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 10405,
+      "tool_calls": null,
+      "reply_preview": "The total number of possible outcomes when rolling three fair six-sided dice is $6^3 = 216$.\n\nWe need to find the number of combinations $(x_1, x_2, x_3)$ such that $x_1 + x_2 + x_3 = 10$, where $1 \\le x_i \\le 6$.\n\nWe systematically list the possible combinations, considering the possible values for",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1459.9,
+        "gen_tokens": 2550,
+        "gen_per_s": 246.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 4605,
+      "tool_calls": null,
+      "reply_preview": "We need to find the last two digits of $7^{2026}$, which is equivalent to finding $7^{2026} \\pmod{100}$.\n\nWe first look for the cycle length of powers of 7 modulo 100.\nCalculate the first few powers of 7:\n$7^1 \\equiv 7 \\pmod{100}$\n$7^2 = 49 \\pmod{100}$\n$7^3 = 49 \\cdot 7 = 343 \\equiv 43 \\pmod{100}$\n$",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3145.7,
+        "gen_tokens": 906,
+        "gen_per_s": 197.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 9145,
+      "tool_calls": null,
+      "reply_preview": "The calculation involves summing the days remaining in 2026 and the days elapsed in 2027.\n\n**Working:**\n\n1. **Days remaining in 2026 (from 17 March 2026 to 31 December 2026):**\n*   March: $31 - 17 + 1 = 15$ days\n*   April: 30 days\n*   May: 31 days\n*   June: 30 days\n*   July: 31 days\n*   August: 31 d",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2510.6,
+        "gen_tokens": 1960,
+        "gen_per_s": 215.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 10020,
+      "tool_calls": null,
+      "reply_preview": "We want to find the number of integers $N$ such that $1 \\le N \\le 1000$ and $N$ is not divisible by 2, 3, or 5. This is equivalent to finding the count of numbers $N$ such that $\\gcd(N, 2 \\cdot 3 \\cdot 5) = \\gcd(N, 30) = 1$.\n\nWe use the Principle of Inclusion-Exclusion (PIE). Let $S$ be the set of i",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_cached_tokens": 13,
+        "prompt_per_s": 1323.3,
+        "gen_tokens": 2278,
+        "gen_per_s": 228.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 12914,
+      "tool_calls": null,
+      "reply_preview": "This problem asks for the number of ways to reach step 12, moving 1, 2, or 3 steps at a time, while avoiding landing on step 7.\n\nLet $A(n)$ be the number of ways to reach step $n$. The recurrence relation is $A(n) = A(n-1) + A(n-2) + A(n-3)$, provided $n \\neq 7$. If $n=7$, $A(7)=0$.\n\nWe start at ste",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4613.8,
+        "gen_tokens": 2834,
+        "gen_per_s": 220.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 8418,
+      "tool_calls": null,
+      "reply_preview": "The total number of paths from $(0,0)$ to $(5,4)$ without restrictions is calculated by finding the number of ways to arrange 5 Right moves (R) and 4 Up moves (U), totaling 9 moves.\nTotal paths = $\\binom{9}{5} = \\frac{9!}{5!4!} = \\frac{9 \\times 8 \\times 7 \\times 6}{4 \\times 3 \\times 2 \\times 1} = 12",
+      "metrics": {
+        "prompt_tokens": 68,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3310.0,
+        "gen_tokens": 1323,
+        "gen_per_s": 157.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 15607,
+      "tool_calls": null,
+      "reply_preview": "The problem asks for the number of integers $N$ such that $1 \\le N \\le 1000$ and the sum of its digits is exactly 10.\n\nWe analyze the numbers based on the number of digits:\n\n1. **1-digit numbers (1 to 9):** The maximum sum of digits is 9. No 1-digit number satisfies the condition. (Count = 0)\n\n2. **",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3800.4,
+        "gen_tokens": 3276,
+        "gen_per_s": 210.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 14094,
+      "tool_calls": null,
+      "reply_preview": "The calculation proceeds as follows:\n\n1. **Determine the day of the week for January 1, 2028.**\n   * January 1, 2026 was a Thursday.\n   * Since 2026 and 2027 are not leap years, the day shifts forward by 1 day each year.\n   * January 1, 2028 will be Thursday + 2 days = Saturday.\n\n2. **Calculate the ",
+      "metrics": {
+        "prompt_tokens": 50,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2077.7,
+        "gen_tokens": 2273,
+        "gen_per_s": 161.8
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 9641,
+      "tool_calls": null,
+      "reply_preview": "The runners are Ada (A), Bo (B), Cy (C), Di (D), and Ed (E). We need to determine the finishing order (1st to 5th).\n\nConstraints derived from the clues:\n1. Ada finished ahead of Bo (A > B).\n2. Ada finished behind Cy (C > A).\n3. Ed finished immediately after Bo (B is immediately followed by E, so B, ",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2007.8,
+        "gen_tokens": 1679,
+        "gen_per_s": 175.1
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.7,
+    "memory_mb": 7050,
+    "gpu_memory_mb": 7050,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 179.4
+    },
+    "passes": 27,
+    "fails": 3,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 30,
+    "score": "27/30",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "3/3",
+      "4": "4/4",
+      "5": "6/7",
+      "6": "5/6",
+      "7": "4/5"
+    }
+  }
+}

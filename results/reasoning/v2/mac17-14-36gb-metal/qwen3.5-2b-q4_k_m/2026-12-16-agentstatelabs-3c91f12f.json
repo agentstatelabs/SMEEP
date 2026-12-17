@@ -1,0 +1,482 @@
+{
+  "schema_version": "2",
+  "result_id": "3c91f12f-f642-48f2-85ad-eca49be94e5f",
+  "submitted_at": "2026-12-16T22:57:09Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "1e2d21a4f03a"
+  },
+  "smeep_version": "git:68a218ec",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 42474,
+      "tool_calls": null,
+      "reply_preview": "To find the duration of the trip in minutes, we calculate the difference between the end time and the start time.\n\n1.  **Convert times to minutes from midnight:**\n    *   Start time (09:40): $(9 \\times 60) + 40 = 540 + 40 = 580$ minutes.\n    *   End time (13:15): $(13 \\times 60) + 15 = 780 + 15 = 79",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 912.4,
+        "gen_tokens": 5772,
+        "gen_per_s": 136.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 55693,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 1464.1,
+        "gen_tokens": 8136,
+        "gen_per_s": 146.3
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 55984,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 65,
+        "prompt_per_s": 929.1,
+        "gen_tokens": 8127,
+        "gen_per_s": 145.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 11144,
+      "tool_calls": null,
+      "reply_preview": "To find when they leave together, we need to find the Least Common Multiple (LCM) of their departure intervals (12 minutes and 18 minutes).\n\n1.  **Find the LCM of 12 and 18:**\n    *   $12 = 2^2 \\times 3$\n    *   $18 = 2 \\times 3^2$\n    *   $\\text{LCM} = 2^2 \\times 3^2 = 4 \\times 9 = 36$\n\n2.  **Calcu",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 2082.2,
+        "gen_tokens": 1528,
+        "gen_per_s": 137.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 54540,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 48,
+        "prompt_per_s": 1424.6,
+        "gen_tokens": 8144,
+        "gen_per_s": 149.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 31422,
+      "tool_calls": null,
+      "reply_preview": "To find the time until the tank is full, we calculate the net rate of filling by summing the rates of the pipes and the drain.\n\n1.  **Calculate individual rates:**\n    *   Pipe A fills the tank in 6 hours: Rate = $+ \\frac{1}{6}$ tank/hour.\n    *   Pipe B fills the tank in 3 hours: Rate = $+ \\frac{1}",
+      "metrics": {
+        "prompt_tokens": 80,
+        "prompt_per_s": 2277.1,
+        "gen_tokens": 4406,
+        "gen_per_s": 140.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 57247,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 893.4,
+        "gen_tokens": 8135,
+        "gen_per_s": 142.3
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 36218,
+      "tool_calls": null,
+      "reply_preview": "1.  **Analyze Cho's Pet:**\n    *   We know there are three pets: Cat, Dog, and Parrot.\n    *   Constraint: \"Cho owns neither the cat nor the parrot.\"\n    *   Since each person owns exactly one pet, Cho must own the remaining pet: the **Dog**.\n\n2.  **Analyze Remaining Pets:**\n    *   The remaining pe",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 2412.4,
+        "gen_tokens": 5140,
+        "gen_per_s": 142.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 29447,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age ($30$).\n\n1.  **Identify the reference time:** The phrase \"when Alice was as old as Bob is now\" means we are looking at a past moment when Alice was 30 years old.\n2.  **Calculate the time difference:** Since Alice is currently $A$, and she w",
+      "metrics": {
+        "prompt_tokens": 57,
+        "prompt_per_s": 840.0,
+        "gen_tokens": 4582,
+        "gen_per_s": 156.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 10553,
+      "tool_calls": null,
+      "reply_preview": "Start with 5 apples.\nEat 2 apples: $5 - 2 = 3$ apples remaining.\nGive 1 apple to a friend: $3 - 1 = 2$ apples remaining.\nThe other items (pears, oranges, eggs) do not affect the number of apples.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 85,
+        "prompt_per_s": 1207.4,
+        "gen_tokens": 1624,
+        "gen_per_s": 155.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 56104,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1613.5,
+        "gen_tokens": 8139,
+        "gen_per_s": 145.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 7661,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that the sum of two fair six-sided dice is 8, we follow these steps:\n\n1.  **Determine the total number of possible outcomes:**\n    Each die has 6 faces (numbered 1 through 6). Since there are two dice, the total number of combinations is:\n    $$6 \\times 6 = 36$$\n\n2.  **Identi",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_per_s": 1618.3,
+        "gen_tokens": 1316,
+        "gen_per_s": 172.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 57558,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 53,
+        "prompt_per_s": 1609.0,
+        "gen_tokens": 8139,
+        "gen_per_s": 141.5
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 67653,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 754.3,
+        "gen_tokens": 8137,
+        "gen_per_s": 120.5
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 71333,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 42,
+        "prompt_per_s": 681.6,
+        "gen_tokens": 8150,
+        "gen_per_s": 114.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 67804,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_per_s": 902.4,
+        "gen_tokens": 8122,
+        "gen_per_s": 120.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 19432,
+      "tool_calls": null,
+      "reply_preview": "To solve this, we calculate the total work required in terms of \"worker-days\" (one worker working for one day).\n\n1.  **Calculate Total Work:**\n    With 5 workers working for 12 days:\n    $$5 \\text{ workers} \\times 12 \\text{ days} = 60 \\text{ worker-days}$$\n\n2.  **Calculate Work Done in First 4 Days:",
+      "metrics": {
+        "prompt_tokens": 72,
+        "prompt_per_s": 1050.8,
+        "gen_tokens": 2458,
+        "gen_per_s": 127.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 14569,
+      "tool_calls": null,
+      "reply_preview": "To find the probability that both cards are hearts, we can calculate the probability step-by-step using the multiplication rule for dependent events (since the cards are drawn without replacement).\n\n1.  **First Card:** There are 52 cards in a standard deck and 13 of them are hearts.\n    $$P(\\text{1s",
+      "metrics": {
+        "prompt_tokens": 59,
+        "prompt_per_s": 1024.8,
+        "gen_tokens": 1895,
+        "gen_per_s": 130.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 53419,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 74,
+        "prompt_per_s": 1109.9,
+        "gen_tokens": 8118,
+        "gen_per_s": 152.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 9969,
+      "tool_calls": null,
+      "reply_preview": "To find the average speed for the round trip, use the formula:\n\n$$ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} $$\n\n1.  **Calculate Total Distance:**\n    The cyclist travels 18 km up and 18 km down.\n    $$ \\text{Total Distance} = 18 + 18 = 36 \\text{ km} $$\n\n2.  **Calculate ",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 2130.9,
+        "gen_tokens": 1409,
+        "gen_per_s": 142.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 52933,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 79,
+        "prompt_per_s": 2265.2,
+        "gen_tokens": 8113,
+        "gen_per_s": 153.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 55768,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 56,
+        "prompt_per_s": 1635.8,
+        "gen_tokens": 8136,
+        "gen_per_s": 146.0
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 44604,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of $7^{2026}$, we need to calculate $7^{2026} \\pmod{100}$.\n\nFirst, let's determine the pattern of powers of 7 modulo 100:\n*   $7^1 = 7$\n*   $7^2 = 49$\n*   $7^3 = 343 \\equiv 43 \\pmod{100}$\n*   $7^4 = 2401 \\equiv 01 \\pmod{100}$\n\nWe observe that the powers of 7 repeat every ",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_per_s": 1393.7,
+        "gen_tokens": 6695,
+        "gen_per_s": 150.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 53101,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 62,
+        "prompt_per_s": 1853.6,
+        "gen_tokens": 8130,
+        "gen_per_s": 153.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 55109,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 1633.1,
+        "gen_tokens": 8137,
+        "gen_per_s": 147.8
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 52982,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 84,
+        "prompt_per_s": 2222.8,
+        "gen_tokens": 8108,
+        "gen_per_s": 153.2
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 54943,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 73,
+        "prompt_per_s": 2112.8,
+        "gen_tokens": 8119,
+        "gen_per_s": 147.9
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 53480,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 52,
+        "prompt_per_s": 1539.3,
+        "gen_tokens": 8140,
+        "gen_per_s": 152.4
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 55028,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 55,
+        "prompt_per_s": 892.6,
+        "gen_tokens": 8137,
+        "gen_per_s": 148.1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 54680,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 77,
+        "prompt_per_s": 2245.9,
+        "gen_tokens": 8115,
+        "gen_per_s": 148.6
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.4,
+    "memory_mb": 1664,
+    "gpu_memory_mb": 1664,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 146.2
+    },
+    "passes": 11,
+    "fails": 19,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 30,
+    "score": "11/30",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/3",
+      "3": "2/3",
+      "4": "3/4",
+      "5": "2/7",
+      "6": "2/6",
+      "7": "0/5"
+    }
+  }
+}
