@@ -1,0 +1,361 @@
+{
+  "schema_version": "2",
+  "result_id": "6637f4d8-3a28-47ed-8b8c-34053f281abe",
+  "submitted_at": "2026-12-16T22:11:09Z",
+  "plan": {
+    "id": "structured-output",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "gemma4:e2b",
+    "quantization": "nvfp4",
+    "parameter_count": "5.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "45d11505b91d"
+  },
+  "smeep_version": "git:68a218ec",
+  "runs": [
+    {
+      "test_id": "so1-person",
+      "duration_ms": 1363,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Porto\"\n}\n```",
+      "metrics": {
+        "prompt_tokens": 38,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 826.8,
+        "gen_tokens": 287,
+        "gen_per_s": 218.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so1-dates",
+      "duration_ms": 1956,
+      "tool_calls": null,
+      "reply_preview": "2025-03-03\n2024-11-09\n2026-01-17",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 1780.8,
+        "gen_tokens": 430,
+        "gen_per_s": 224.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-json-only",
+      "duration_ms": 1817,
+      "tool_calls": null,
+      "reply_preview": "{\"invoice\": \"INV-20931\", \"currency\": \"EUR\", \"amount\": 1284.50}",
+      "metrics": {
+        "prompt_tokens": 94,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 7239.9,
+        "gen_tokens": 353,
+        "gen_per_s": 196.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-labels",
+      "duration_ms": 2309,
+      "tool_calls": null,
+      "reply_preview": "[\"billing\", \"feature\", \"account\", \"bug\", \"billing\"]",
+      "metrics": {
+        "prompt_tokens": 106,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 6424.2,
+        "gen_tokens": 434,
+        "gen_per_s": 189.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so2-csv",
+      "duration_ms": 284,
+      "tool_calls": null,
+      "reply_preview": "name,role,start_year\nDana,SRE,2021\nEli,data engineer,2023\nFatima,manager,2019",
+      "metrics": {
+        "prompt_tokens": 90,
+        "prompt_per_s": 6555.4,
+        "gen_tokens": 37,
+        "gen_per_s": 139.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-format",
+      "duration_ms": 2369,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"order_id\": \"A-7731\",\n  \"items\": [\n    {\n      \"sku\": \"PC-NODE-8\",\n      \"qty\": 4\n    },\n    {\n      \"sku\": \"RACK-12U\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"PSU-65W\",\n      \"qty\": 1\n    }\n  ],\n  \"total\": 2316.00\n}",
+      "metrics": {
+        "prompt_tokens": 97,
+        "prompt_cached_tokens": 13,
+        "prompt_per_s": 6401.3,
+        "gen_tokens": 542,
+        "gen_per_s": 232.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so3-order-free",
+      "duration_ms": 2285,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"order_id\": \"A-7731\",\n  \"items\": [\n    {\n      \"sku\": \"PC-NODE-8\",\n      \"qty\": 4\n    },\n    {\n      \"sku\": \"RACK-12U\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"PSU-65W\",\n      \"qty\": 1\n    }\n  ],\n  \"total\": 2316.00\n}\n```",
+      "metrics": {
+        "prompt_tokens": 98,
+        "prompt_cached_tokens": 23,
+        "prompt_per_s": 7109.1,
+        "gen_tokens": 609,
+        "gen_per_s": 268.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-nulls",
+      "duration_ms": 1390,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"name\": \"Rosa Delgado\",\n  \"email\": \"rosa.delgado@example.org\",\n  \"phone\": null,\n  \"company\": null\n}",
+      "metrics": {
+        "prompt_tokens": 49,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4299.7,
+        "gen_tokens": 276,
+        "gen_per_s": 200.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so4-people",
+      "duration_ms": 2332,
+      "tool_calls": null,
+      "reply_preview": "```json\n[\n  {\n    \"name\": \"Kenji\",\n    \"team\": \"storage\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Lena\",\n    \"team\": \"networking\",\n    \"on_call\": true\n  },\n  {\n    \"name\": \"Marco\",\n    \"team\": \"storage\",\n    \"on_call\": false\n  },\n  {\n    \"name\": \"Nadia\",\n    \"team\": \"networking\",\n    \"on_call\": fa",
+      "metrics": {
+        "prompt_tokens": 78,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 5363.5,
+        "gen_tokens": 529,
+        "gen_per_s": 228.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-units",
+      "duration_ms": 3056,
+      "tool_calls": null,
+      "reply_preview": "```json\n[\n  {\n    \"board\": \"Pi 5\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 128\n  },\n  {\n    \"board\": \"Orin Nano\",\n    \"ram_gb\": 8,\n    \"storage_gb\": 500\n  },\n  {\n    \"board\": \"Rock 5B\",\n    \"ram_gb\": 16,\n    \"storage_gb\": 2000\n  },\n  {\n    \"board\": \"Zero 2\",\n    \"ram_gb\": 0.5,\n    \"storage_gb\": 32\n  }\n]\n",
+      "metrics": {
+        "prompt_tokens": 131,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 8194.6,
+        "gen_tokens": 819,
+        "gen_per_s": 269.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-escaping",
+      "duration_ms": 1091,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"note\": \"Run \\\"smeep run\\\" from C:\\\\smeep\\\\bin, then type \\\"y\\\".\"\n}\n```",
+      "metrics": {
+        "prompt_tokens": 47,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 5105.0,
+        "gen_tokens": 196,
+        "gen_per_s": 181.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so5-totals",
+      "duration_ms": 3504,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"lines\": [\n    {\n      \"sku\": \"FAN-40\",\n      \"qty\": 3,\n      \"unit_price\": 12.50,\n      \"line_total\": 37.50\n    },\n    {\n      \"sku\": \"CABLE-C\",\n      \"qty\": 2,\n      \"unit_price\": 7.25,\n      \"line_total\": 14.50\n    },\n    {\n      \"sku\": \"STANDOFF-M3\",\n      \"qty\": 5,\n      \"unit_price\": 3.10,",
+      "metrics": {
+        "prompt_tokens": 84,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4742.4,
+        "gen_tokens": 758,
+        "gen_per_s": 218.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so6-csv-quoting",
+      "duration_ms": 4836,
+      "tool_calls": null,
+      "reply_preview": "name,quote,count\n\"Smith, Jo\",\"said \"\"hi\"\" twice\",3\nAli,no comment,0\n\"Kim\",\"5\"\" screen, too small\",12",
+      "metrics": {
+        "prompt_tokens": 128,
+        "prompt_cached_tokens": 12,
+        "prompt_per_s": 3452.3,
+        "gen_tokens": 718,
+        "gen_per_s": 149.8
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so6-utc",
+      "duration_ms": 5227,
+      "tool_calls": null,
+      "reply_preview": "```json\n[\n  \"2026-01-15T14:30:00Z\",\n  \"2026-03-02T14:15:00Z\",\n  \"2026-02-29T02:45:00Z\",\n  \"2026-06-30T18:50:00Z\"\n]\n```",
+      "metrics": {
+        "prompt_tokens": 169,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 3183.7,
+        "gen_tokens": 1139,
+        "gen_per_s": 220.5
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "so6-reorder",
+      "duration_ms": 2240,
+      "tool_calls": null,
+      "reply_preview": "```json\n[\n  \"CABLE-C\",\n  \"PSU-65W\",\n  \"RACK-12U\",\n  \"SD-128\",\n  \"STANDOFF-M3\"\n]\n```",
+      "metrics": {
+        "prompt_tokens": 151,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 7361.8,
+        "gen_tokens": 610,
+        "gen_per_s": 275.4
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "test_id": "so6-group",
+      "duration_ms": 2519,
+      "tool_calls": null,
+      "reply_preview": "```json\n{\n  \"Priya\": {\n    \"count\": 3,\n    \"ids\": [\n      5,\n      14,\n      22\n    ]\n  },\n  \"Tom\": {\n    \"count\": 2,\n    \"ids\": [\n      3,\n      7\n    ]\n  },\n  \"Lena\": {\n    \"count\": 2,\n    \"ids\": [\n      11,\n      30\n    ]\n  }\n}\n```",
+      "metrics": {
+        "prompt_tokens": 103,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 7024.4,
+        "gen_tokens": 534,
+        "gen_per_s": 213.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so6-merge",
+      "duration_ms": 5072,
+      "tool_calls": null,
+      "reply_preview": "{\n\"id\": \"C-118\",\n\"email\": \"hana.sato@example.jp\",\n\"plan\": \"pro\",\n\"updated_at\": \"2026-03-01T16:30:00Z\",\n\"name\": \"Hana Sato\",\n\"phone\": \"+81 3 5555 0101\"\n}",
+      "metrics": {
+        "prompt_tokens": 208,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2981.7,
+        "gen_tokens": 1089,
+        "gen_per_s": 218.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so6-unicode",
+      "duration_ms": 2738,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"speakers\": [\n    {\n      \"name\": \"Zo\u00eb \u00c5ngstr\u00f6m\",\n      \"city\": \"Malm\u00f6\"\n    },\n    {\n      \"name\": \"Jos\u00e9 N\u00fa\u00f1ez\",\n      \"city\": \"S\u00e3o Paulo\"\n    },\n    {\n      \"name\": \"\u0141ukasz \u017b\u00f3\u0142kiewski\",\n      \"city\": \"\u0141\u00f3d\u017a\"\n    }\n  ]\n}",
+      "metrics": {
+        "prompt_tokens": 76,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2106.4,
+        "gen_tokens": 524,
+        "gen_per_s": 194.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so7-invoice",
+      "duration_ms": 4582,
+      "tool_calls": null,
+      "reply_preview": "{\n  \"lines\": [\n    {\n      \"sku\": \"PC-NODE-8\",\n      \"qty\": 4,\n      \"unit_price\": 189.00,\n      \"discount_pct\": 0.10,\n      \"line_total\": 680.40\n    },\n    {\n      \"sku\": \"RACK-12U\",\n      \"qty\": 2,\n      \"unit_price\": 74.50,\n      \"discount_pct\": 0.00,\n      \"line_total\": 149.00\n    },\n    {\n     ",
+      "metrics": {
+        "prompt_tokens": 140,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 8168.9,
+        "gen_tokens": 1188,
+        "gen_per_s": 260.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "so7-table",
+      "duration_ms": 4323,
+      "tool_calls": null,
+      "reply_preview": "```json\n[\n  {\n    \"board\": \"Orin Nano Super\",\n    \"cores\": 6,\n    \"ram_gb\": 8.0,\n    \"gpu\": true,\n    \"price_usd\": 249.0,\n    \"in_stock\": true\n  },\n  {\n    \"board\": \"Pi 5\",\n    \"cores\": 4,\n    \"ram_gb\": 8.0,\n    \"gpu\": false,\n    \"price_usd\": 80.0,\n    \"in_stock\": false\n  },\n  {\n    \"board\": \"Rock 5",
+      "metrics": {
+        "prompt_tokens": 210,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 2284.7,
+        "gen_tokens": 1260,
+        "gen_per_s": 298.6
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 4.8,
+    "memory_mb": 7050,
+    "gpu_memory_mb": 7050,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 218.7
+    },
+    "passes": 18,
+    "fails": 2,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 20,
+    "score": "18/20",
+    "by_tier": {
+      "1": "2/2",
+      "2": "3/3",
+      "3": "2/2",
+      "4": "2/2",
+      "5": "3/3",
+      "6": "4/6",
+      "7": "2/2"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "schema_version": "2",
+  "result_id": "e384fabb-2b1b-4b73-978f-34a150990b5f",
+  "submitted_at": "2026-12-16T23:19:43Z",
+  "plan": {
+    "id": "reasoning",
+    "version": "2"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b",
+    "quantization": "mxfp8",
+    "parameter_count": "2.2B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "dfaf2605162e"
+  },
+  "smeep_version": "git:68a218ec",
+  "runs": [
+    {
+      "test_id": "r1-minutes",
+      "duration_ms": 24836,
+      "tool_calls": null,
+      "reply_preview": "To find the duration in minutes, we can convert both times into total minutes from midnight and subtract.\n\n1.  **Convert start time (09:40) to minutes:**\n    $9 \\times 60 + 40 = 540 + 40 = 580$ minutes.\n\n2.  **Convert end time (13:15) to minutes:**\n    $13 \\times 60 + 15 = 780 + 15 = 795$ minutes.\n\n",
+      "metrics": {
+        "prompt_tokens": 58,
+        "prompt_per_s": 2531.1,
+        "gen_tokens": 3512,
+        "gen_per_s": 141.6
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r1-eggs",
+      "duration_ms": 300001,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r2-discount",
+      "duration_ms": 5102,
+      "tool_calls": null,
+      "reply_preview": "1. Calculate the discounted price:\n   $80 \\times (1 - 0.25) = 80 \\times 0.75 = \\$60$\n\n2. Calculate the sales tax amount:\n   $\\$60 \\times 0.08 = \\$4.80$\n\n3. Add the tax to the discounted price:\n   $\\$60 + \\$4.80 = \\$64.80$\n\nANSWER: 64.80",
+      "metrics": {
+        "prompt_tokens": 62,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 1972.2,
+        "gen_tokens": 723,
+        "gen_per_s": 143.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-buses",
+      "duration_ms": 8545,
+      "tool_calls": null,
+      "reply_preview": "To find when they leave together, we need to find the Least Common Multiple (LCM) of their departure intervals.\n\n1.  **Find the LCM of 12 and 18:**\n    *   Multiples of 12: 12, 24, 36...\n    *   Multiples of 18: 18, 36...\n    *   The smallest common multiple is 36.\n\n2.  **Calculate the new time:**\n ",
+      "metrics": {
+        "prompt_tokens": 71,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 4265.3,
+        "gen_tokens": 1223,
+        "gen_per_s": 143.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r2-fridays",
+      "duration_ms": 300001,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-pipes",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-divisible",
+      "duration_ms": 300001,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r3-houses",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r4-ages",
+      "duration_ms": 37894,
+      "tool_calls": null,
+      "reply_preview": "Let $A$ be Alice's current age and $B$ be Bob's current age. We are given that $B = 30$.\n\nThe phrase \"when Alice was as old as Bob is now\" refers to a specific time in the past when Alice's age equaled Bob's current age ($30$).\n1.  **Find the time difference:** Since Alice is currently $A$, this eve",
+      "metrics": {
+        "prompt_tokens": 54,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 2676.0,
+        "gen_tokens": 5350,
+        "gen_per_s": 141.3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-distractor",
+      "duration_ms": 5974,
+      "tool_calls": null,
+      "reply_preview": "1. Start with 5 apples.\n2. Eat 2 apples: $5 - 2 = 3$ apples remaining.\n3. Give away 1 apple: $3 - 1 = 2$ apples remaining.\n4. Buying oranges and eggs does not affect the apple count.\n5. Receiving a pear does not affect the apple count.\n\nANSWER: 2",
+      "metrics": {
+        "prompt_tokens": 82,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 4642.2,
+        "gen_tokens": 847,
+        "gen_per_s": 142.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r4-clock",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r4-dice",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-sevens",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-weekday",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-letters",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-remainders",
+      "duration_ms": 300006,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-workers",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-cards",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r5-knights",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-roundtrip",
+      "duration_ms": 20491,
+      "tool_calls": null,
+      "reply_preview": "Time up = $18 \\text{ km} / 12 \\text{ km/h} = 1.5$ hours.\nTime down = $18 \\text{ km} / 36 \\text{ km/h} = 0.5$ hours.\nTotal distance = $18 + 18 = 36$ km.\nTotal time = $1.5 + 0.5 = 2$ hours.\nAverage speed = $36 \\text{ km} / 2 \\text{ h} = 18$ km/h.\n\nANSWER: 18",
+      "metrics": {
+        "prompt_tokens": 70,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 493.7,
+        "gen_tokens": 2886,
+        "gen_per_s": 142.0
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-dilution",
+      "duration_ms": 300001,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-dice3",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-lastdigits",
+      "duration_ms": 20742,
+      "tool_calls": null,
+      "reply_preview": "To find the last two digits of $7^{2026}$, we need to calculate $7^{2026} \\pmod{100}$.\n\nFirst, observe the pattern of powers of 7 modulo 100:\n- $7^1 = 7$\n- $7^2 = 49$\n- $7^3 = 343 \\equiv 43 \\pmod{100}$\n- $7^4 = 7 \\times 43 = 301 \\equiv 01 \\pmod{100}$\n\nThe powers of 7 modulo 100 repeat with a cycle o",
+      "metrics": {
+        "prompt_tokens": 44,
+        "prompt_cached_tokens": 3,
+        "prompt_per_s": 680.3,
+        "gen_tokens": 2921,
+        "gen_per_s": 141.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "r6-days",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r6-coprime",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-stairs",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-grid",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-digitsum",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-leapday",
+      "duration_ms": 300003,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "r7-race",
+      "duration_ms": 300002,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    }
+  ],
+  "resources": {
+    "load_seconds": 0.9,
+    "memory_mb": 2995,
+    "gpu_memory_mb": 2995,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 142.0
+    },
+    "passes": 7,
+    "fails": 0,
+    "errors": 23,
+    "skips": 0,
+    "eligible": 30,
+    "score": "7/30",
+    "by_tier": {
+      "1": "1/2",
+      "2": "2/3",
+      "3": "0/3",
+      "4": "2/4",
+      "5": "0/7",
+      "6": "2/6",
+      "7": "0/5"
+    }
+  }
+}
