@@ -1,0 +1,122 @@
+{
+  "schema_version": "2",
+  "result_id": "a47fd464-4efe-47df-b4bf-4f3e6425e0dc",
+  "submitted_at": "2026-12-17T01:17:11Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "lfm3:1.7b",
+    "quantization": "nvfp4",
+    "parameter_count": "1.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "f609fc0ab12a"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 19853,
+      "tool_calls": null,
+      "reply_preview": "At the edge of the fog\u2011drenched cliffs, Keeper Elias tended his great lantern each night, watching the beam carve a steady line through the churning sea. One moonless evening, while polishing the glass lens, a smooth stone slid from the tide and rested against the railing. Curiosity pricked his mind",
+      "metrics": {
+        "prompt_tokens": 34,
+        "prompt_per_s": 2955.7,
+        "gen_tokens": 3893,
+        "gen_per_s": 196.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 7720,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 30,
+        "prompt_cached_tokens": 6,
+        "prompt_per_s": 2987.5,
+        "gen_tokens": 1471,
+        "gen_per_s": 196.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 5891,
+      "tool_calls": null,
+      "reply_preview": "Between\u202fJan\u202f1\u202fand\u202fJan\u202f25, nodes\u202f1\u201316 repeatedly refreshed container images, applied kernel updates, ran load\u2011tests, pruned Ollama model caches, adjusted fan profiles, and handled link\u2011flap or swap\u2011usage events, while also performing SMART checks on NVMe drives and logging network\u2011firmware status. Th",
+      "metrics": {
+        "prompt_tokens": 2005,
+        "prompt_cached_tokens": 6,
+        "prompt_per_s": 11109.2,
+        "gen_tokens": 1062,
+        "gen_per_s": 188.8,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 5336,
+      "tool_calls": null,
+      "reply_preview": "From Jan\u202f1 to Mar\u202f7, 2026 the lab recorded daily entries for nodes\u202f1\u201316 documenting kernel updates, OS reboots, load\u2011tests, Ollama cache pruning, link\u2011flap repairs, dust\u2011filter cleaning, ambient\u2011temperature logs (\u224820\u201326\u202f\u00b0C), and network\u2011switch firmware checks, while also verifying SMART health of NV",
+      "metrics": {
+        "prompt_tokens": 4952,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 11634.9,
+        "gen_tokens": 884,
+        "gen_per_s": 181.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 0.7,
+    "memory_mb": 1593,
+    "gpu_memory_mb": 1593,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 192.6,
+      "prompt_per_s": 11372.0
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

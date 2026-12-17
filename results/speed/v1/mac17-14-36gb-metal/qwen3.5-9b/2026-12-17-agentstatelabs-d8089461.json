@@ -1,0 +1,112 @@
+{
+  "schema_version": "2",
+  "result_id": "d8089461-6c90-452f-ac30-b52cf284daa4",
+  "submitted_at": "2026-12-17T02:01:44Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:9b",
+    "quantization": "nvfp4",
+    "parameter_count": "9.7B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "d63f830f28d5"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 300010,
+      "tool_calls": null,
+      "reply_preview": "",
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 16249,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 35,
+        "prompt_per_s": 1068.1,
+        "gen_tokens": 1640,
+        "gen_per_s": 108.6,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 23445,
+      "tool_calls": null,
+      "reply_preview": "From January 1st to the 25th, 2026, the lab performed routine maintenance such as dust filter cleaning, kernel updates, and hardware health checks across various nodes. Network stability was ensured by reseating cables for flapping links, while system performance was optimized through clock drift co",
+      "metrics": {
+        "prompt_tokens": 2578,
+        "prompt_per_s": 2619.2,
+        "gen_tokens": 2199,
+        "gen_per_s": 98.0,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 21981,
+      "tool_calls": null,
+      "reply_preview": "Between January and March 2026, the compute lab performed routine maintenance including dust filter cleaning, kernel updates, network switch checks, and fan profile adjustments. Node operations involved correcting clock drift, reseating flapped network cables, running thermal-safe load tests, and ma",
+      "metrics": {
+        "prompt_tokens": 6391,
+        "prompt_per_s": 2584.2,
+        "gen_tokens": 1791,
+        "gen_per_s": 91.8,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 3.0,
+    "memory_mb": 7376,
+    "gpu_memory_mb": 7376,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 98.0,
+      "prompt_per_s": 2601.7
+    },
+    "passes": 3,
+    "fails": 0,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 4,
+    "score": "3/4",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}
