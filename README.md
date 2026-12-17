@@ -18,70 +18,91 @@ Most public benchmarks measure frontier models on knowledge or reasoning tasks. 
 
 SMEEP is designed to answer those questions, in the open, with full configs and raw output.
 
-## What's here
+## Quick start
 
-```
-smeep                   # CLI entry point — `./smeep run <plan> --model <model>`
-smeep_runner/           # Plan runner, hardware fingerprinting, result validator
-plans/                  # Declarative test plans (YAML), versioned
-schemas/                # JSON Schema for plans and results
-results/                # Result archive, content-addressed by plan × version × hardware × model
-bench/                  # Legacy bench scripts, pre-dating the plan format
-research/               # Methodology notes, quantization studies, hardware deep-dives
-docs/                   # Publishing flow and design notes
-```
-
-Browse every published run on the [results page](https://agentstatelabs.github.io/SMEEP/results.html). [results/INDEX.md](results/INDEX.md) explains how the archive is laid out, including the older May 2026 runs.
-
-## The benchmarks
-
-- **`bench/bench-openclaw.py`** — T1–T4 tool-calling ladder.
-  T1 raw inference → T2 single tool call → T3 two-step chain → T4 chain with intermediate state.
-  Source of truth for model selection on a given platform.
-
-- **`bench/bench-claw.py`** — Capability + workflow suites.
-  Natural-language commands a real user would type: web research, exec, scheduling, file ops, LED control, multi-tool chains.
-
-- **`bench/compare-bench.py`** — Diff two runs.
-
-See [research/benchmarks/methodology.md](research/benchmarks/methodology.md) for scoring rules and prompt design.
-
-## Validated hardware
-
-| Platform | Notes |
-|----------|-------|
-| Jetson Orin Nano Super (8GB, CUDA) | Primary target. `nemotron-3-nano:4b`, `granite4.1:8b`, `qwen3.5:4b` pass T2+. |
-| Odroid H4 Ultra (48GB, CPU-only) | 12–22B Q4_K_M fits in RAM but is too slow for T2+ tool calls under interactive timeouts. |
-| Raspberry Pi 5 (8GB) | Host-side only — runs the agent, not the model. |
-
-Full hardware notes in [research/hardware/](research/hardware/).
-
-## Running a benchmark
-
-All you need is Python 3.10+, [Ollama](https://ollama.com) and a model that supports tool calling.
+You need Python 3.10 or newer, [Ollama](https://ollama.com), and [pipx](https://pipx.pypa.io).
 
 ```bash
-pip install -r requirements.txt
+pipx install git+https://github.com/agentstatelabs/SMEEP
 ollama pull granite4.1:8b
-./smeep run tool-ladder --model granite4.1:8b --github yourhandle
+smeep run tool-ladder --model granite4.1:8b --github yourhandle
 ```
 
-`tool-ladder` offers the model a few tools (list, read and write files, a calculator), runs the calls itself in a fresh sandbox for each test, and checks both the answer and the files left behind. To drive a board from your laptop, run `./smeep hardware > hw.json` on the board and add `--host http://<board>:11434 --hardware-file hw.json`, so the result records the board's hardware rather than the laptop's. See [docs/PLANS.md](docs/PLANS.md) to write your own plan.
+The score prints when the run ends, and the full result is saved under `results/` in the folder you ran it from. `smeep plans` lists every plan you can run. To update SMEEP later, run the same `pipx install` with `--force`.
 
-Most current small models now pass all of `tool-ladder`, so it's a quick check that tool calling works on your setup. `agent-tasks` is the harder plan: finding one line in a long log, ignoring instructions planted in a file, recovering from a failed tool call, and working across many files. Run it the same way: `./smeep run agent-tasks --model granite4.1:8b --github yourhandle`.
-
-Beyond tool calling:
+## The plans
 
 | Plan | What it measures |
 |------|------------------|
+| `tool-ladder` | Tool calling: SMEEP offers the model a few tools (list, read and write files, a calculator), runs the calls itself in a fresh sandbox for each test, and checks both the answer and the files left behind. Most current small models pass all of it, so it's a quick check that tool calling works on your setup. |
+| `agent-tasks` | Harder tool use: finding one line in a long log, ignoring instructions planted in a file, recovering from a failed tool call, and working across many files. |
 | `speed` | Cold load time, memory, generation speed, and prompt processing on 2k- and 5k-token prompts. Each test runs three times; timings are medians. |
 | `structured-output` | JSON on request and JSON only, extraction with and without Ollama's schema constraint, `null` instead of invented fields, fixed labels, CSV, dates, unit conversion and escaping. v2 adds CSV quoting, time zones, filtering, grouping, merging records, non-ASCII names, invoices with discounts and tax, and typed table conversion. |
 | `reasoning` | Word problems, calendar and clock questions, counting, probability and logic puzzles, each with one right answer. v2 adds classic traps, counting under constraints, modular arithmetic, leap years and a deduction puzzle. |
 | `long-context` | Questions about a 2k–11k-token journal: find a fact at different depths, join two facts, count events, quote exactly, take the latest value, and say NOT FOUND when the answer isn't there. Loads the model with a 16k context. |
 
-Every run now records load time, memory and tokens per second, whatever the plan.
+Every run records load time, memory and tokens per second, whatever the plan. Results are only compared within one plan version: when a plan changes, its version goes up. See [docs/PLANS.md](docs/PLANS.md) to write your own plan; `smeep run` also takes a path to a plan file.
 
-The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible.
+## Testing a board from your laptop
+
+Ollama can run on the board while SMEEP runs on your laptop. Install SMEEP on both, then:
+
+```bash
+# On the board
+smeep hardware > hw.json
+
+# On the laptop, with hw.json copied over
+smeep run speed --model granite4.1:8b --host http://<board>:11434 --hardware-file hw.json --github yourhandle
+```
+
+The result then records the board's hardware rather than the laptop's.
+
+## Sharing a result
+
+Every published run is on the [results page](https://agentstatelabs.github.io/SMEEP/results.html). To add yours:
+
+```bash
+smeep submit results/<the path smeep run printed>
+```
+
+This checks the file, shows what will be submitted, and opens a pull request through the [GitHub CLI](https://cli.github.com/) (`gh`), from a fork if you don't have push access. Add `--dry-run` to see the steps without touching GitHub. Without `gh`, it prints the steps to do by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for what makes a useful submission.
+
+## Hardware tested so far
+
+| Machine | Notes |
+|---------|-------|
+| Jetson Orin Nano Super (8 GB, CUDA) | The main edge target. Models up to 8B at Q4_K_M; needs swap for the larger ones. |
+| Mac mini (Apple M6, 16 GB) | The full model set, including 9B. |
+| Mac with Apple M5 Max (36 GB) | About 2.2× the Mac mini's generation speed on the `speed` plan. |
+| Odroid H4 Ultra (48 GB, CPU only) | Earlier runs: 12–22B Q4_K_M fits in RAM but is too slow for multi-step tool calls under interactive timeouts. |
+
+Notes from earlier hardware work are in [research/hardware/](research/hardware/).
+
+## Working from a clone
+
+To change plans or the runner, or to rebuild the site, clone the repo instead:
+
+```bash
+git clone https://github.com/agentstatelabs/SMEEP && cd SMEEP
+pip install -e .
+./smeep run tool-ladder --model granite4.1:8b
+```
+
+From a clone, results are written to the repo's own `results/` folder and record the commit they ran from.
+
+```
+smeep                   # CLI entry point when running from a clone
+smeep_runner/           # Plan runner, hardware fingerprinting, result validator
+plans/                  # Test plans (YAML), versioned; scripts/gen-plans.py generates some of them
+schemas/                # JSON Schema for plans and results
+results/                # Every published run: results/<plan>/v<version>/<hardware>/<model>/
+site/                   # The results site; `smeep aggregate` builds its data
+docs/                   # Publishing flow and plan format
+research/               # Methodology notes, quantization studies, hardware deep-dives
+bench/                  # Older bench scripts that pre-date the plan format
+```
+
+The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible. [results/INDEX.md](results/INDEX.md) explains how the archive is laid out, including the May 2026 runs.
 
 ## Contributing
 

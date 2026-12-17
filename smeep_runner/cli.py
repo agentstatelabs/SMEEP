@@ -19,13 +19,13 @@ try:
     import yaml
 except ImportError:
     sys.stderr.write(
-        "smeep: PyYAML is required.  pip install -r requirements.txt\n"
+        "smeep: PyYAML is required.  pip install PyYAML\n"
     )
     sys.exit(2)
 
-from . import __version__, backends, checks, hardware, tools, validator
+from . import __version__, backends, checks, hardware, paths, tools, validator
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+UPSTREAM = "agentstatelabs/SMEEP"
 DEFAULT_WORKSPACE = os.environ.get("SMEEP_WORKSPACE", "/tmp/smeep-workspace")
 TEST_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 MAX_TRACE_IN_RESULT = 20
@@ -38,7 +38,7 @@ def load_plan(plan_arg: str) -> tuple[dict, Path]:
     """Resolve a plan reference. Accepts a path or a registered plan id."""
     p = Path(plan_arg)
     if not p.exists():
-        candidate = REPO_ROOT / "plans" / f"{plan_arg}.yaml"
+        candidate = paths.plans_dir() / f"{plan_arg}.yaml"
         if candidate.exists():
             p = candidate
         else:
@@ -54,10 +54,14 @@ def load_plan(plan_arg: str) -> tuple[dict, Path]:
 
 
 def smeep_version() -> str:
+    """The commit when running from a clone, else the release."""
+    root = paths.checkout()
+    if root is None:
+        return f"v{__version__}"
     try:
         r = subprocess.run(
             ["git", "rev-parse", "--short=8", "HEAD"],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=10,
+            cwd=root, capture_output=True, text=True, timeout=10,
         )
         if r.returncode == 0 and r.stdout.strip():
             return f"git:{r.stdout.strip()}"
@@ -139,17 +143,17 @@ def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
     if args.hardware_file:
         data = json.loads(Path(args.hardware_file).read_text())
         if not isinstance(data, dict):
-            raise ValueError(f"{args.hardware_file}: expected the output of ./smeep hardware")
+            raise ValueError(f"{args.hardware_file}: expected the output of smeep hardware")
         fields = {k: data[k] for k in hardware.Hardware.__dataclass_fields__ if k in data}
         if not FINGERPRINT.match(str(fields.get("fingerprint", ""))):
             raise ValueError(f"{args.hardware_file}: no valid 'fingerprint' "
-                             "(expected the output of ./smeep hardware)")
+                             "(expected the output of smeep hardware)")
         hw = hardware.Hardware(**fields)
     elif not is_local(args.host):
         if not args.hardware_id:
             raise ValueError(
                 f"{args.host} is another machine, and SMEEP can only detect the hardware "
-                "it runs on. Either run SMEEP on that machine, or run `./smeep hardware > "
+                "it runs on. Either run SMEEP on that machine, or run `smeep hardware > "
                 "hw.json` there and pass --hardware-file hw.json here.")
         hw = hardware.Hardware(fingerprint=args.hardware_id)
     else:
@@ -463,7 +467,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     if args.out:
         out_path = Path(args.out)
     else:
-        out_path = canonical_result_path(result, REPO_ROOT)
+        out_path = canonical_result_path(result, paths.results_parent())
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(result, f, indent=2)
@@ -484,10 +488,15 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_aggregate(args: argparse.Namespace) -> int:
     from . import aggregate
 
-    count, problems = aggregate.write(REPO_ROOT, Path(args.out))
+    root = paths.checkout()
+    if root is None:
+        sys.stderr.write("smeep: aggregate builds the site from a clone of the repo; run it there.\n")
+        return 1
+    out = Path(args.out) if args.out else root / "site" / "data" / "results.json"
+    count, problems = aggregate.write(root, out)
     for p in problems:
         print(f"skipped  {p}")
-    print(f"{count} result(s) → {args.out}")
+    print(f"{count} result(s) → {out}")
     return 1 if problems and args.strict else 0
 
 
@@ -496,16 +505,63 @@ def cmd_hardware(_: argparse.Namespace) -> int:
     return 0
 
 
+def _results_parent_of(path: Path) -> Path | None:
+    """The directory holding the results/ folder this file sits in."""
+    for p in path.parents:
+        if p.name == "results":
+            return p.parent
+    return None
+
+
+def submit_steps(result: dict, src: Path, rel: Path, repo: str, work: Path,
+                 fork: bool, login: str) -> list[tuple[str, list[str] | None, Path | None]]:
+    """What `smeep submit` does, in order: (what, command, where). A step
+    with no command is the copy of the result into the clone.
+
+    It works in a fresh shallow clone, so it never touches a checkout you
+    are working in. Without push access it pushes to your fork."""
+    short = result["result_id"].split("-")[0]
+    branch = f"result/{result['plan']['id']}-{short}"
+    title = (f"Result: {result['plan']['id']} v{result['plan']['version']} · "
+             f"{result['model']['id']} on {result['hardware']['fingerprint']} "
+             f"({result['summary']['score']})")
+    body = validator.render_metadata_comment(result)
+    remote = "fork" if fork else "origin"
+    head = f"{login}:{branch}" if fork else branch
+    steps: list[tuple[str, list[str] | None, Path | None]] = [
+        (f"Clone {repo}", ["gh", "repo", "clone", repo, str(work), "--", "--depth", "1"], None),
+    ]
+    if fork:
+        steps.append(("Fork it to your account (or reuse your fork)",
+                      ["gh", "repo", "fork", "--remote", "--remote-name", "fork"], work))
+    steps += [
+        (f"Create branch {branch}", ["git", "checkout", "-b", branch], work),
+        (f"Copy the result to {rel.as_posix()}", None, None),
+        ("Commit it", ["git", "add", rel.as_posix()], work),
+        ("", ["git", "commit", "-m", title], work),
+        ("Push the branch", ["git", "push", "-u", remote, branch], work),
+        ("Open the pull request", ["gh", "pr", "create", "--repo", repo, "--base", "main",
+                                   "--head", head, "--title", title, "--body", body], work),
+    ]
+    return steps
+
+
 def cmd_submit(args: argparse.Namespace) -> int:
-    """Validate a result file, confirm metadata, open a PR via gh."""
-    import shutil as _shutil
+    """Validate a result file, confirm its metadata, and open a pull request with gh."""
+    import tempfile
 
     path = Path(args.result).resolve()
     if not path.exists():
         sys.stderr.write(f"smeep: not found: {path}\n")
         return 1
+    root = _results_parent_of(path)
+    if root is None:
+        sys.stderr.write(
+            "smeep: a result must sit in its results/<plan>/v<version>/<hardware>/<model>/ folder.\n"
+            "       Run the plan again without --out, or move the file there.\n")
+        return 1
 
-    issues = validator.validate(path, REPO_ROOT)
+    issues = validator.validate(path, root, paths.plans_dir(), paths.schemas_dir())
     errors = [i for i in issues if i.severity == "error"]
     for i in issues:
         print(i)
@@ -521,6 +577,35 @@ def cmd_submit(args: argparse.Namespace) -> int:
 
     print()
     print(validator.render_metadata_comment(result))
+    rel = path.relative_to(root)
+
+    if not shutil.which("gh") and not args.dry_run:
+        print()
+        print("The GitHub CLI (gh) isn't installed. To submit by hand:")
+        print(f"  1. Fork {args.repo} on GitHub.")
+        print(f"  2. Add this file at the same path in your fork: {rel.as_posix()}")
+        print("  3. Open a pull request with the table above as its description.")
+        return 0
+
+    if args.dry_run:
+        login, fork = "<your-github-login>", True
+    else:
+        r = subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True, text=True)
+        login = r.stdout.strip()
+        if r.returncode != 0 or not login:
+            sys.stderr.write("smeep: gh isn't signed in. Run `gh auth login`, then try again.\n")
+            return 1
+        fork = login.lower() != args.repo.split("/")[0].lower()
+
+    work = Path(tempfile.mkdtemp(prefix="smeep-submit-")) / "repo"
+    steps = submit_steps(result, path, rel, args.repo, work, fork, login)
+
+    if args.dry_run:
+        print("\nsmeep submit would:")
+        for what, cmd, _ in steps:
+            if what:
+                print(f"  • {what}")
+        return 0
 
     if not args.yes:
         try:
@@ -531,35 +616,32 @@ def cmd_submit(args: argparse.Namespace) -> int:
             print("Aborted.")
             return 1
 
-    rel = path.relative_to(REPO_ROOT)
-    if not _shutil.which("gh"):
-        print()
-        print("`gh` CLI not found.  Manual submission steps:")
-        print(f"  1. Fork {args.repo} on GitHub")
-        print(f"  2. Add this file at the same path in your fork: {rel}")
-        print(f"  3. Open a PR with this body:\n")
-        print(validator.render_metadata_comment(result))
-        return 0
+    for what, cmd, where in steps:
+        if what:
+            print(f"• {what}…")
+        if cmd is None:
+            dest = work / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
+            continue
+        if subprocess.run(cmd, cwd=where).returncode != 0:
+            sys.stderr.write(f"smeep: `{' '.join(cmd[:3])}` failed. The clone is at {work}.\n")
+            return 1
+    shutil.rmtree(work.parent, ignore_errors=True)
+    return 0
 
-    branch = f"result/{result['plan']['id']}-{result['result_id'].split('-')[0]}"
-    title = (f"Result: {result['plan']['id']} v{result['plan']['version']} · "
-             f"{result['model']['id']} on {result['hardware']['fingerprint']} "
-             f"({result['summary']['score']})")
-    body = validator.render_metadata_comment(result)
 
-    print(f"• Creating branch {branch}…")
-    rc = subprocess.run(["git", "checkout", "-b", branch], cwd=REPO_ROOT).returncode
-    if rc != 0:
-        sys.stderr.write("smeep: git checkout -b failed\n"); return 1
-    subprocess.run(["git", "add", str(path)], cwd=REPO_ROOT, check=True)
-    subprocess.run(["git", "commit", "-m", title], cwd=REPO_ROOT, check=True)
+def cmd_plans(_: argparse.Namespace) -> int:
+    from .aggregate import _plan_summary
 
-    print("• Opening PR via gh…")
-    rc = subprocess.run(
-        ["gh", "pr", "create", "--fill", "--title", title, "--body", body],
-        cwd=REPO_ROOT,
-    ).returncode
-    return rc
+    rows = [p for p in (_plan_summary(f) for f in sorted(paths.plans_dir().glob("*.yaml"))) if p]
+    width = max((len(p["id"]) for p in rows), default=0)
+    for p in rows:
+        backends_needed = [b for b in p["backends"] if b != "ollama"]
+        note = f"  (needs {', '.join(backends_needed)})" if backends_needed else ""
+        print(f"{p['id']:<{width}}  v{p['version']}  {len(p['tests']):>2} tests  {p['title']}{note}")
+    print(f"\nRun one with: smeep run <plan> --model <ollama model>")
+    return 0
 
 
 def cmd_version(_: argparse.Namespace) -> int:
@@ -587,7 +669,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--out", help="Output path (default: canonical results/ layout)")
     pr.add_argument("--hardware-id", help="Override detected hardware fingerprint")
     pr.add_argument("--hardware-file", metavar="JSON",
-                    help="Hardware of a remote --host: the output of `./smeep hardware` run there")
+                    help="Hardware of a remote --host: the output of `smeep hardware` run there")
     pr.add_argument("--quantization", help="Quantization tag (e.g. Q4_K_M)")
     pr.add_argument("--submitter", help="Submitter name")
     pr.add_argument("--github", help="Submitter GitHub handle")
@@ -599,18 +681,23 @@ def build_parser() -> argparse.ArgumentParser:
 
     ps = sub.add_parser("submit", help="Validate a result and open a PR")
     ps.add_argument("result", help="Path to result JSON")
-    ps.add_argument("--repo", default="agentstatelabs/SMEEP",
+    ps.add_argument("--repo", default=UPSTREAM,
                     help="Upstream repo (default: agentstatelabs/SMEEP)")
     ps.add_argument("--yes", "-y", action="store_true",
                     help="Skip confirmation prompt")
+    ps.add_argument("--dry-run", action="store_true",
+                    help="Validate the result and show the steps, without touching GitHub")
     ps.set_defaults(func=cmd_submit)
 
     pa = sub.add_parser("aggregate", help="Collect published results into one JSON file for the site")
-    pa.add_argument("--out", default=str(REPO_ROOT / "site" / "data" / "results.json"),
+    pa.add_argument("--out",
                     help="Where to write it (default: site/data/results.json)")
     pa.add_argument("--strict", action="store_true",
                     help="Exit non-zero if any result file had to be skipped")
     pa.set_defaults(func=cmd_aggregate)
+
+    pl = sub.add_parser("plans", help="List the plans you can run")
+    pl.set_defaults(func=cmd_plans)
 
     pv = sub.add_parser("version", help="Print smeep version")
     pv.set_defaults(func=cmd_version)

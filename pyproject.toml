@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smeep"
+dynamic = ["version"]
+description = "Small Model Evaluation and Experimentation Platform: benchmark small local models on your own hardware."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "AgentStateLabs" }]
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.0",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://agentstatelabs.github.io/SMEEP/"
+Source = "https://github.com/agentstatelabs/SMEEP"
+Results = "https://agentstatelabs.github.io/SMEEP/results.html"
+
+[project.scripts]
+smeep = "smeep_runner.cli:main"
+
+[tool.hatch.version]
+path = "smeep_runner/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["smeep_runner"]
+
+# The plans and schemas live at the top of the repo; an installed copy carries
+# them inside the package, where smeep_runner/paths.py looks for them.
+[tool.hatch.build.targets.wheel.force-include]
+"plans" = "smeep_runner/data/plans"
+"schemas" = "smeep_runner/data/schemas"
+
+[tool.hatch.build.targets.sdist]
+include = ["smeep_runner", "plans", "schemas", "README.md", "LICENSE", "pyproject.toml"]

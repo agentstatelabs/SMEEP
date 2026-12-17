@@ -1,6 +1,6 @@
 """Collect every published result into one JSON file for the site.
 
-`./smeep aggregate` walks results/<plan>/v<ver>/<hw>/<model>/*.json, keeps the
+`smeep aggregate` (from a clone) walks results/<plan>/v<ver>/<hw>/<model>/*.json, keeps the
 files that pass the schema and path checks, and writes one document holding the
 plans and every run. The site's results page reads it; nothing else does, so
 its shape can change with the page.
