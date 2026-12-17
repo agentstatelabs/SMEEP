@@ -1,0 +1,119 @@
+{
+  "schema_version": "2",
+  "result_id": "903dad42-c03f-4216-bba0-f25a6df295aa",
+  "submitted_at": "2026-12-17T01:38:24Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "1.9B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "1e2d21a4f03a"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 54159,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 41,
+        "prompt_per_s": 1094.3,
+        "gen_tokens": 8151,
+        "gen_per_s": 150.6,
+        "attempts": 1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 20404,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 37,
+        "prompt_per_s": 1139.0,
+        "gen_tokens": 2939,
+        "gen_per_s": 155.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 39457,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 2582,
+        "prompt_per_s": 7342.7,
+        "gen_tokens": 5610,
+        "gen_per_s": 143.5,
+        "attempts": 1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 12878,
+      "tool_calls": null,
+      "reply_preview": "",
+      "metrics": {
+        "prompt_tokens": 6395,
+        "prompt_per_s": 6634.1,
+        "gen_tokens": 1797,
+        "gen_per_s": 151.1,
+        "attempts": 1
+      },
+      "status": "FAIL",
+      "error": "ran out of context (8192 tokens) before answering"
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.3,
+    "memory_mb": 1664,
+    "gpu_memory_mb": 1664,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 150.8,
+      "prompt_per_s": 6988.4
+    },
+    "passes": 1,
+    "fails": 3,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "1/4",
+    "by_tier": {
+      "1": "1/2",
+      "2": "0/1",
+      "3": "0/1"
+    }
+  }
+}

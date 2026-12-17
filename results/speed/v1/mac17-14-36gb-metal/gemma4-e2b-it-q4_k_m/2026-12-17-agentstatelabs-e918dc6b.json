@@ -1,0 +1,117 @@
+{
+  "schema_version": "2",
+  "result_id": "e918dc6b-df5d-4850-a942-efaf241fdc9f",
+  "submitted_at": "2026-12-17T01:42:24Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "gemma4:e2b-it-q4_K_M",
+    "quantization": "Q4_K_M",
+    "parameter_count": "4.6B",
+    "format": "gguf",
+    "runner": "llamacpp",
+    "digest": "b37049369adf"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 4092,
+      "tool_calls": null,
+      "reply_preview": "Elias lived a life measured by the rhythmic sweep of the light and the endless roar of the Atlantic. For twenty years, the solitude of the isolated lighthouse had been his only company, a predictable, comforting silence broken only by the cries of gulls and the crash of waves against the granite bas",
+      "metrics": {
+        "prompt_tokens": 46,
+        "prompt_per_s": 2030.5,
+        "gen_tokens": 638,
+        "gen_per_s": 157.0,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 2940,
+      "tool_calls": null,
+      "reply_preview": "One\nTwo\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\nEleven\nTwelve\nThirteen\nFourteen\nFifteen\nSixteen\nSeventeen\nEighteen\nNineteen\nTwenty\nTwenty-one\nTwenty-two\nTwenty-three\nTwenty-four\nTwenty-five\nTwenty-six\nTwenty-seven\nTwenty-eight\nTwenty-nine\nThirty\nThirty-one\nThirty-two\nThirty-three\nThirty-four\nThirty",
+      "metrics": {
+        "prompt_tokens": 43,
+        "prompt_per_s": 1876.4,
+        "gen_tokens": 531,
+        "gen_per_s": 182.3,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 4293,
+      "tool_calls": null,
+      "reply_preview": "This journal documents routine operational maintenance, including frequent kernel updates, container image refreshes, and physical cleaning of dust filters across various nodes. System health was monitored through regular SMART checks, clock drift corrections, and link status checks, while performan",
+      "metrics": {
+        "prompt_tokens": 2573,
+        "prompt_per_s": 13831.3,
+        "gen_tokens": 693,
+        "gen_per_s": 174.4,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 4023,
+      "tool_calls": null,
+      "reply_preview": "This journal documents continuous operational maintenance, including frequent kernel updates, clock drift corrections, and regular SMART checks across all compute nodes. The lab also regularly performed performance load tests, managed system resources like Ollama caches and container images, and mai",
+      "metrics": {
+        "prompt_tokens": 6365,
+        "prompt_per_s": 15929.6,
+        "gen_tokens": 563,
+        "gen_per_s": 156.1,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 2.7,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 165.7,
+      "prompt_per_s": 14880.5
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

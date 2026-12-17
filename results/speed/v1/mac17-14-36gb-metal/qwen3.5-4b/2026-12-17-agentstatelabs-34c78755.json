@@ -1,0 +1,122 @@
+{
+  "schema_version": "2",
+  "result_id": "34c78755-2b2d-42c8-8dce-17807f6cb944",
+  "submitted_at": "2026-12-17T01:45:03Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "qwen3.5:4b",
+    "quantization": "nvfp4",
+    "parameter_count": "4.5B",
+    "format": "safetensors",
+    "runner": "mlx",
+    "digest": "7f3251fa6878"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 194335,
+      "tool_calls": null,
+      "reply_preview": "Elias wiped the condensation from his spectacles as the gale battered the granite walls. For twenty years, he had stood guard here, a solitary sentinel against the churning sea. Tonight, the rhythm of the waves was broken by something unnatural bobbing near the rocks.\n\nHe descended the spiral stairs",
+      "metrics": {
+        "prompt_tokens": 41,
+        "prompt_per_s": 81.4,
+        "gen_tokens": 8464,
+        "gen_per_s": 96.0,
+        "attempts": 1
+      },
+      "status": "ERR",
+      "error": "timed out"
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 9744,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 32,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 1491.7,
+        "gen_tokens": 955,
+        "gen_per_s": 98.3,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 34185,
+      "tool_calls": null,
+      "reply_preview": "Over a twenty-five-day period in January 2026, the compute lab performed routine maintenance tasks including kernel updates, dust filter cleaning, and cache pruning across its sixteen nodes. The journal records stable operations confirmed by load tests and SMART checks, noting only occasional networ",
+      "metrics": {
+        "prompt_tokens": 2577,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 4722.1,
+        "gen_tokens": 3195,
+        "gen_per_s": 95.0,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 34540,
+      "tool_calls": null,
+      "reply_preview": "Between January and March 2026, the compute lab executed routine maintenance including kernel updates, firmware checks, and dust filter cleaning across all sixteen nodes. System operations remained stable with no thermal throttling during load tests, though several network link flaps were resolved a",
+      "metrics": {
+        "prompt_tokens": 6384,
+        "prompt_cached_tokens": 11,
+        "prompt_per_s": 4637.9,
+        "gen_tokens": 3087,
+        "gen_per_s": 93.2,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 1.2,
+    "memory_mb": 3877,
+    "gpu_memory_mb": 3877,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 95.5,
+      "prompt_per_s": 4680.0
+    },
+    "passes": 3,
+    "fails": 0,
+    "errors": 1,
+    "skips": 0,
+    "eligible": 4,
+    "score": "3/4",
+    "by_tier": {
+      "1": "1/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "2",
+  "result_id": "47c568b1-4601-4eb2-934c-d1d6b5600b44",
+  "submitted_at": "2026-12-17T01:43:21Z",
+  "plan": {
+    "id": "speed",
+    "version": "1"
+  },
+  "submitter": {
+    "github": "agentstatelabs"
+  },
+  "hardware": {
+    "fingerprint": "mac17-14-36gb-metal",
+    "board": "Mac17,14",
+    "cpu": "Apple M5 Max",
+    "ram_gb": 36.0,
+    "os": "macOS 27.2.1",
+    "kernel": "27.2.0",
+    "accelerator": "metal"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.22"
+  },
+  "model": {
+    "id": "granite4.1:3b",
+    "quantization": "Q4_K_M",
+    "parameter_count": "3.4B",
+    "format": "gguf",
+    "digest": "6fd349357287"
+  },
+  "smeep_version": "git:f088f7e5",
+  "runs": [
+    {
+      "test_id": "sp-gen-story",
+      "duration_ms": 2586,
+      "tool_calls": null,
+      "reply_preview": "In the quaint village of Seabrook, nestled along the rugged coastline, stood the ancient Lighthouse of Whistling Sands. Its towering presence had guided countless ships safely to shore for generations. The lighthouse keeper, a stoic man named Thomas, had taken up the duty after his father's passing,",
+      "metrics": {
+        "prompt_tokens": 31,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 785.5,
+        "gen_tokens": 344,
+        "gen_per_s": 136.2,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-gen-list",
+      "duration_ms": 1487,
+      "tool_calls": null,
+      "reply_preview": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nsixteen\nseventeen\neighteen\nnineteen\ntwenty\ntwenty-one\ntwenty-two\ntwenty-three\ntwenty-four\ntwenty-five\ntwenty-six\ntwenty-seven\ntwenty-eight\ntwenty-nine\nthirty\nthirty-one\nthirty-two\nthirty-three\nthirty-four\nthirty",
+      "metrics": {
+        "prompt_tokens": 29,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 750.7,
+        "gen_tokens": 199,
+        "gen_per_s": 137.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-2k",
+      "duration_ms": 1013,
+      "tool_calls": null,
+      "reply_preview": "The compute lab performed regular maintenance tasks such as cleaning dust filters, updating kernels, and refreshing container images across multiple nodes throughout January 2026. Notably, several nodes experienced link flaps and cable reseating, while others saw peak swap usage during nightly batch",
+      "metrics": {
+        "prompt_tokens": 1973,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 3973.9,
+        "gen_tokens": 66,
+        "gen_per_s": 132.7,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "sp-prompt-5k",
+      "duration_ms": 1991,
+      "tool_calls": null,
+      "reply_preview": "The compute lab journal records routine maintenance tasks such as dust filter cleaning, fan profile adjustments, kernel updates, and link flap resolutions across multiple nodes over January\u202f1\u202f\u2013\u202fMarch\u202f7\u202f2026, with most activities aimed at maintaining performance and preventing thermal throttling. Ove",
+      "metrics": {
+        "prompt_tokens": 4886,
+        "prompt_cached_tokens": 5,
+        "prompt_per_s": 3477.4,
+        "gen_tokens": 64,
+        "gen_per_s": 118.9,
+        "attempts": 3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 0.8,
+    "memory_mb": 2791,
+    "gpu_memory_mb": 2791,
+    "context_length": 8192
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 134.4,
+      "prompt_per_s": 3725.7
+    },
+    "passes": 4,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 4,
+    "score": "4/4",
+    "by_tier": {
+      "1": "2/2",
+      "2": "1/1",
+      "3": "1/1"
+    }
+  }
+}
