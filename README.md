@@ -59,7 +59,7 @@ The result then records the board's hardware rather than the laptop's.
 
 ## Sharing a result
 
-Every published run is on the [results page](https://agentstatelabs.github.io/SMEEP/results.html). To add yours:
+Every published run is on the [results page](https://opensmeep.com/results.html). To add yours:
 
 ```bash
 smeep submit results/<the path smeep run printed>
