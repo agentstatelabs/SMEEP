@@ -22,6 +22,21 @@ def _ollama_root(host: str) -> str:
     return host.split("/v1")[0].rstrip("/")
 
 
+def _http_error(e: urllib.error.HTTPError) -> str:
+    """Ollama explains a refused request in the body, e.g.
+    {"error": "registry.ollama.ai/library/x does not support tools"}:
+    report that, not just "HTTP Error 400: Bad Request"."""
+    try:
+        body = e.read().decode("utf-8", "replace")
+    except Exception:
+        body = ""
+    try:
+        detail = json.loads(body).get("error") or body
+    except (json.JSONDecodeError, AttributeError):
+        detail = body
+    return f"HTTP {e.code}: {(detail or e.reason or '').strip()[:300]}"
+
+
 def ollama_ping(host: str) -> tuple[bool, str]:
     """Verify Ollama is reachable and return (ok, message)."""
     url = f"{_ollama_root(host)}/api/tags"
@@ -92,8 +107,8 @@ def ollama_unload(host: str, model: str) -> None:
 
 
 def ollama_preload(host: str, model: str, timeout: int = 300,
-                   num_ctx: int | None = None) -> tuple[bool, float]:
-    """Warm a model into memory. Returns (loaded, elapsed_seconds)."""
+                   num_ctx: int | None = None) -> tuple[bool, float, str | None]:
+    """Warm a model into memory. Returns (loaded, elapsed_seconds, error)."""
     root = _ollama_root(host)
     # Load with the run's num_ctx: a different one makes Ollama reload the
     # model on the first test, and that test's time would include the load.
@@ -110,9 +125,11 @@ def ollama_preload(host: str, model: str, timeout: int = 300,
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             r.read()
-        return True, time.monotonic() - t0
-    except Exception:
-        return False, time.monotonic() - t0
+        return True, time.monotonic() - t0, None
+    except urllib.error.HTTPError as e:
+        return False, time.monotonic() - t0, _http_error(e)
+    except Exception as e:
+        return False, time.monotonic() - t0, str(e)
 
 
 def run_infer(host: str, model: str, prompt: str, timeout: int,
@@ -141,6 +158,9 @@ def run_infer(host: str, model: str, prompt: str, timeout: int,
         if data.get("done_reason") == "length" and not data.get("response"):
             return "", None, ms, "LENGTH", _metrics(data)
         return data.get("response", ""), None, ms, None, _metrics(data)
+    except urllib.error.HTTPError as e:
+        ms = int((time.monotonic() - t0) * 1000)
+        return None, None, ms, _http_error(e), None
     except urllib.error.URLError as e:
         ms = int((time.monotonic() - t0) * 1000)
         return None, None, ms, "TIMEOUT" if "timed out" in str(e).lower() else str(e), None
@@ -279,8 +299,7 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
             with urllib.request.urlopen(req, timeout=max(1, remaining)) as r:
                 data = json.loads(r.read())
         except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:300]
-            return None, calls, elapsed_ms(), f"HTTP {e.code}: {detail}", trace
+            return None, calls, elapsed_ms(), _http_error(e), trace
         except urllib.error.URLError as e:
             err = "TIMEOUT" if "timed out" in str(e).lower() else str(e)
             return None, calls, elapsed_ms(), err, trace

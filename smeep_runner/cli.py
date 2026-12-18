@@ -401,11 +401,13 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f"• Loading model {args.model}...", flush=True)
     # Start cold, so load_seconds measures a load from disk every time.
     backends.ollama_unload(args.host, args.model)
-    loaded, load_s = backends.ollama_preload(args.host, args.model,
-                                             timeout=args.preload_timeout,
-                                             num_ctx=(options or {}).get("num_ctx"))
+    loaded, load_s, load_err = backends.ollama_preload(args.host, args.model,
+                                                       timeout=args.preload_timeout,
+                                                       num_ctx=(options or {}).get("num_ctx"))
     if not loaded:
-        sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s\n")
+        sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s: {load_err}\n")
+        if "not found" in (load_err or ""):
+            sys.stderr.write(f"smeep: pull it first with: ollama pull {args.model}\n")
         return 1
     print(f"✓ {args.model} loaded in {load_s:.0f}s")
     resources = {"load_seconds": round(load_s, 1), **backends.ollama_resources(args.host, args.model)}
@@ -428,7 +430,10 @@ def cmd_run(args: argparse.Namespace) -> int:
                      default_timeout, available, options, system)
         cleanup_paths(test.get("cleanup", []), args.workspace)
         runs.append(r)
-        print(f"  {r['status']}  ({r['duration_ms']} ms)")
+        line = f"  {r['status']}  ({r['duration_ms']} ms)"
+        if r["status"] in ("ERR", "TIMEOUT", "FAIL") and r.get("error"):
+            line += f"  {r['error'][:200]}"
+        print(line)
 
     backends.ollama_unload(args.host, args.model)
 
