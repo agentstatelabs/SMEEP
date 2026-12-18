@@ -47,7 +47,6 @@ A test passes only if every one of its checks passes.
 |------|-----------|-------|
 | `infer` | One prompt to Ollama's `/api/generate`, no tools. | Ollama |
 | `tools` | SMEEP offers the model tools through Ollama's `/api/chat`, runs each call itself, feeds the results back, and repeats until the model answers without calling a tool. | Ollama and a model with tool support |
-| `agent` | Hands the prompt to the OpenClaw CLI, which runs its own tools. Used by `openclaw-tool-ladder`. | OpenClaw; otherwise the test is reported as `SKIP` |
 
 ### How `mode: tools` works
 

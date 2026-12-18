@@ -40,7 +40,7 @@ future runs will land in the canonical tree.
 Two legacy script families:
 
 - **`bench/bench-openclaw.py`** — T1–T4 tool-calling ladder.
-  Superseded by [`plans/openclaw-tool-ladder.yaml`](../plans/openclaw-tool-ladder.yaml).
+  Superseded by [`plans/tool-ladder.yaml`](../plans/tool-ladder.yaml).
 - **`bench/bench-claw.py`** — Capability + workflow suites.
   Not yet ported to plan YAML.
 

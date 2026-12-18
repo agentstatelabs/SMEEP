@@ -10,7 +10,7 @@
     "schema_version": { "const": "1" },
     "extensions": {
       "type": "object",
-      "description": "Reserved namespace for consumer-specific data the SMEEP validator ignores. Convention: one key per consumer (e.g. `threadweaver`, `openclaw`). Stripped or carried verbatim depending on publish policy.",
+      "description": "Reserved namespace for consumer-specific data the SMEEP validator ignores. Convention: one key per consumer (e.g. `threadweaver`). Stripped or carried verbatim depending on publish policy.",
       "additionalProperties": true
     },
     "plan": {
@@ -37,7 +37,7 @@
           "properties": {
             "backends": {
               "type": "array",
-              "items": { "enum": ["ollama", "openclaw"] },
+              "items": { "enum": ["ollama"] },
               "description": "Backends this plan needs to run fully. Tests using a missing backend are SKIPped."
             }
           }
@@ -92,8 +92,8 @@
         "tier": { "type": "integer", "minimum": 1 },
         "name": { "type": "string" },
         "mode": {
-          "enum": ["infer", "agent", "tools"],
-          "description": "infer: raw model call (Ollama). tools: SMEEP offers the model tools and runs the calls itself in a sandbox (Ollama). agent: tool-using call through the OpenClaw CLI."
+          "enum": ["infer", "tools"],
+          "description": "infer: raw model call (Ollama). tools: SMEEP offers the model tools and runs the calls itself in a sandbox (Ollama)."
         },
         "tools": {
           "type": "array",

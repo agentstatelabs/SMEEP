@@ -134,7 +134,7 @@ extensions:
 ```
 
 Conventions:
-- One key per consumer (e.g. `threadweaver`, `openclaw`). Don't put bare
+- One key per consumer (e.g. `threadweaver`). Don't put bare
   keys directly under `extensions`.
 - `extensions` content is **opaque to SMEEP** — the validator passes, the
   registry stores them, aggregation ignores them.

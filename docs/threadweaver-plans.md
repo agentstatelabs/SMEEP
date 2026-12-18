@@ -147,15 +147,18 @@ v2 result schema:
 | Google | `google` | `endpoint` omitted. |
 | OpenAI-compatible BYOK (vLLM, Together, Groq, …) | `openai-compatible` | `endpoint` is the user-configured URL. |
 
-### Tool-using tests (`mode: agent`)
+### Tool-using tests (`mode: tools`)
 
-These currently require the `openclaw` CLI in the runtime environment.
-TW can implement them in two phases:
+SMEEP no longer has an OpenClaw-backed `mode: agent`. Tool tests use
+`mode: tools`: the runner offers the model the plan's tools, runs each call
+itself in a per-test sandbox, and feeds the result back (see
+[PLANS.md](PLANS.md#how-mode-tools-works)). TW can implement them in two
+phases:
 
-- **Phase 1:** detect `openclaw` on PATH; SKIP `mode: agent` tests if absent.
-  Same behavior as the SMEEP CLI today.
-- **Phase 2:** TW grows a native agent loop with its own tool surface, and
-  `mode: agent` tests run against it. This is bigger, separable work.
+- **Phase 1:** SKIP `mode: tools` tests.
+- **Phase 2:** TW grows a native tool loop with the same tools and sandbox
+  rules, and `mode: tools` tests run against it. This is bigger, separable
+  work.
 
 For first-PR scope, Phase 1.
 
@@ -253,10 +256,10 @@ A single small TW PR proving the round-trip:
    stores under `$TW_DATA/runs/`.
 3. Svelte `/plans` listing page + run-detail page rendering summary +
    per-task verdicts.
-4. **Phase-1** agent-mode handling: SKIP if `openclaw` CLI absent.
+4. **Phase-1** tool-test handling: SKIP `mode: tools` tests.
 
 Explicitly punted from the first PR: SSE streaming, draft authoring UI,
-GitHub library fetch, publish flow, promote flow, native agent loop.
+GitHub library fetch, publish flow, promote flow, native tool loop.
 Each becomes a follow-up.
 
 This proves the integration shape with minimum surface area, and is
