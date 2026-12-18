@@ -1,18 +1,16 @@
-"""Execution backends: ollama (mode=infer, mode=tools) and openclaw (mode=agent).
+"""Ollama backends: mode=infer (one prompt) and mode=tools (SMEEP runs the
+model's tool calls itself).
 
-Each backend returns (reply_text, tool_calls_or_None, duration_ms, error_or_None);
+Each returns (reply_text, tool_calls_or_None, duration_ms, error_or_None, ...);
 run_tools also returns the trace of calls the model made.
 """
 
 from __future__ import annotations
 
 import json
-import shutil
-import subprocess
 import time
 import urllib.error
 import urllib.request
-import uuid
 
 
 # ── Ollama (mode=infer) ───────────────────────────────────────────────────────
@@ -376,52 +374,3 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
             messages.append({"role": "tool", "content": content, "tool_name": name})
 
     return reply, calls, elapsed_ms(), "MAX_TURNS", trace
-
-
-# ── OpenClaw (mode=agent) ─────────────────────────────────────────────────────
-
-
-def openclaw_available() -> bool:
-    return shutil.which("openclaw") is not None
-
-
-def run_agent(model: str, prompt: str, timeout: int):
-    """Shell out to `openclaw agent`. Returns (reply, tool_calls, ms, err)."""
-    if not openclaw_available():
-        return None, None, 0, "openclaw CLI not found (mode=agent requires OpenClaw backend)"
-
-    session_id = str(uuid.uuid4())
-    t0 = time.monotonic()
-    try:
-        r = subprocess.run(
-            [
-                "openclaw", "agent",
-                "--agent", "main",
-                "--model", f"local/{model}",
-                "--session-id", session_id,
-                "--json",
-                "--timeout", str(timeout),
-                "--message", prompt,
-            ],
-            capture_output=True, text=True, timeout=timeout + 30,
-        )
-        ms = int((time.monotonic() - t0) * 1000)
-        if r.returncode != 0:
-            return None, None, ms, f"exit {r.returncode}: {(r.stderr or r.stdout).strip()[:300]}"
-        data = json.loads(r.stdout)
-        if data.get("status") != "ok":
-            if data.get("status") == "timeout":
-                return None, None, ms, "TIMEOUT"
-            return None, None, ms, f"status={data.get('status')}"
-        result = data.get("result", {})
-        text = (result.get("payloads") or [{}])[0].get("text", "")
-        meta = result.get("meta", {})
-        tool_calls = meta.get("toolSummary", {}).get("calls", 0)
-        ms = meta.get("durationMs", ms)
-        return text, tool_calls, ms, None
-    except subprocess.TimeoutExpired:
-        return None, None, timeout * 1000, "TIMEOUT"
-    except json.JSONDecodeError as e:
-        return None, None, int((time.monotonic() - t0) * 1000), f"JSON error: {e}"
-    except Exception as e:
-        return None, None, int((time.monotonic() - t0) * 1000), str(e)

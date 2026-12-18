@@ -102,17 +102,13 @@ research/               # Methodology notes, quantization studies, hardware deep
 bench/                  # Older bench scripts that pre-date the plan format
 ```
 
-The older `openclaw-tool-ladder` plan and the scripts in `bench/` need the [OpenClaw](https://github.com/openclaw/openclaw) tool gateway; they're kept so earlier results stay reproducible. [results/INDEX.md](results/INDEX.md) explains how the archive is laid out, including the May 2026 runs.
+The scripts in `bench/` pre-date SMEEP's plans and are kept for the record. [results/INDEX.md](results/INDEX.md) explains how the archive is laid out, including the May 2026 runs.
 
 ## Contributing
 
 We want results from hardware we haven't tested, repros that disagree with ours, new test cases for failure modes we missed, and methodology critiques.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a run, propose a new test, or open a methodology discussion. All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Related projects
-
-- [OpenClaw](https://github.com/openclaw/openclaw) — the agent/tool gateway the `mode: agent` tests in `openclaw-tool-ladder` exercise. Nothing else needs it.
 
 ## License
 

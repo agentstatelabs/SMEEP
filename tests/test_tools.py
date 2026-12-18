@@ -368,7 +368,7 @@ class LoopTest(unittest.TestCase):
         test = {"id": "t", "mode": "infer", "prompt": "say ok", "repeat": 3,
                 "checks": [{"kind": "contains", "value": "ok"}]}
         FakeOllama.script = [gen("ok", 10), gen("ok", 30), gen("ok", 20)]
-        r = cli.run_test(test, "m", self.host, self.tmp.name, 10, {"ollama"})
+        r = cli.run_test(test, "m", self.host, self.tmp.name, 10)
         self.assertEqual(r["status"], "PASS")
         self.assertEqual(r["metrics"], {"prompt_tokens": 300, "prompt_per_s": 3000.0,
                                         "gen_tokens": 100, "gen_per_s": 20.0, "attempts": 3})
@@ -376,11 +376,11 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(len(set(prompts)), 3, "attempts must not share a cacheable prompt")
 
         FakeOllama.script = [gen("ok", 10), gen("no", 10), gen("ok", 10)]
-        r = cli.run_test(test, "m", self.host, self.tmp.name, 10, {"ollama"})
+        r = cli.run_test(test, "m", self.host, self.tmp.name, 10)
         self.assertEqual((r["status"], r["error"], r["reply_preview"]), ("FAIL", "attempt 2 of 3 failed", "no"))
 
         FakeOllama.script = [{"response": "", "done_reason": "length"}]
-        r = cli.run_test({**test, "repeat": 1}, "m", self.host, self.tmp.name, 10, {"ollama"}, {"num_ctx": 4096})
+        r = cli.run_test({**test, "repeat": 1}, "m", self.host, self.tmp.name, 10, {"num_ctx": 4096})
         self.assertEqual((r["status"], r["error"]), ("FAIL", "ran out of context (4096 tokens) before answering"))
 
     def test_resources_and_speed_summary(self):

@@ -7,7 +7,7 @@ For plan changes, methodology, or bugfixes, use the default PR template instead.
 
 ## What ran
 
-- **Plan:** (e.g. `openclaw-tool-ladder` v1)
+- **Plan:** (e.g. `tool-ladder` v1)
 - **Model:** (e.g. `granite4.1:8b`, Q4_K_M)
 - **Hardware fingerprint:** (e.g. `orin-nano-super-8gb-cuda12-6`)
 - **Runtime:** (Ollama version)

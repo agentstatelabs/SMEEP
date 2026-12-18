@@ -170,63 +170,23 @@ def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
 
 
 def run_test(test: dict, model: str, host: str, workspace: str,
-             default_timeout: int, available_backends: set[str],
-             options: dict | None = None, system: str | None = None) -> dict:
+             default_timeout: int, options: dict | None = None,
+             system: str | None = None) -> dict:
     timeout = test.get("timeout_seconds", default_timeout)
     mode = test["mode"]
     if mode == "tools":
         return run_tools_test(test, model, host, workspace, timeout, options, system)
-    prompt = test["prompt"].replace("{workspace}", workspace)
-
-    cleanup_paths(test.get("cleanup", []), workspace)
-
-    if mode == "agent" and "openclaw" not in available_backends:
-        return {
-            "test_id": test["id"],
-            "status": "SKIP",
-            "duration_ms": 0,
-            "tool_calls": None,
-            "reply_preview": "",
-            "error": "openclaw backend unavailable",
-        }
-
     if mode == "infer":
+        prompt = test["prompt"].replace("{workspace}", workspace)
+        cleanup_paths(test.get("cleanup", []), workspace)
         return run_infer_test(test, model, host, workspace, timeout, options, prompt)
-    if mode == "agent":
-        text, tool_calls, ms, err = backends.run_agent(model, prompt, timeout)
-    else:
-        return {
-            "test_id": test["id"],
-            "status": "ERR",
-            "duration_ms": 0,
-            "tool_calls": None,
-            "reply_preview": "",
-            "error": f"unknown mode: {mode}",
-        }
-
-    if err:
-        status = "TIMEOUT" if "TIMEOUT" in err else "ERR"
-    else:
-        try:
-            passed = checks.evaluate(test["checks"], text or "", tool_calls, workspace)
-        except Exception as e:
-            return {
-                "test_id": test["id"],
-                "status": "ERR",
-                "duration_ms": ms,
-                "tool_calls": tool_calls,
-                "reply_preview": (text or "")[:300],
-                "error": f"check failed: {e}",
-            }
-        status = "PASS" if passed else "FAIL"
-
     return {
         "test_id": test["id"],
-        "status": status,
-        "duration_ms": ms,
-        "tool_calls": tool_calls,
-        "reply_preview": (text or "")[:300],
-        "error": err,
+        "status": "ERR",
+        "duration_ms": 0,
+        "tool_calls": None,
+        "reply_preview": "",
+        "error": f"unknown mode: {mode}",
     }
 
 
@@ -389,13 +349,6 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     print(f"✓ Ollama reachable at {args.host} ({msg})")
 
-    available = {"ollama"}
-    if backends.openclaw_available():
-        available.add("openclaw")
-        print("✓ openclaw CLI detected — agent-mode tests will run")
-    else:
-        print("• openclaw CLI not found — agent-mode tests will SKIP")
-
     os.makedirs(args.workspace, exist_ok=True)
 
     print(f"• Loading model {args.model}...", flush=True)
@@ -427,11 +380,11 @@ def cmd_run(args: argparse.Namespace) -> int:
     for test in plan["tests"]:
         print(f"  → {test['id']}  ({test['mode']})", end="", flush=True)
         r = run_test(test, args.model, args.host, args.workspace,
-                     default_timeout, available, options, system)
+                     default_timeout, options, system)
         cleanup_paths(test.get("cleanup", []), args.workspace)
         runs.append(r)
         line = f"  {r['status']}  ({r['duration_ms']} ms)"
-        if r["status"] in ("ERR", "TIMEOUT", "FAIL") and r.get("error"):
+        if r["status"] in ("ERR", "TIMEOUT", "FAIL") and r.get("error") not in (None, r["status"]):
             line += f"  {r['error'][:200]}"
         print(line)
 
@@ -642,9 +595,7 @@ def cmd_plans(_: argparse.Namespace) -> int:
     rows = [p for p in (_plan_summary(f) for f in sorted(paths.plans_dir().glob("*.yaml"))) if p]
     width = max((len(p["id"]) for p in rows), default=0)
     for p in rows:
-        backends_needed = [b for b in p["backends"] if b != "ollama"]
-        note = f"  (needs {', '.join(backends_needed)})" if backends_needed else ""
-        print(f"{p['id']:<{width}}  v{p['version']}  {len(p['tests']):>2} tests  {p['title']}{note}")
+        print(f"{p['id']:<{width}}  v{p['version']}  {len(p['tests']):>2} tests  {p['title']}")
     print(f"\nRun one with: smeep run <plan> --model <ollama model>")
     return 0
 
