@@ -37,6 +37,39 @@ def _http_error(e: urllib.error.HTTPError) -> str:
     return f"HTTP {e.code}: {(detail or e.reason or '').strip()[:300]}"
 
 
+def _reply(body: bytes) -> dict:
+    """Parse a reply from /api/generate or /api/chat.
+
+    SMEEP asks for one JSON object ("stream": false), but some servers stream
+    anyway: one JSON object per line, each with a piece of the text, and the
+    counters on the last. Put those back together into the single reply
+    Ollama would have sent."""
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        chunks = [json.loads(line) for line in body.splitlines() if line.strip()]
+        if len(chunks) < 2:
+            raise
+    for c in chunks:
+        if c.get("error"):
+            raise RuntimeError(c["error"])
+    data = dict(chunks[-1])
+    if any("response" in c for c in chunks):
+        data["response"] = "".join(c.get("response") or "" for c in chunks)
+    if any("message" in c for c in chunks):
+        msgs = [c.get("message") or {} for c in chunks]
+        msg = {"role": next((m["role"] for m in msgs if m.get("role")), "assistant"),
+               "content": "".join(m.get("content") or "" for m in msgs)}
+        thinking = "".join(m.get("thinking") or "" for m in msgs)
+        if thinking:
+            msg["thinking"] = thinking
+        calls = [tc for m in msgs for tc in (m.get("tool_calls") or [])]
+        if calls:
+            msg["tool_calls"] = calls
+        data["message"] = msg
+    return data
+
+
 def ollama_ping(host: str) -> tuple[bool, str]:
     """Verify Ollama is reachable and return (ok, message)."""
     url = f"{_ollama_root(host)}/api/tags"
@@ -153,7 +186,7 @@ def run_infer(host: str, model: str, prompt: str, timeout: int,
     t0 = time.monotonic()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = json.loads(r.read())
+            data = _reply(r.read())
         ms = int((time.monotonic() - t0) * 1000)
         if data.get("done_reason") == "length" and not data.get("response"):
             return "", None, ms, "LENGTH", _metrics(data)
@@ -297,7 +330,7 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
         )
         try:
             with urllib.request.urlopen(req, timeout=max(1, remaining)) as r:
-                data = json.loads(r.read())
+                data = _reply(r.read())
         except urllib.error.HTTPError as e:
             return None, calls, elapsed_ms(), _http_error(e), trace
         except urllib.error.URLError as e:
