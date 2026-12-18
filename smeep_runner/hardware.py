@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 from dataclasses import dataclass, asdict
+from pathlib import Path
 
 
 @dataclass
@@ -29,6 +30,10 @@ class Hardware:
     os: str = ""
     kernel: str = ""
     accelerator: str = ""
+    # How SMEEP knows: "detected" (this machine, with the model seen running
+    # on it), "file" (`smeep hardware` from the machine that ran the model,
+    # via --hardware-file) or "id" (--hardware-id alone).
+    source: str = ""
 
     def to_dict(self) -> dict:
         return {k: v for k, v in asdict(self).items() if v}
@@ -259,3 +264,55 @@ def detect() -> Hardware:
 
 if __name__ == "__main__":
     print(json.dumps(detect().to_dict(), indent=2))
+
+
+# ── Is the model running on this machine? ─────────────────────────────────────
+#
+# Detection describes the machine SMEEP runs on, which is only the machine that
+# ran the model if the model really runs here. "localhost:11434" can be an SSH
+# tunnel or a proxy to another machine, so look for the process holding the
+# model: Ollama starts one per loaded model, and its command line names the
+# model's blob (llama.cpp: --model .../blobs/sha256-...) or, for MLX models on
+# Apple silicon, the model itself (ollama runner --model qwen3.5:2b).
+
+
+def _process_cmdlines() -> list[str]:
+    """Command lines of the processes on this machine; empty if they can't be read."""
+    system = platform.system()
+    if system == "Linux":
+        lines = []
+        for d in Path("/proc").glob("[0-9]*"):
+            try:
+                raw = (d / "cmdline").read_bytes()
+            except OSError:
+                continue
+            if raw:
+                lines.append(raw.replace(b"\0", b" ").decode("utf-8", "replace").strip())
+        return lines
+    if system == "Darwin":
+        return _run(["ps", "-A", "-ww", "-o", "args="], timeout=5).splitlines()
+    if system == "Windows":
+        return _ps("Get-CimInstance Win32_Process | ForEach-Object { $_.CommandLine }").splitlines()
+    return []
+
+
+def model_runs_here(model: str, blobs: list[str], cmdlines: list[str] | None = None) -> bool:
+    """Whether a process on this machine is running `model`, whose blobs
+    (sha256-<hex>, from Ollama's /api/show) are `blobs`."""
+    if cmdlines is None:
+        cmdlines = _process_cmdlines()
+    names = {model} if ":" in model else {model, f"{model}:latest"}
+    for line in cmdlines:
+        if any(b in line for b in blobs):
+            return True
+        # The program may be quoted, with spaces: "C:\Program Files\Ollama\ollama.exe" runner ...
+        prog = re.match(r'\s*(?:"([^"]+)"|(\S+))(.*)', line)
+        if not prog:
+            continue
+        exe = re.split(r"[\\/]", prog.group(1) or prog.group(2))[-1].lower()
+        rest = prog.group(3).split()
+        m = re.search(r"--model[= ]\"?([^\s\"]+)", prog.group(3))
+        if exe.startswith("ollama") and "runner" in rest and m and m.group(1) in names:
+            return True
+    return False
+

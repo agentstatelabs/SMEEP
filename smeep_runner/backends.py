@@ -8,6 +8,7 @@ run_tools also returns the trace of calls the model made.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -32,6 +33,8 @@ def _http_error(e: urllib.error.HTTPError) -> str:
         detail = json.loads(body).get("error") or body
     except (json.JSONDecodeError, AttributeError):
         detail = body
+    if isinstance(detail, dict):  # OpenAI-style: {"error": {"message": ...}}
+        detail = detail.get("message") or json.dumps(detail)
     return f"HTTP {e.code}: {(detail or e.reason or '').strip()[:300]}"
 
 
@@ -121,6 +124,22 @@ def ollama_model_info(host: str, model: str) -> dict:
     except Exception:
         pass
     return {k: v for k, v in info.items() if isinstance(v, str) and v}
+
+
+def ollama_model_blobs(host: str, model: str) -> list[str]:
+    """The blobs (sha256-<hex>) the model's Modelfile loads from: what the
+    process running it has on its command line. Empty for a model stored by
+    name (MLX) or a server that doesn't say."""
+    req = urllib.request.Request(
+        f"{_ollama_root(host)}/api/show", data=json.dumps({"model": model}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            modelfile = json.loads(r.read()).get("modelfile") or ""
+    except Exception:
+        return []
+    return re.findall(r"^FROM \S*?(sha256-[0-9a-f]{64})", modelfile, re.M)
 
 
 def ollama_unload(host: str, model: str) -> None:
@@ -286,10 +305,57 @@ def _trace_args(args) -> dict:
     return out
 
 
+class TurnError(Exception):
+    """A turn of a tool conversation failed; str() is the error to record."""
+
+
+def request_error(e: Exception) -> str:
+    """The error to record for a failed request."""
+    if isinstance(e, urllib.error.HTTPError):
+        return _http_error(e)
+    if isinstance(e, TimeoutError) or (isinstance(e, urllib.error.URLError)
+                                       and "timed out" in str(e).lower()):
+        return "TIMEOUT"
+    return str(e)
+
+
 def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
               timeout: int, max_turns: int = 8, options: dict | None = None,
               system: str | None = None):
-    """Drive a tool-calling conversation through Ollama /api/chat.
+    """A tool-calling conversation through Ollama's /api/chat (see tool_loop)."""
+    root = _ollama_root(host)
+
+    def send(messages, offered, remaining):
+        body = {"model": model, "messages": messages, "tools": offered, "stream": False,
+                "keep_alive": KEEP_ALIVE}
+        if options:
+            body["options"] = options
+        req = urllib.request.Request(
+            f"{root}/api/chat", data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=max(1, remaining)) as r:
+                data = _reply(r.read())
+        except Exception as e:
+            raise TurnError(request_error(e)) from e
+        return data.get("message") or {}, data.get("done_reason")
+
+    def result(call, name, content):
+        return {"role": "tool", "content": content, "tool_name": name}
+
+    return tool_loop(send, result, prompt, sandbox, tool_names, timeout, max_turns, system)
+
+
+def tool_loop(send, result, prompt: str, sandbox, tool_names, timeout: int,
+              max_turns: int = 8, system: str | None = None):
+    """Drive a tool-calling conversation: offer the model tools, run the calls
+    it makes in `sandbox`, feed back the results, until it answers.
+
+    `send(messages, tools, seconds_left)` makes one request and returns the
+    model's message and why it stopped ("length" when cut off); it raises
+    TurnError. `result(call, name, content)` builds the message carrying a
+    tool's result, whose shape differs between APIs.
 
     Returns (reply, tool_call_count, ms, err, trace). `err` is None when the
     model finished on its own. A model that keeps calling tools past
@@ -298,7 +364,6 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
     """
     from . import tools as toolkit
 
-    root = _ollama_root(host)
     offered = toolkit.definitions(tool_names)
     messages = []
     if system:
@@ -318,35 +383,18 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return None, calls, elapsed_ms(), "TIMEOUT", trace
-        body = {"model": model, "messages": messages, "tools": offered, "stream": False,
-                "keep_alive": KEEP_ALIVE}
-        if options:
-            body["options"] = options
-        req = urllib.request.Request(
-            f"{root}/api/chat", data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"},
-        )
         try:
-            with urllib.request.urlopen(req, timeout=max(1, remaining)) as r:
-                data = _reply(r.read())
-        except urllib.error.HTTPError as e:
-            return None, calls, elapsed_ms(), _http_error(e), trace
-        except urllib.error.URLError as e:
-            err = "TIMEOUT" if "timed out" in str(e).lower() else str(e)
-            return None, calls, elapsed_ms(), err, trace
-        except TimeoutError:
-            return None, calls, elapsed_ms(), "TIMEOUT", trace
-        except Exception as e:
+            msg, stop = send(messages, offered, remaining)
+        except TurnError as e:
             return None, calls, elapsed_ms(), str(e), trace
 
-        msg = data.get("message") or {}
         messages.append(msg)
         reply = msg.get("content") or ""
         requested = msg.get("tool_calls") or []
         if not requested:
             # Cut off by the context window (num_ctx), usually mid-thought:
             # say so rather than record an unexplained empty reply.
-            if data.get("done_reason") == "length":
+            if stop == "length":
                 return reply, calls, elapsed_ms(), "LENGTH", trace
             return reply, calls, elapsed_ms(), None, trace
 
@@ -371,6 +419,6 @@ def run_tools(host: str, model: str, prompt: str, sandbox, tool_names,
                 entry["ok"] = False
                 entry["error"] = str(e)[:200]
             trace.append(entry)
-            messages.append({"role": "tool", "content": content, "tool_name": name})
+            messages.append(result(call, name, content))
 
     return reply, calls, elapsed_ms(), "MAX_TURNS", trace

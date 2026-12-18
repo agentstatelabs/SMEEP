@@ -23,7 +23,7 @@ except ImportError:
     )
     sys.exit(2)
 
-from . import __version__, backends, checks, hardware, paths, tools, validator
+from . import __version__, backends, checks, hardware, openai_api, paths, tools, validator
 
 UPSTREAM = "agentstatelabs/SMEEP"
 DEFAULT_WORKSPACE = os.environ.get("SMEEP_WORKSPACE", "/tmp/smeep-workspace")
@@ -133,6 +133,19 @@ def is_local(host: str) -> bool:
     return name in LOCAL_HOSTS or name.endswith(".localhost")
 
 
+NOT_RUNNING_HERE = """\
+smeep: the server at {host} answered, but no process on this machine is running {model}.
+It is probably passing requests to another machine (an SSH tunnel or a proxy), and the
+results would say they ran on this machine ({fingerprint}) when they didn't.
+
+Either run SMEEP on the machine that runs the model, or run `smeep hardware > hw.json`
+there and pass --hardware-file hw.json here.
+
+If the model does run on this machine, in a container or VM SMEEP can't see into,
+run `smeep hardware > hw.json` here and pass --hardware-file hw.json.
+"""
+
+
 def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
     """The hardware the model runs on -- which isn't this machine when --host is remote.
 
@@ -149,15 +162,25 @@ def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
             raise ValueError(f"{args.hardware_file}: no valid 'fingerprint' "
                              "(expected the output of smeep hardware)")
         hw = hardware.Hardware(**fields)
+        hw.source = "file"
+    elif getattr(args, "api", "ollama") == "openai":
+        if not args.hardware_id:
+            raise ValueError(
+                "with --api openai SMEEP can't tell which machine runs the model: the API "
+                "doesn't say, and the server may forward elsewhere. Run `smeep hardware > "
+                "hw.json` on the machine that runs the model (this one, if it does) and pass "
+                "--hardware-file hw.json.")
+        hw = hardware.Hardware(fingerprint=args.hardware_id, source="id")
     elif not is_local(args.host):
         if not args.hardware_id:
             raise ValueError(
                 f"{args.host} is another machine, and SMEEP can only detect the hardware "
                 "it runs on. Either run SMEEP on that machine, or run `smeep hardware > "
                 "hw.json` there and pass --hardware-file hw.json here.")
-        hw = hardware.Hardware(fingerprint=args.hardware_id)
+        hw = hardware.Hardware(fingerprint=args.hardware_id, source="id")
     else:
         hw = hardware.detect()
+        hw.source = "detected"  # confirmed once the model is loaded: see cmd_run
     if args.hardware_id:
         hw.fingerprint = args.hardware_id
     if not FINGERPRINT.match(hw.fingerprint):
@@ -171,15 +194,15 @@ def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
 
 def run_test(test: dict, model: str, host: str, workspace: str,
              default_timeout: int, options: dict | None = None,
-             system: str | None = None) -> dict:
+             system: str | None = None, api: str = "ollama") -> dict:
     timeout = test.get("timeout_seconds", default_timeout)
     mode = test["mode"]
     if mode == "tools":
-        return run_tools_test(test, model, host, workspace, timeout, options, system)
+        return run_tools_test(test, model, host, workspace, timeout, options, system, api)
     if mode == "infer":
         prompt = test["prompt"].replace("{workspace}", workspace)
         cleanup_paths(test.get("cleanup", []), workspace)
-        return run_infer_test(test, model, host, workspace, timeout, options, prompt)
+        return run_infer_test(test, model, host, workspace, timeout, options, prompt, api)
     return {
         "test_id": test["id"],
         "status": "ERR",
@@ -200,7 +223,7 @@ def _median(values: list):
 
 
 def run_infer_test(test: dict, model: str, host: str, workspace: str, timeout: int,
-                   options: dict | None, prompt: str) -> dict:
+                   options: dict | None, prompt: str, api: str = "ollama") -> dict:
     """One prompt, no tools. With `repeat: N` the prompt runs N times and the
     test passes only if every attempt does; timings are the median. Each
     attempt starts with its own first line so Ollama's prompt cache can't
@@ -209,7 +232,8 @@ def run_infer_test(test: dict, model: str, host: str, workspace: str, timeout: i
     attempts = []
     for k in range(repeat):
         p = prompt if repeat == 1 else f"Request {k + 1} of {repeat}.\n{prompt}"
-        text, _, ms, err, metrics = backends.run_infer(
+        infer = openai_api.run_infer if api == "openai" else backends.run_infer
+        text, _, ms, err, metrics = infer(
             host, model, p, timeout, options, test.get("format"))
         attempts.append((text, ms, err, metrics))
         if err:
@@ -253,14 +277,16 @@ def run_infer_test(test: dict, model: str, host: str, workspace: str, timeout: i
 
 
 def run_tools_test(test: dict, model: str, host: str, workspace: str,
-                   timeout: int, options: dict | None, system: str | None) -> dict:
+                   timeout: int, options: dict | None, system: str | None,
+                   api: str = "ollama") -> dict:
     sandbox_dir = prepare_sandbox(test, workspace)
     # The model only ever sees paths relative to its sandbox, so the host's
     # directory layout can't end up in a reply that gets published.
     prompt = test["prompt"].replace("{workspace}", ".")
     max_turns = test.get("max_turns", 8)
 
-    text, tool_calls, ms, err, trace = backends.run_tools(
+    run_tools = openai_api.run_tools if api == "openai" else backends.run_tools
+    text, tool_calls, ms, err, trace = run_tools(
         host, model, prompt, tools.Sandbox(sandbox_dir), test.get("tools"),
         timeout, max_turns=max_turns, options=options, system=system,
     )
@@ -331,6 +357,74 @@ def build_summary(runs: list[dict], tests: list[dict]) -> dict:
 # ── Commands ──────────────────────────────────────────────────────────────────
 
 
+def _setup_ollama(args: argparse.Namespace, hw: hardware.Hardware, options: dict | None):
+    """Load the model cold through Ollama's API and record what it says about
+    it. Returns (resources, model_info, runtime), or None after an error."""
+    ok, msg = backends.ollama_ping(args.host)
+    if not ok:
+        sys.stderr.write(f"smeep: Ollama unreachable at {args.host}: {msg}\n")
+        if "404" in msg:
+            sys.stderr.write("smeep: if this is an OpenAI-compatible server, add --api openai\n")
+        return None
+    print(f"✓ Ollama reachable at {args.host} ({msg})")
+
+    print(f"• Loading model {args.model}...", flush=True)
+    # Start cold, so load_seconds measures a load from disk every time.
+    backends.ollama_unload(args.host, args.model)
+    loaded, load_s, load_err = backends.ollama_preload(args.host, args.model,
+                                                       timeout=args.preload_timeout,
+                                                       num_ctx=(options or {}).get("num_ctx"))
+    if not loaded:
+        sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s: {load_err}\n")
+        if "not found" in (load_err or ""):
+            sys.stderr.write(f"smeep: pull it first with: ollama pull {args.model}\n")
+        return None
+    print(f"✓ {args.model} loaded in {load_s:.0f}s")
+    resources = {"load_seconds": round(load_s, 1), **backends.ollama_resources(args.host, args.model)}
+    model_info = backends.ollama_model_info(args.host, args.model)
+    if model_info:
+        print("• model build: " + ", ".join(f"{k} {v}" for k, v in model_info.items()))
+
+    if hw.source == "detected":
+        blobs = backends.ollama_model_blobs(args.host, args.model)
+        if not hardware.model_runs_here(args.model, blobs):
+            backends.ollama_unload(args.host, args.model)
+            sys.stderr.write(NOT_RUNNING_HERE.format(host=args.host, model=args.model,
+                                                     fingerprint=hw.fingerprint))
+            return None
+        print(f"✓ {args.model} is running on this machine")
+    # The endpoint isn't recorded: it's usually a private hostname, and the
+    # hardware block already says where the model ran.
+    return resources, model_info, {"name": "ollama", "version": backends.ollama_version(args.host)}
+
+
+def _setup_openai(args: argparse.Namespace, hw: hardware.Hardware, options: dict | None):
+    """Check an OpenAI-compatible server lists the model and warm it up. The
+    API says nothing about load time, memory or the build, so none is recorded."""
+    base = openai_api.base_url(args.host)
+    ids, err = openai_api.models(args.host)
+    if ids is None:
+        sys.stderr.write(f"smeep: no OpenAI-compatible API at {base}: {err}\n")
+        return None
+    print(f"✓ OpenAI-compatible API at {base} ({len(ids)} models available)")
+    if ids and args.model not in ids:
+        shown = ", ".join(ids[:8]) + (" …" if len(ids) > 8 else "")
+        sys.stderr.write(f"smeep: {args.model} isn't among the server's models: {shown}\n")
+        return None
+    if "num_ctx" in (options or {}):
+        print(f"• the plan's context window ({options['num_ctx']} tokens) is the server's "
+              "setting over this API; SMEEP can't set it")
+
+    print(f"• Warming up {args.model}...", flush=True)
+    ok, secs, err = openai_api.warm_up(args.host, args.model, args.preload_timeout)
+    if not ok:
+        sys.stderr.write(f"smeep: {args.model} didn't answer in {secs:.0f}s: {err}\n")
+        return None
+    print(f"✓ {args.model} answered in {secs:.1f}s")
+    # As with Ollama, the endpoint isn't recorded: it's usually a private hostname.
+    return {}, {}, {"name": "openai-compatible"}
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     plan, plan_path = load_plan(args.plan)
     try:
@@ -343,31 +437,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     options = defaults.get("options")
     system = defaults.get("system_prompt")
 
-    ok, msg = backends.ollama_ping(args.host)
-    if not ok:
-        sys.stderr.write(f"smeep: Ollama unreachable at {args.host}: {msg}\n")
-        return 1
-    print(f"✓ Ollama reachable at {args.host} ({msg})")
-
     os.makedirs(args.workspace, exist_ok=True)
-
-    print(f"• Loading model {args.model}...", flush=True)
-    # Start cold, so load_seconds measures a load from disk every time.
-    backends.ollama_unload(args.host, args.model)
-    loaded, load_s, load_err = backends.ollama_preload(args.host, args.model,
-                                                       timeout=args.preload_timeout,
-                                                       num_ctx=(options or {}).get("num_ctx"))
-    if not loaded:
-        sys.stderr.write(f"smeep: model {args.model} failed to load in {load_s:.0f}s: {load_err}\n")
-        if "not found" in (load_err or ""):
-            sys.stderr.write(f"smeep: pull it first with: ollama pull {args.model}\n")
+    setup = _setup_openai if args.api == "openai" else _setup_ollama
+    ready = setup(args, hw, options)
+    if ready is None:
         return 1
-    print(f"✓ {args.model} loaded in {load_s:.0f}s")
-    resources = {"load_seconds": round(load_s, 1), **backends.ollama_resources(args.host, args.model)}
-    model_info = backends.ollama_model_info(args.host, args.model)
-    if model_info:
-        print("• model build: " + ", ".join(f"{k} {v}" for k, v in model_info.items()))
-
+    resources, model_info, runtime_block = ready
     print(f"• hardware fingerprint: {hw.fingerprint}")
 
     # Read before the tests: a board busy with a model can be slow to answer
@@ -380,7 +455,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     for test in plan["tests"]:
         print(f"  → {test['id']}  ({test['mode']})", end="", flush=True)
         r = run_test(test, args.model, args.host, args.workspace,
-                     default_timeout, options, system)
+                     default_timeout, options, system, args.api)
         cleanup_paths(test.get("cleanup", []), args.workspace)
         runs.append(r)
         line = f"  {r['status']}  ({r['duration_ms']} ms)"
@@ -388,14 +463,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             line += f"  {r['error'][:200]}"
         print(line)
 
-    backends.ollama_unload(args.host, args.model)
-
-    # The endpoint isn't recorded: it's usually a private hostname, and the
-    # hardware block already says where the model ran.
-    runtime_block: dict = {
-        "name": "ollama",
-        "version": backends.ollama_version(args.host),
-    }
+    if args.api == "ollama":
+        backends.ollama_unload(args.host, args.model)
 
     result = {
         "schema_version": "2",
@@ -418,7 +487,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         },
         "smeep_version": version,
         "runs": runs,
-        "resources": resources,
+        **({"resources": resources} if resources else {}),
         "summary": build_summary(runs, plan["tests"]),
     }
 
@@ -434,11 +503,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f"Score: {result['summary']['score']}  by tier: {result['summary']['by_tier']}")
     sp = result["summary"].get("speed") or {}
     mem = resources.get("memory_mb")
-    print("Speed: " + ", ".join(
-        [f"load {resources['load_seconds']} s"]
-        + ([f"{mem} MB"] if mem else [])
-        + ([f"generation {sp['gen_per_s']} tok/s"] if "gen_per_s" in sp else [])
-        + ([f"prompt {sp['prompt_per_s']} tok/s"] if "prompt_per_s" in sp else [])))
+    speed = (([f"load {resources['load_seconds']} s"] if "load_seconds" in resources else [])
+             + ([f"{mem} MB"] if mem else [])
+             + ([f"generation {sp['gen_per_s']} tok/s"] if "gen_per_s" in sp else [])
+             + ([f"prompt {sp['prompt_per_s']} tok/s"] if "prompt_per_s" in sp else []))
+    if speed:
+        print("Speed: " + ", ".join(speed))
     print(f"Result → {out_path}")
     return 0
 
@@ -619,7 +689,12 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("plan", help="Plan id (e.g. tool-ladder) or path to YAML")
     pr.add_argument("--model", required=True, help="Model id, e.g. granite4.1:8b")
     pr.add_argument("--host", default="http://localhost:11434/v1",
-                    help="Ollama base URL (default: http://localhost:11434/v1)")
+                    help="Server URL (default: http://localhost:11434/v1)")
+    pr.add_argument("--api", choices=["ollama", "openai"], default="ollama",
+                    help="ollama: Ollama's own API, which reports load time, memory and the "
+                         "model build (default). openai: an OpenAI-compatible server "
+                         "(vLLM, llama.cpp, LM Studio, a proxy); needs --hardware-file. "
+                         f"A key, if the server wants one, goes in ${openai_api.API_KEY_ENV}.")
     pr.add_argument("--workspace", default=DEFAULT_WORKSPACE,
                     help=f"Agent workspace directory (default: {DEFAULT_WORKSPACE})")
     pr.add_argument("--out", help="Output path (default: canonical results/ layout)")

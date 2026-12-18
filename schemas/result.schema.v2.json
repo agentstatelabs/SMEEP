@@ -55,7 +55,11 @@
         "ram_gb": { "type": "number", "minimum": 0 },
         "os": { "type": "string" },
         "kernel": { "type": "string" },
-        "accelerator": { "type": "string" }
+        "accelerator": { "type": "string" },
+        "source": {
+          "enum": ["detected", "file", "id"],
+          "description": "How SMEEP knows the hardware. detected: the machine SMEEP ran on, where it saw the model running. file: `smeep hardware` from the machine that ran the model (--hardware-file). id: only a fingerprint was given (--hardware-id). Absent in results from before SMEEP checked."
+        }
       }
     },
     "runtime": {
@@ -65,7 +69,7 @@
       "properties": {
         "name": {
           "enum": ["ollama", "openai-compatible", "anthropic", "google"],
-          "description": "Runtime family. `ollama` is local llama.cpp via Ollama. `anthropic` and `google` are first-party hosted APIs. `openai-compatible` covers OpenAI itself plus any compatible endpoint (vLLM, Together, Groq, etc.); requires `endpoint` to distinguish providers."
+          "description": "Runtime family. `ollama` is local llama.cpp via Ollama. `anthropic` and `google` are first-party hosted APIs. `openai-compatible` is any server speaking the OpenAI API (vLLM, llama.cpp, LM Studio, a proxy, a hosted provider), which reports no load time, memory or build details."
         },
         "version": {
           "type": "string",
@@ -73,15 +77,9 @@
         },
         "endpoint": {
           "type": "string",
-          "description": "Where the request went. Required for `openai-compatible`. Optional for `ollama` (default localhost). Omitted for `anthropic`/`google` first-party (always the canonical endpoint)."
+          "description": "Where the request went, for a hosted provider. SMEEP leaves it out: a self-hosted endpoint is usually a private hostname, and `hardware` says where the model ran."
         }
-      },
-      "allOf": [
-        {
-          "if":   { "properties": { "name": { "const": "openai-compatible" } } },
-          "then": { "required": ["endpoint"] }
-        }
-      ]
+      }
     },
     "model": {
       "type": "object",
@@ -126,7 +124,7 @@
           "error": { "type": ["string", "null"] },
           "metrics": {
             "type": "object",
-            "description": "mode=infer: Ollama's own timing for the request (median over attempts with repeat).",
+            "description": "mode=infer: timing for the request (median over attempts with repeat). Ollama's own counters for `ollama`; timed by SMEEP from the stream for `openai-compatible`, so network and queueing count.",
             "additionalProperties": false,
             "properties": {
               "prompt_tokens": { "type": "integer", "minimum": 0, "description": "Prompt tokens processed, not counting prompt_cached_tokens." },
@@ -158,7 +156,7 @@
     },
     "resources": {
       "type": "object",
-      "description": "Measured once per run, right after a cold load.",
+      "description": "Measured once per run, right after a cold load. Ollama only: the OpenAI API doesn't report them.",
       "additionalProperties": false,
       "properties": {
         "load_seconds": { "type": "number", "minimum": 0, "description": "Cold load from disk, plus a 5-token warm-up." },

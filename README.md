@@ -57,6 +57,22 @@ smeep run speed --model granite4.1:8b --host http://<board>:11434 --hardware-fil
 
 The result then records the board's hardware rather than the laptop's.
 
+The same goes for an SSH tunnel or a proxy that makes another machine's Ollama answer on `localhost`. SMEEP checks that the model is actually running on the machine it's on, and if it isn't, it stops and asks for `--hardware-file` from the machine that runs the model.
+
+## Testing an OpenAI-compatible server
+
+SMEEP also speaks the OpenAI API, for models served by vLLM, llama.cpp's `llama-server`, LM Studio, or a proxy in front of them. That API doesn't say which machine runs the model, so pass the hardware of the machine that does:
+
+```bash
+# On the machine that runs the model
+smeep hardware > hw.json
+
+# Wherever SMEEP runs
+smeep run speed --api openai --host http://<server>:8000/v1 --model <model id> --hardware-file hw.json
+```
+
+Over this API SMEEP gets less to record: no load time, memory or model build (pass `--quantization` to note it yourself), and it can't set the plan's context window, so make the server's at least as large. Speeds are timed by SMEEP from the streamed reply, so network and queueing count. If the server wants a key, put it in `SMEEP_API_KEY`.
+
 ## Sharing a result
 
 Every published run is on the [results page](https://opensmeep.com/results.html). To add yours:
