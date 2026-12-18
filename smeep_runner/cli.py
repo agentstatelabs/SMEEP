@@ -133,6 +133,19 @@ def is_local(host: str) -> bool:
     return name in LOCAL_HOSTS or name.endswith(".localhost")
 
 
+NOT_RUNNING_HERE = """\
+smeep: the server at {host} answered, but no process on this machine is running {model}.
+It is probably passing requests to another machine (an SSH tunnel or a proxy), and the
+results would say they ran on this machine ({fingerprint}) when they didn't.
+
+Either run SMEEP on the machine that runs the model, or run `smeep hardware > hw.json`
+there and pass --hardware-file hw.json here.
+
+If the model does run on this machine, in a container or VM SMEEP can't see into,
+run `smeep hardware > hw.json` here and pass --hardware-file hw.json.
+"""
+
+
 def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
     """The hardware the model runs on -- which isn't this machine when --host is remote.
 
@@ -149,15 +162,17 @@ def resolve_hardware(args: argparse.Namespace) -> hardware.Hardware:
             raise ValueError(f"{args.hardware_file}: no valid 'fingerprint' "
                              "(expected the output of smeep hardware)")
         hw = hardware.Hardware(**fields)
+        hw.source = "file"
     elif not is_local(args.host):
         if not args.hardware_id:
             raise ValueError(
                 f"{args.host} is another machine, and SMEEP can only detect the hardware "
                 "it runs on. Either run SMEEP on that machine, or run `smeep hardware > "
                 "hw.json` there and pass --hardware-file hw.json here.")
-        hw = hardware.Hardware(fingerprint=args.hardware_id)
+        hw = hardware.Hardware(fingerprint=args.hardware_id, source="id")
     else:
         hw = hardware.detect()
+        hw.source = "detected"  # confirmed once the model is loaded: see cmd_run
     if args.hardware_id:
         hw.fingerprint = args.hardware_id
     if not FINGERPRINT.match(hw.fingerprint):
@@ -368,6 +383,14 @@ def cmd_run(args: argparse.Namespace) -> int:
     if model_info:
         print("• model build: " + ", ".join(f"{k} {v}" for k, v in model_info.items()))
 
+    if hw.source == "detected":
+        blobs = backends.ollama_model_blobs(args.host, args.model)
+        if not hardware.model_runs_here(args.model, blobs):
+            backends.ollama_unload(args.host, args.model)
+            sys.stderr.write(NOT_RUNNING_HERE.format(host=args.host, model=args.model,
+                                                     fingerprint=hw.fingerprint))
+            return 1
+        print(f"✓ {args.model} is running on this machine")
     print(f"• hardware fingerprint: {hw.fingerprint}")
 
     # Read before the tests: a board busy with a model can be slow to answer

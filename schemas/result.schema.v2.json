@@ -55,7 +55,11 @@
         "ram_gb": { "type": "number", "minimum": 0 },
         "os": { "type": "string" },
         "kernel": { "type": "string" },
-        "accelerator": { "type": "string" }
+        "accelerator": { "type": "string" },
+        "source": {
+          "enum": ["detected", "file", "id"],
+          "description": "How SMEEP knows the hardware. detected: the machine SMEEP ran on, where it saw the model running. file: `smeep hardware` from the machine that ran the model (--hardware-file). id: only a fingerprint was given (--hardware-id). Absent in results from before SMEEP checked."
+        }
       }
     },
     "runtime": {

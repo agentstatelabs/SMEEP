@@ -211,7 +211,7 @@ class HardwareTest(unittest.TestCase):
 
     def test_remote_with_id_records_only_the_id(self):
         hw = cli.resolve_hardware(self.args(host="http://jetson:11434", hardware_id="orin-nano-8gb"))
-        self.assertEqual(hw.to_dict(), {"fingerprint": "orin-nano-8gb"})
+        self.assertEqual(hw.to_dict(), {"fingerprint": "orin-nano-8gb", "source": "id"})
 
     def test_remote_with_file(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
@@ -220,13 +220,63 @@ class HardwareTest(unittest.TestCase):
         try:
             hw = cli.resolve_hardware(self.args(host="http://jetson:11434", hardware_file=f.name))
             self.assertEqual(hw.to_dict(), {"fingerprint": "orin-nano-super-8gb-cuda12-6",
-                                            "board": "Jetson", "ram_gb": 8.0})
+                                            "board": "Jetson", "ram_gb": 8.0, "source": "file"})
         finally:
             os.unlink(f.name)
+
+    def test_local_is_detected(self):
+        self.assertEqual(cli.resolve_hardware(self.args()).source, "detected")
 
     def test_bad_fingerprint(self):
         with self.assertRaises(ValueError):
             cli.resolve_hardware(self.args(hardware_id="Not A Slug"))
+
+
+BLOB = "sha256-" + "dde5aa3f" * 8
+
+
+class ModelRunsHereTest(unittest.TestCase):
+    """Is the model's process on this machine, or is localhost forwarding?"""
+
+    def here(self, cmdlines, model="llama3.2:3b", blobs=(BLOB,)):
+        return hardware.model_runs_here(model, list(blobs), cmdlines)
+
+    def test_llama_server_with_the_blob(self):
+        self.assertTrue(self.here([
+            "/usr/local/bin/ollama serve",
+            f"/usr/local/lib/ollama/llama-server --model /mnt/nvme/ollama/models/blobs/{BLOB} --port 41273",
+        ]))
+
+    def test_mlx_runner_by_name(self):
+        self.assertTrue(self.here(["/opt/ollama/ollama serve",
+                                   "/opt/ollama/ollama runner --model lfm3:1.7b --port 55600"],
+                                  model="lfm3:1.7b", blobs=()))
+        self.assertTrue(self.here(["ollama runner --model lfm3:latest --port 1"], model="lfm3", blobs=()))
+
+    def test_windows_quoted_path(self):
+        self.assertTrue(self.here([r'"C:\Program Files\Ollama\ollama.exe" runner --model "lfm3:1.7b" --port 9'],
+                                  model="lfm3:1.7b", blobs=()))
+
+    def test_tunnel_or_proxy(self):
+        """Nothing here holds the model: localhost is forwarding."""
+        self.assertFalse(self.here([
+            "ssh -N -L 11434:gpu-box:11434 me@gpu-box",
+            "python3 smeep run speed --model llama3.2:3b",  # SMEEP itself
+            "/usr/local/bin/ollama serve",  # a local Ollama that isn't running this model
+            "/usr/local/bin/ollama runner --model qwen3.5:2b --port 1",
+        ]))
+
+    def test_cannot_list_processes(self):
+        self.assertFalse(self.here([]))
+
+    def test_blobs_from_api_show(self):
+        server = HTTPServer(("127.0.0.1", 0), FakeOllama)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            host = f"http://127.0.0.1:{server.server_port}"
+            self.assertEqual(backends.ollama_model_blobs(host, "m"), [BLOB])
+        finally:
+            server.shutdown()
 
 
 # ── The loop, against a fake Ollama ──────────────────────────────────────────
@@ -237,7 +287,9 @@ class FakeOllama(BaseHTTPRequestHandler):
     seen: list = []
 
     SHOW = {"details": {"format": "safetensors", "runner": "mlx",
-                        "quantization_level": "nvfp4", "parameter_size": "4.5B"}}
+                        "quantization_level": "nvfp4", "parameter_size": "4.5B"},
+            "modelfile": "# Modelfile\nFROM /home/me/.ollama/models/blobs/sha256-" + "dde5aa3f" * 8
+                         + "\nTEMPLATE {{ .Prompt }}\n"}
     TAGS = {"models": [{"name": "m", "digest": "7f3251fa6878" + "0" * 52}]}
 
     PS = {"models": [{"name": "m", "size": 3 * 2**30, "size_vram": 2 * 2**30, "context_length": 8192}]}

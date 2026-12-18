@@ -57,6 +57,8 @@ smeep run speed --model granite4.1:8b --host http://<board>:11434 --hardware-fil
 
 The result then records the board's hardware rather than the laptop's.
 
+The same goes for an SSH tunnel or a proxy that makes another machine's Ollama answer on `localhost`. SMEEP checks that the model is actually running on the machine it's on, and if it isn't, it stops and asks for `--hardware-file` from the machine that runs the model.
+
 ## Sharing a result
 
 Every published run is on the [results page](https://opensmeep.com/results.html). To add yours:

@@ -8,6 +8,7 @@ run_tools also returns the trace of calls the model made.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -121,6 +122,22 @@ def ollama_model_info(host: str, model: str) -> dict:
     except Exception:
         pass
     return {k: v for k, v in info.items() if isinstance(v, str) and v}
+
+
+def ollama_model_blobs(host: str, model: str) -> list[str]:
+    """The blobs (sha256-<hex>) the model's Modelfile loads from: what the
+    process running it has on its command line. Empty for a model stored by
+    name (MLX) or a server that doesn't say."""
+    req = urllib.request.Request(
+        f"{_ollama_root(host)}/api/show", data=json.dumps({"model": model}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            modelfile = json.loads(r.read()).get("modelfile") or ""
+    except Exception:
+        return []
+    return re.findall(r"^FROM \S*?(sha256-[0-9a-f]{64})", modelfile, re.M)
 
 
 def ollama_unload(host: str, model: str) -> None:
