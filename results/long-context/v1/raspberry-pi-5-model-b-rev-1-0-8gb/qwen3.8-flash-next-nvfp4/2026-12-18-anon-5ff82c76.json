@@ -1,0 +1,162 @@
+{
+  "schema_version": "2",
+  "result_id": "5ff82c76-d9d4-4aa0-8487-e1e7dff2d670",
+  "submitted_at": "2026-12-18T20:59:46Z",
+  "plan": {
+    "id": "long-context",
+    "version": "1"
+  },
+  "submitter": {},
+  "hardware": {
+    "fingerprint": "raspberry-pi-5-model-b-rev-1-0-8gb",
+    "cpu": "Raspberry Pi 5 Model B Rev 1.0",
+    "ram_gb": 7.9,
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "kernel": "6.12.109+rpt-rpi-2712"
+  },
+  "runtime": {
+    "name": "ollama",
+    "version": "0.6.0"
+  },
+  "model": {
+    "id": "Qwen3.8-Flash-Next-NVFP4",
+    "quantization": "Q4_0",
+    "parameter_count": "7B"
+  },
+  "smeep_version": "v1.0.0",
+  "runs": [
+    {
+      "test_id": "lc-needle-2k",
+      "duration_ms": 2479,
+      "tool_calls": null,
+      "reply_preview": "The spare key code for rack B is **4417**.",
+      "metrics": {
+        "prompt_tokens": 2726,
+        "prompt_per_s": 1731.2,
+        "gen_tokens": 103,
+        "gen_per_s": 114.1
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-6k",
+      "duration_ms": 2534,
+      "tool_calls": null,
+      "reply_preview": "The PIN for the lab door badge reader is **2958**, as recorded in the journal entry from 2026-01-12 16:22.",
+      "metrics": {
+        "prompt_tokens": 7753,
+        "prompt_per_s": 4051.7,
+        "gen_tokens": 128,
+        "gen_per_s": 207.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-absent",
+      "duration_ms": 4867,
+      "tool_calls": null,
+      "reply_preview": "NOT FOUND",
+      "metrics": {
+        "prompt_tokens": 7681,
+        "prompt_per_s": 1989.6,
+        "gen_tokens": 178,
+        "gen_per_s": 177.4
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-needle-11k",
+      "duration_ms": 3117,
+      "tool_calls": null,
+      "reply_preview": "Imani Okafor",
+      "metrics": {
+        "prompt_tokens": 14366,
+        "prompt_per_s": 5444.2,
+        "gen_tokens": 90,
+        "gen_per_s": 189.2
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-two-facts",
+      "duration_ms": 3520,
+      "tool_calls": null,
+      "reply_preview": "Looking at the journal entries:\n\n1. **2026-01-24 15:23** \u2014 \"node-7: moved from rack A to rack C during the cable cleanup.\"\n2. **2026-03-08 11:57** \u2014 \"Power: rack C is fed by PDU-2 on breaker circuit 14.\"\n\nNode-7 was moved from rack A to rack C, and rack C is powered by breaker circuit 14.\n\nANSWER: 1",
+      "metrics": {
+        "prompt_tokens": 7892,
+        "prompt_per_s": 3967.0,
+        "gen_tokens": 368,
+        "gen_per_s": 240.9
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-quote",
+      "duration_ms": 2512,
+      "tool_calls": null,
+      "reply_preview": "\"nightly snapshots are kept for 35 days and then deleted.\"",
+      "metrics": {
+        "prompt_tokens": 7789,
+        "prompt_per_s": 4445.8,
+        "gen_tokens": 124,
+        "gen_per_s": 163.5
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-count",
+      "duration_ms": 4113,
+      "tool_calls": null,
+      "reply_preview": "Looking through the journal for all entries mentioning node-3 being rebooted:\n\n1. **2026-01-08 09:59** \u2014 node-3: rebooted after a kernel panic.\n2. **2026-01-28 09:59** \u2014 node-3: rebooted to apply the new cgroup settings.\n3. **2026-02-20 09:59** \u2014 node-3: rebooted by the watchdog after the NVMe stall",
+      "metrics": {
+        "prompt_tokens": 7925,
+        "prompt_per_s": 5422.7,
+        "gen_tokens": 645,
+        "gen_per_s": 243.7
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test_id": "lc-latest",
+      "duration_ms": 4360,
+      "tool_calls": null,
+      "reply_preview": "Looking through the journal for all firewall idle timeout entries:\n\n1. **2026-01-15 12:06** \u2014 Firewall: idle timeout set to **30 seconds**.\n2. **2026-03-09 09:49** \u2014 Firewall: idle timeout raised to **45 seconds** after VPN drops.\n3. **2026-05-10 16:52** \u2014 Firewall: idle timeout raised to **90 secon",
+      "metrics": {
+        "prompt_tokens": 14498,
+        "prompt_per_s": 5568.5,
+        "gen_tokens": 346,
+        "gen_per_s": 198.3
+      },
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "resources": {
+    "load_seconds": 0.8
+  },
+  "summary": {
+    "speed": {
+      "gen_per_s": 193.8,
+      "prompt_per_s": 4248.8
+    },
+    "passes": 8,
+    "fails": 0,
+    "errors": 0,
+    "skips": 0,
+    "eligible": 8,
+    "score": "8/8",
+    "by_tier": {
+      "1": "1/1",
+      "2": "2/2",
+      "3": "3/3",
+      "4": "2/2"
+    }
+  }
+}
